@@ -26,7 +26,7 @@ produces the same output, with no network calls or LLM inference.
   from [Harper](https://github.com/Automattic/harper) (Apache-2.0; see
   [NOTICE](NOTICE)), plus (3) high-precision mechanical rules for repeated words,
   spacing, punctuation, capitalisation and `could of` → `could have`. It is
-  rule/data-driven, not a statistical parser (see [ASSESSMENT.md](ASSESSMENT.md)).
+  rule/data-driven, not a statistical parser.
 - **Reading level** — [`textstat`](https://github.com/textstat/textstat)
   computes the Flesch-Kincaid grade, which is mapped to an Australian year level
   (Foundation → Year 12 → Tertiary) and an approximate reading age.
@@ -110,7 +110,7 @@ pytest
 ## Licensing
 
 This MCP server is part of [civic-lab](../../) and is licensed under the
-Apache License 2.0. It bundles and ports third-party work under permissive
+[Apache License 2.0](LICENSE). It bundles and ports third-party work under permissive
 terms — see [NOTICE](NOTICE) for the Harper attribution. The bundled en_AU
 dictionary is distributed under its original SCOWL-derived permissive terms;
 see [LICENSE](src/writing_au/dictionaries/en_AU/LICENSE).

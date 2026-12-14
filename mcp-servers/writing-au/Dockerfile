@@ -4,7 +4,7 @@ FROM --platform=linux/arm64 python:3.15-slim
 WORKDIR /app
 
 # Install the package (pure-Python deps; the en_AU dictionary is bundled).
-COPY pyproject.toml README.md ./
+COPY pyproject.toml README.md LICENSE NOTICE ./
 COPY src ./src
 RUN pip install --no-cache-dir .
 

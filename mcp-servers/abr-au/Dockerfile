@@ -12,7 +12,7 @@ LABEL io.modelcontextprotocol.server.name="io.github.DeepCivic/abr-au" \
       org.opencontainers.image.licenses="Apache-2.0"
 
 WORKDIR /app
-COPY pyproject.toml README.md ./
+COPY pyproject.toml README.md LICENSE NOTICE ./
 COPY src ./src
 RUN pip install --no-cache-dir . \
  && useradd --create-home --uid 10001 abr \
