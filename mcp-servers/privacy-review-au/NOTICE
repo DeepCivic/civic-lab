@@ -8,7 +8,7 @@ tribunal, or the Commonwealth of Australia. It does not provide legal advice.
 The bundled knowledge base (src/privacy_review_au/data/kb.json) contains quotations
 from, and the text of, the following, used under their terms:
 
-* Commonwealth legislation (Privacy Act 1988 and instruments, including the Privacy
+* Commonwealth legislation (Privacy Act 1988 and three instruments made under it: the Privacy
   Regulations 2025, the Agencies APP Code 2017 and the TFN Rule 2015; Privacy and Other
   Legislation Amendment Act 2024; Digital ID Act 2024; Security of Critical Infrastructure
   Act 2018; Telecommunications (Interception and Access) Act 1979; Cyber Security Act 2024):
