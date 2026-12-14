@@ -29,6 +29,6 @@ def test_the_readme_documents_every_tool_and_the_changelog_has_this_version():
 
 def test_public_files_name_no_pipeline_tool_or_local_path():
     rx = re.compile(r"\b(womblex|kanon|isaacus|ilgs)\b|/run/media/|/home/[a-z]", re.I)
-    for f in ["README.md", "NOTICE", "CHANGELOG.md", "Dockerfile", "server.json", *map(str, (ROOT / "src").rglob("*.py"))]:
+    for f in ["README.md", "PROVENANCE.md", "NOTICE", "CHANGELOG.md", "Dockerfile", "server.json", *map(str, (ROOT / "src").rglob("*.py"))]:
         text = (ROOT / f).read_text(encoding="utf-8")
         assert not rx.search(text), f

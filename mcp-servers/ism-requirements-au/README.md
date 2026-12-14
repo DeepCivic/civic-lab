@@ -216,20 +216,20 @@ behind it, and says how firmly the repository evidences it (`fidelity` and `conf
 - **Know a later ISM release.** It carries ISM v2026.09.4 only; `track_impact` flags manifest entries whose control has
   since changed.
 
-The knowledge base, its sources and its known gaps are described in [RESEARCH.md](RESEARCH.md).
+Where the knowledge base comes from, its licences and its known gaps are in [PROVENANCE.md](PROVENANCE.md).
 
 ## What it covers
 
 29 rules and 12 assessment-gap heuristics over software development, web and AI application development, credentials,
 identity, TLS, network exposure, logging and patching, plus 8 authorisation preconditions. See [docs/rules.md](docs/rules.md)
-for each rule, its controls, fidelity and detectors, and [RESEARCH.md](RESEARCH.md) for how the knowledge base was made and
-its limits. Hardening and security-monitoring controls are in the control scope and carry Essential Eight levels and
+for each rule, its controls, fidelity and detectors, and [PROVENANCE.md](PROVENANCE.md) for where the knowledge base comes
+from and its gaps. Hardening and security-monitoring controls are in the control scope and carry Essential Eight levels and
 Essentials actions; rules for them grow with later releases.
 
 ## Documentation
 
 - [Rules](docs/rules.md): each rule and heuristic, its controls, fidelity, phase and detectors.
-- [RESEARCH.md](RESEARCH.md): how the knowledge base was made, its sources and its known limits.
+- [PROVENANCE.md](PROVENANCE.md): the knowledge base's sources, versions and licences, how it is checked, and its known gaps.
 - [CHANGELOG](CHANGELOG.md).
 
 ## Licence

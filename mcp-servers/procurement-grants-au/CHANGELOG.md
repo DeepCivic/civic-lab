@@ -15,4 +15,6 @@ First release.
 - **Housekeeping.** `dataset_status`, `attribution`; the `procurement_question` prompt.
 - Knowledge base schema `procurement-grants-au/kb@2`: verbatim passages of the CPRs, the CGRPs, the PGPA Act and Rule,
   the GPJR Act and Commonwealth guidance, with their sources and attribution. Offline, read-only, deterministic.
+- `PROVENANCE.md`: each source's version, retrieval date and licence, how to check a passage, what is left out,
+  and which parts are judgement.
 - Docker image and MCP Registry entry.

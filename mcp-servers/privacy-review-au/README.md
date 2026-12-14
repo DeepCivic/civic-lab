@@ -196,7 +196,7 @@ The knowledge base, its sources and its known gaps are described in
 - [Threshold assessment](docs/threshold-assessment.md): the 17 questions, outcomes, agencies, Digital ID and SOCI.
 - [Sources and limits](docs/sources-and-limits.md): what the knowledge base contains, how current it is, and what it does not cover.
 - [CHANGELOG](CHANGELOG.md).
-- [RESEARCH.md](RESEARCH.md): what the knowledge base contains, where it came from, how it was built and checked, and the technologies used.
+- [PROVENANCE.md](PROVENANCE.md): what the knowledge base contains, where each source came from, how to check a quotation, and which parts are judgement.
 
 ## Licence
 

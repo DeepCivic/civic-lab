@@ -20,4 +20,5 @@ First release.
   Essential Eight crosswalk. Strictly read-only; no network.
 - Knowledge base rebuilt on 14 December 2026. The NIST source now names both publications it quotes (SP 800-161 Rev. 1
   Update 1 and SP 800-45 Version 2) in place of a partial list. No control, rule, quotation or other field changed.
+- `PROVENANCE.md`: the knowledge base's sources, versions and licences, how its text is checked, and its known gaps.
 - Docker image and MCP Registry entry; the image mounts the project at `/work`.

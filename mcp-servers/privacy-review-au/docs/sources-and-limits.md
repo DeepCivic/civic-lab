@@ -73,8 +73,7 @@ MFA and privileged access, and the surveillance tort. Neither can raise a critic
   was obtained or whether matching was one-to-one, usually are not visible. Each critical finding
   lists them.
 
-## How it was made
+## Provenance
 
-[RESEARCH.md](../RESEARCH.md) describes the sources, the method (Womblex, the Isaacus Kanon-2 models,
-local analysis, hand-written entries, mechanical quotation checks), the technologies used, which parts
-are judgement rather than data, and the planned work.
+[PROVENANCE.md](../PROVENANCE.md) gives each source's version and licence, how to check a quotation
+against its source, and which parts are judgement rather than data.

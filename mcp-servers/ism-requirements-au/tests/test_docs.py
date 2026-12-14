@@ -37,6 +37,6 @@ def test_manifest_statuses_documented():
 
 
 def test_relative_links_resolve():
-    for md in [ROOT / "README.md", ROOT / "CHANGELOG.md", ROOT / "RESEARCH.md", *(ROOT / "docs").glob("*.md")]:
+    for md in [ROOT / "README.md", ROOT / "CHANGELOG.md", ROOT / "PROVENANCE.md", *(ROOT / "docs").glob("*.md")]:
         for target in re.findall(r"\]\((?!https?://|#)([^)#]+)", md.read_text(encoding="utf-8")):
             assert (md.parent / target).exists(), f"{md.name}: {target}"

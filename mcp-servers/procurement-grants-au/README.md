@@ -90,11 +90,10 @@ An MCP client configuration:
 ## The knowledge base
 
 `src/procurement_grants_au/data/kb.json`, schema `procurement-grants-au/kb@2`. It is generated, never edited by hand.
-A separate pipeline collects each document from its publisher, structures it, labels each passage with fixed rules
-(function, modality, process, audience, stage, the figures and defined terms it holds), measures its reading level
-(Australian year level; the target for questions is Year 9), checks every quotation, hash and reference, and leaves out
-anything it cannot vouch for: text read by optical character recognition, table cells whose words ran together in
-extraction, the blank fields of templates and forms. A person reviews each question-and-answer pair before it ships.
+Each passage is labelled by fixed rules (function, modality, process, audience, stage, the figures and defined terms it
+holds) and carries its reading level (Australian year level; the target for questions is Year 9). A person reviewed
+each question-and-answer pair. [PROVENANCE.md](PROVENANCE.md) gives each source's version, retrieval date and licence,
+how to check a passage against its source, what is left out, and which parts are judgement rather than data.
 
 What the file holds, by section: `sources`, `attribution`, `passages` (each with its text, hash, anchor in its source,
 labels and the rule behind each), `qa`, `topics` (the guided tools' sets), `parameters` (thresholds and time limits by

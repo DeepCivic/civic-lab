@@ -25,8 +25,8 @@ The server is now a privacy review first, and a threshold assessment second.
 - **Renamed** from `privacy-impact-threshold-au` to `privacy-review-au`. The package, module, command,
   environment variables (`PRIVACY_REVIEW_AU_ROOTS`, `PRIVACY_REVIEW_AU_LIVE`) and the ignore markers
   (`privacy-review: ignore`) all changed.
-- Documentation reorganised into `docs/`, with `RESEARCH.md` describing what the knowledge base contains
-  and how it was made. The research working files are no longer in this folder.
+- Documentation reorganised into `docs/`, with `PROVENANCE.md` giving the knowledge base's sources,
+  licences and checks. The working files that built it are no longer in this folder.
 - **Docker image and MCP Registry entry.** The image mounts the project at `/work` and limits the server to
   it. `server.json` lists the image only; the package is not published to PyPI.
 - `review_project` accepts `project_name`.

@@ -33,7 +33,7 @@ def test_every_threshold_question_is_documented():
 
 
 def test_relative_links_resolve():
-    for md in [ROOT / "README.md", ROOT / "CHANGELOG.md", ROOT / "RESEARCH.md", *DOCS.glob("*.md")]:
+    for md in [ROOT / "README.md", ROOT / "CHANGELOG.md", ROOT / "PROVENANCE.md", *DOCS.glob("*.md")]:
         for target in re.findall(r"\]\((?!https?://|#)([^)#]+)", md.read_text(encoding="utf-8")):
             assert (md.parent / target).exists(), f"{md.name}: {target}"
 
