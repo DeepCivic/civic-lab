@@ -18,4 +18,6 @@ First release.
 - **SSP annex.** `ssp_annex_schema`, `draft_ssp_annex` (the five user-owned columns only) and `ssp_annex_xlsx_instructions`.
 - Knowledge base compiled from ISM OSCAL v2026.09.4 (1,143 controls and 49 principles), 58 Essentials actions and the
   Essential Eight crosswalk. Strictly read-only; no network.
+- Knowledge base rebuilt on 14 December 2026. The NIST source now names both publications it quotes (SP 800-161 Rev. 1
+  Update 1 and SP 800-45 Version 2) in place of a partial list. No control, rule, quotation or other field changed.
 - Docker image and MCP Registry entry; the image mounts the project at `/work`.
