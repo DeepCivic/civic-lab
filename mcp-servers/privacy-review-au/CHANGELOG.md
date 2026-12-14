@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-14)
 
 The server is now a privacy review first, and a threshold assessment second.
 
