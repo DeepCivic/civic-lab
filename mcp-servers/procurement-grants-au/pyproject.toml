@@ -1,0 +1,39 @@
+[project]
+name = "procurement-grants-au"
+version = "0.1.0"
+description = "MCP server for people outside government on how the Australian Government buys things and gives grants: the Commonwealth Procurement Rules, the Commonwealth Grants Rules and Principles, the PGPA Act and Rule, the GPJR Act and Finance's guidance, as verbatim passages with labels, reviewed question-and-answer pairs, and thresholds and time limits worked out. Offline and read-only."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.15"
+authors = [{ name = "DeepCivic" }]
+keywords = ["mcp", "procurement", "grants", "cpr", "cgrps", "pgpa", "australia", "government", "tenders", "austender", "grantconnect"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "mcp>=1.22",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/DeepCivic/civic-lab/tree/main/mcp-servers/procurement-grants-au"
+Repository = "https://github.com/DeepCivic/civic-lab"
+Changelog = "https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/procurement-grants-au/CHANGELOG.md"
+
+[project.scripts]
+procurement-grants-au = "procurement_grants_au.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/procurement_grants_au"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,395 @@
+{
+ "dataset": "procurement-grants-au",
+ "version": "2026-12-10",
+ "schema_version": "procurement-grants-au/kb@2",
+ "generated_at_utc": "2026-12-13T19:40:44Z",
+ "pipeline_run": "local",
+ "file": "kb.json",
+ "sha256": "ad805f685fc6157b1262d802d5da8e88d5012e2379423e8eeade510d88ca8a8e",
+ "bytes": 11474103,
+ "counts": {
+  "sources": 62,
+  "passages": 18972,
+  "qa": 20,
+  "glossary": 322,
+  "buyer_types": 8,
+  "prescribed_corporate": 25,
+  "listed_entities": 18
+ },
+ "sources": [
+  {
+   "id": "cgrg-2024",
+   "register_id": "F2024L00854",
+   "in_force_from": "2024-07-05",
+   "retrieved": "2026-12-04"
+  },
+  {
+   "id": "cpr-2025",
+   "register_id": "F2025L01263",
+   "in_force_from": "2025-10-22",
+   "retrieved": "2026-12-04"
+  },
+  {
+   "id": "cpr-2024",
+   "register_id": "F2024L00627",
+   "in_force_from": null,
+   "retrieved": "2024-09-15"
+  },
+  {
+   "id": "gpjr-act",
+   "register_id": "C2021C00406",
+   "in_force_from": "2021-09-01",
+   "retrieved": "2026-12-04"
+  },
+  {
+   "id": "grantconnect",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "pgpa-act",
+   "register_id": "C2026C00499",
+   "in_force_from": "2026-12-01",
+   "retrieved": "2026-12-04"
+  },
+  {
+   "id": "pgpa-rule-amend-2026-2",
+   "register_id": "F2026L01592",
+   "in_force_from": "2026-11-27",
+   "retrieved": "2026-12-04"
+  },
+  {
+   "id": "pgpa-rule-amend-dda",
+   "register_id": "F2026L01074",
+   "in_force_from": "2026-08-18",
+   "retrieved": "2026-12-04"
+  },
+  {
+   "id": "pgpa-rule",
+   "register_id": "F2026C00700",
+   "in_force_from": "2026-07-01",
+   "retrieved": "2026-12-04"
+  },
+  {
+   "id": "rmg-206-cce",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-04"
+  },
+  {
+   "id": "rmg-206-nce",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-04"
+  },
+  {
+   "id": "rmg-400",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-400-cce",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-400-nce",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-411",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-423",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-423-approaching",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-423-contracting",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-423-exemptions",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-423-other",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-423-planning",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-423-qa",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "australian-businesses-guidance",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "cgrps-faq",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "clausebank-pay-on-time",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "contract-management-guide",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "contract-management-guide-page",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "esp-policy",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "esp-policy-dcceew",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "esp-policy-applying-it-dcceew",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "grant-guidelines-template-one-off-ad-hoc",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "grant-guidelines-template-open-targeted",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "rmg-403",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-406",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-406-reporting-requirements",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-406-statement-and-data-sources",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-410",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-410-grants-process",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-410-obligations-of-ministers",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-410-obligations-of-officials",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-410-publishing-and-reporting",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-414",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-414-beyond-the-delegation",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-414-considerations",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-414-managing-and-reporting",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-414-request-form",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-414-who-can-grant",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-415",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-417",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "rmg-417-additional-information",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "rmg-420",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "rmg-422",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "shadow-economy-pcp",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "shadow-economy-model-clauses",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "simple-grant-agreement",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "simple-grant-agreement-user-guide",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "skills-guarantee-pcp-page",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "skills-guarantee-pcp-v1-2",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "standard-grant-agreement",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "standard-grant-agreement-user-guide",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "supplier-code-guidance",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "supplier-code-of-conduct",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "licence": "CC BY 4.0 (sources), except the Commonwealth Grants Rules and Principles 2024: CC BY-NC 4.0, as the instrument states; Apache-2.0 (authored text)",
+ "update_frequency": "monthly"
+}

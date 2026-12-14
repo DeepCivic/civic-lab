@@ -30,6 +30,7 @@ Australian Government and go-to-market contexts:
 | [abr-au](mcp-servers/abr-au/) | Australian Business Register (ABN Lookup) data: offline ABN/ACN validation, a local bulk-extract index, and optional live ABR web services. |
 | [ism-requirements-au](mcp-servers/ism-requirements-au/) | Derive and track the Australian Government ISM, Essentials and PSPF requirements for a system: which obligations and controls apply, what in a repository would stop authorisation, and deterministic control tracking with an SSP annex export. Verified quotations; offline and read-only. |
 | [privacy-review-au](mcp-servers/privacy-review-au/) | Privacy review under the Australian Privacy Principles: reads code and documents, ranks findings by decided-case precedent, face-value APP contraventions and cautions, lists the open questions with the evidence that would settle them, and drafts the threshold assessment. Verified citations. |
+| [procurement-grants-au](mcp-servers/procurement-grants-au/) | How the Australian Government buys things and gives grants, for people outside government: the CPRs, the CGRPs, the PGPA Act and Rule, the GPJR Act and Finance guidance as verbatim passages with labels, reviewed question-and-answer pairs, and thresholds and time limits worked out. Offline and read-only; not legal advice. |
 | [sanctions-au](mcp-servers/sanctions-au/) | Screen people, organisations, vessels and sponsors against the DFAT Consolidated List and the ABF Register of Sanctioned Sponsors, from local versioned snapshots. Potential matches with reasons, conflicts and confidence; offline screening, batch support. Plus optional GLEIF LEI lookups (off by default). |
 | [writing-au](mcp-servers/writing-au/) | Deterministic Australian English writing checks: spelling, grammar, and reading level. |
 
@@ -71,6 +72,7 @@ civic-lab/
     ├── abr-au/                     # MCP server: ABN Lookup / ABR data
     ├── ism-requirements-au/        # MCP server: ISM requirements, authorisation readiness, control tracking
     ├── privacy-review-au/          # MCP server: privacy review and threshold assessment (APPs)
+    ├── procurement-grants-au/      # MCP server: Commonwealth procurement and grants rules, verbatim
     ├── sanctions-au/               # MCP server: DFAT and ABF sanctions screening
     └── writing-au/                 # MCP server: AU English writing checks
 ```

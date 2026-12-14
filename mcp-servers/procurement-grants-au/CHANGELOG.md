@@ -1,0 +1,18 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+
+First release.
+
+- **Retrieval.** `find_passages` (lexical ranking with label filters), `get_passage` (one passage with its labels,
+  figures, cites, defined terms, reading level and neighbours), `ask` (reviewed question-and-answer pairs whose answers
+  are passages), `glossary`.
+- **Computed.** `which_rules_apply` (buyer type, value, category and date: whether the CPRs bind, the issue, thresholds,
+  Divisions 1 and 2, reporting and the Australian-business band), `rules_in_force` (the issues in force on a date, and
+  the PGPA Rule's entity lists as at it), `deadline` (a time limit from an event, and the date it falls on).
+- **Guided.** `read_notice`, `grant_requirements`, `procurement_or_grant`, `who_can_commit`, `complaint_paths`,
+  `your_obligations`, `after_award`: curated passage sets.
+- **Housekeeping.** `dataset_status`, `attribution`; the `procurement_question` prompt.
+- Knowledge base schema `procurement-grants-au/kb@2`: verbatim passages of the CPRs, the CGRPs, the PGPA Act and Rule,
+  the GPJR Act and Commonwealth guidance, with their sources and attribution. Offline, read-only, deterministic.
+- Docker image and MCP Registry entry.

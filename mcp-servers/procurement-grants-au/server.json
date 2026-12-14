@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.DeepCivic/procurement-grants-au",
+  "title": "Australian Government procurement and grants rules",
+  "description": "Commonwealth procurement and grants rules, verbatim, with thresholds and time limits worked out.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/DeepCivic/civic-lab",
+    "source": "github",
+    "subfolder": "mcp-servers/procurement-grants-au"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/deepcivic/procurement-grants-au:0.1.0",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

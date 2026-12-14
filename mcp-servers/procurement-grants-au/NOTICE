@@ -1,0 +1,44 @@
+procurement-grants-au
+Copyright DeepCivic contributors. Licensed under the Apache License 2.0.
+
+procurement-grants-au is an independent tool. It is not affiliated with, endorsed or approved by the Department of
+Finance or any other Australian Government agency. It does not provide legal advice and gives no verdict on whether
+anyone has complied with the rules it quotes.
+
+The bundled knowledge base (src/procurement_grants_au/data/kb.json) reproduces verbatim passages of the following,
+used under their licences. Each source's entry in the knowledge base (`sources`, `attribution`) records its title,
+publisher, URL, retrieval date, licence and the attribution wording; the `attribution` tool returns them.
+
+* Legislation, from the Federal Register of Legislation (www.legislation.gov.au), (c) Commonwealth of Australia:
+  - Commonwealth Procurement Rules (17 November 2025, F2025L01263, and the 1 July 2024 issue, F2024L00627)
+  - Public Governance, Performance and Accountability Act 2013 (compilation C2026C00499)
+  - Public Governance, Performance and Accountability Rule 2014 (compilation F2026C00700), and the Amendment
+    (2026 Measures No. 2) Rules 2026 (F2026L01592) and Amendment (Defence Delivery Agency) Rules 2026 (F2026L01074)
+  - Government Procurement (Judicial Review) Act 2018 (compilation C2021C00406)
+  Creative Commons Attribution 4.0 International. "Sourced from the Federal Register of Legislation at the date in
+  each source's entry. For the latest information on Australian Government law please go to
+  https://www.legislation.gov.au."
+
+* Commonwealth Grants Rules and Principles 2024 (F2024L00854), from the Federal Register of Legislation,
+  (c) Commonwealth of Australia. Creative Commons Attribution-NonCommercial 4.0 International, as the instrument
+  states. Its passages may not be used for commercial purposes except as that licence allows.
+
+* Department of Finance (finance.gov.au): Resource Management Guides 206 (model accountable authority instructions),
+  400, 403, 406, 410, 411, 414, 415, 417, 420, 422 and 423; GrantConnect requirements; the Commonwealth grants
+  frequently asked questions; the Contract Management Guide; the Commonwealth Supplier Code of Conduct and its
+  guidance; consideration of Australian businesses; the Environmentally Sustainable Procurement Policy page; the
+  Clausebank page on paying suppliers on time; the Commonwealth Standard and Simple Grant Agreements and their user
+  guides; the grant opportunity guidelines templates. (c) Commonwealth of Australia, Department of Finance. Creative
+  Commons Attribution 4.0 International.
+
+* Department of Climate Change, Energy, the Environment and Water: Environmentally Sustainable Procurement Policy, and
+  Applying the ESP Policy. Creative Commons Attribution 4.0 International.
+
+* Department of the Treasury: Shadow economy - increasing the integrity of government procurement, and its model
+  clauses. Creative Commons Attribution 4.0 International.
+
+* Department of Employment and Workplace Relations: Australian Skills Guarantee Procurement Connected Policy (page and
+  version 1.2). Creative Commons Attribution 4.0 International.
+
+The Commonwealth Coat of Arms and agency logos are not reproduced. Every passage records the sha256 of its text and
+where it sits in its source's text; the build that produces the knowledge base fails if a passage does not match.
