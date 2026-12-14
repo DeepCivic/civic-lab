@@ -52,6 +52,8 @@ released on its own, in the same way as
 
 ```
 civic-lab/
+├── AGENTS.md                       # Guide for AI agents working here (CLAUDE.md imports it)
+├── agents/rules/                   # Engineering rules agents read on demand
 ├── .github/                        # CI + per-package release workflows
 ├── skills/                         # One directory per skill, each with a SKILL.md
 │   ├── au-gov-email-letter/
