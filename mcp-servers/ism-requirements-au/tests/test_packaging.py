@@ -15,3 +15,12 @@ def test_version_agrees():
 
 def test_kb_is_package_data():
     assert (ROOT / "src/ism_requirements_au/data/kb.json").exists()
+
+
+def test_server_json_fits_the_mcp_registry_limits():
+    # The Registry rejects a description over 100 characters at publish time, after the image is already pushed.
+    import json
+    from pathlib import Path
+
+    d = json.loads((Path(__file__).resolve().parents[1] / "server.json").read_text(encoding="utf-8"))
+    assert len(d["description"]) <= 100, len(d["description"])

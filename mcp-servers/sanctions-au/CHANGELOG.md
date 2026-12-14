@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (2026-12-14)
+
+- `server.json` description shortened to the MCP Registry's 100-character limit, which rejected 0.2.0. No change to
+  the server or its knowledge base.
+
 ## 0.2.0
 
 Adds twelve GLEIF LEI tools, rebuilt in Python from olgasafonova/gleif-mcp-server: `lei_lookup`,

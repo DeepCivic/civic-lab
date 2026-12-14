@@ -1,6 +1,6 @@
 [project]
 name = "ism-requirements-au"
-version = "0.1.0"
+version = "0.1.1"
 description = "MCP server that helps a project team build a system that can be authorised under the Australian Government Information Security Manual (ISM): derives the obligations, controls, Essentials actions and Essential Eight levels that apply, reviews a repository for what stops authorisation, and tracks control evidence as the system is built. Offline, read-only, verified quotations."
 readme = "README.md"
 license = "Apache-2.0"

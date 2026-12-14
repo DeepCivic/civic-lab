@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 (2026-12-14)
+
+- `server.json` description shortened to the MCP Registry's 100-character limit, which rejected 0.1.0. No change to
+  the server or its knowledge base.
+
 ## 0.1.0 (2026-12-14)
 
 First release.

@@ -32,3 +32,12 @@ def test_public_files_name_no_pipeline_tool_or_local_path():
     for f in ["README.md", "PROVENANCE.md", "NOTICE", "CHANGELOG.md", "Dockerfile", "server.json", *map(str, (ROOT / "src").rglob("*.py"))]:
         text = (ROOT / f).read_text(encoding="utf-8")
         assert not rx.search(text), f
+
+
+def test_server_json_fits_the_mcp_registry_limits():
+    # The Registry rejects a description over 100 characters at publish time, after the image is already pushed.
+    import json
+    from pathlib import Path
+
+    d = json.loads((Path(__file__).resolve().parents[1] / "server.json").read_text(encoding="utf-8"))
+    assert len(d["description"]) <= 100, len(d["description"])

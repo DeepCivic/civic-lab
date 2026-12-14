@@ -27,3 +27,12 @@ def test_versions_agree():
 def test_registry_name_is_verifiable():
     name = json.loads((ROOT / "server.json").read_text())["name"]
     assert f'io.modelcontextprotocol.server.name="{name}"' in (ROOT / "Dockerfile").read_text()
+
+
+def test_server_json_fits_the_mcp_registry_limits():
+    # The Registry rejects a description over 100 characters at publish time, after the image is already pushed.
+    import json
+    from pathlib import Path
+
+    d = json.loads((Path(__file__).resolve().parents[1] / "server.json").read_text(encoding="utf-8"))
+    assert len(d["description"]) <= 100, len(d["description"])
