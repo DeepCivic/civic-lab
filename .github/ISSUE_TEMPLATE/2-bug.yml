@@ -1,0 +1,34 @@
+name: Bug
+description: A crash, error, or install or Docker problem.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Leave out personal information, secrets and API keys, and use a small synthetic example where you can.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Tool
+      options:
+        - abr-au
+        - ism-requirements-au
+        - privacy-review-au
+        - procurement-grants-au
+        - sanctions-au
+        - writing-au
+        - A skill
+        - Other (CI, docs, release)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and environment
+      description: Image tag or commit, OS, and MCP client.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Steps to reproduce, and the error or traceback.
+    validations:
+      required: true

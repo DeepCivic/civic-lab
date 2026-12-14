@@ -1,0 +1,29 @@
+name: A source has changed
+description: Legislation, a rule, a register or a list a tool bundles has a newer version.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Tool
+      options:
+        - abr-au
+        - ism-requirements-au
+        - privacy-review-au
+        - procurement-grants-au
+        - sanctions-au
+        - writing-au
+        - A skill
+        - Other (CI, docs, release)
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the new version
+    validations:
+      required: true
+  - type: textarea
+    id: changed
+    attributes:
+      label: What changed, and from when
