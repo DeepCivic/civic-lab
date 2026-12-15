@@ -35,7 +35,7 @@ Responses are short by default (passage ids, a capped excerpt, the cite); pass `
 | | `ask` | The reviewed question-and-answer pairs closest to a question. Each answer is an ordered list of passages plus fields (who, provision, threshold, time limit); there is no written answer |
 | | `glossary` | Where a term is defined, quoted, and any definition taken from another instrument |
 | Computed | `which_rules_apply` | Buyer type, value, category and date: whether the CPRs bind, which issue applies, the procurement and reporting thresholds with their quotations, whether Divisions 1 and 2 apply, and the duties that follow. Exemptions are listed, not decided |
-| | `rules_in_force` | A date: which issue of the CPRs, the CGRPs and the GPJR Act applied, and the PGPA Rule's prescribed corporate and listed entities as at that date |
+| | `rules_in_force` | A date: which issue of the CPRs, the CGRPs and the GPJR Act applied, and the PGPA Rule's prescribed corporate (s 30) and listed (Schedule 1) entities as at that date, with the changes after it |
 | | `deadline` | An event and its date: the time limit as the rules state it, and the date it falls on |
 | Guided | `read_notice` | What a contract notice, approach to market, grant opportunity or grant award notice shows, what had to happen before it, and what it does not show |
 | | `grant_requirements` | What every grant needs, by selection process and by approver (official or minister), including publication on GrantConnect |

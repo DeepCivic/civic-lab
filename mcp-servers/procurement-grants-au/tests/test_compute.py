@@ -69,3 +69,32 @@ def test_a_deadline_is_refused_for_an_unknown_event_or_a_date_no_issue_covers(k)
         C.deadline(k, "contract_entered", "2020-01-01")
     with pytest.raises(ValueError, match="holds no"):
         C.deadline(k, "contract_entered", "2025-06-01")          # the synthetic r-2025 has no reporting limit
+
+
+def test_prescribed_corporate_entities_follow_their_dates(k):
+    k.entities["prescribed_corporate"]["entities"] = [
+        {"item": "1", "name": "Big Body", "in_force_from": None, "in_force_to": None, "source": "rules"},
+        {"item": "2", "name": "Gone Body", "in_force_from": None, "in_force_to": "2026-06-01", "source": "rules",
+         "repealed_by": "amend-1"},
+        {"item": "21", "name": "Later Body", "in_force_from": "2027-01-01", "in_force_to": None, "source": "amend-2"}]
+
+    def s30(d):
+        return C.rules_in_force(k, d)["prescribed_corporate"]
+    early = s30("2026-05-31")
+    assert [e["name"] for e in early["entities"]] == ["Big Body", "Gone Body"]
+    assert early["count"] == 2
+    assert {e["name"]: e["by"] for e in early["changes_after_this_date"]} == {"Gone Body": "amend-1",
+                                                                             "Later Body": "amend-2"}
+    assert "note" not in early                                            # dated entries: the list is tracked
+    assert [e["name"] for e in s30("2026-06-01")["entities"]] == ["Big Body"]           # ended from that day
+    assert [e["name"] for e in s30("2026-12-31")["entities"]] == ["Big Body"]           # not yet inserted
+    assert [e["name"] for e in s30("2027-01-01")["entities"]] == ["Big Body", "Later Body"]  # inserted that day
+    assert s30("2027-01-01")["changes_after_this_date"] == []
+
+
+def test_undated_prescribed_corporate_list_says_it_is_not_tracked(k):
+    out = C.rules_in_force(k, "2030-01-01")["prescribed_corporate"]
+    assert [e["name"] for e in out["entities"]] == ["Big Body"]          # no dates: every entry, on any day
+    assert out["entities"][0]["source"] == "rules"                       # the list's own source
+    assert out["changes_after_this_date"] == []
+    assert "not tracked by date" in out["note"]

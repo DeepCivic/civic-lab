@@ -1,6 +1,6 @@
 [project]
 name = "procurement-grants-au"
-version = "0.1.0"
+version = "0.1.1"
 description = "MCP server for people outside government on how the Australian Government buys things and gives grants: the Commonwealth Procurement Rules, the Commonwealth Grants Rules and Principles, the PGPA Act and Rule, the GPJR Act and Finance's guidance, as verbatim passages with labels, reviewed question-and-answer pairs, and thresholds and time limits worked out. Offline and read-only."
 readme = "README.md"
 license = "Apache-2.0"

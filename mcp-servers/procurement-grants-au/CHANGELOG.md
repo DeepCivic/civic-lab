@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 (2026-12-16)
+
+- `rules_in_force` reads the PGPA Rule s 30 list (prescribed corporate Commonwealth entities) by date, as it already
+  read Schedule 1: an entry applies from its `in_force_from` day until its `in_force_to` day, and entries inserted or
+  ending after the date given are under `changes_after_this_date`. Each entry now names its `source`. A knowledge base
+  whose s 30 entries carry no dates, such as the one bundled, still returns the whole list with its note that
+  amendments to s 30 are not tracked by date. No change to the bundled data.
+
 ## 0.1.0 (2026-12-14)
 
 First release.

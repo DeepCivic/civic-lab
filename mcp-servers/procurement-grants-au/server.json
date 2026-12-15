@@ -3,7 +3,7 @@
   "name": "io.github.DeepCivic/procurement-grants-au",
   "title": "Australian Government procurement and grants rules",
   "description": "Commonwealth procurement and grants rules, verbatim, with thresholds and time limits worked out.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "repository": {
     "url": "https://github.com/DeepCivic/civic-lab",
     "source": "github",
@@ -12,7 +12,7 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/deepcivic/procurement-grants-au:0.1.0",
+      "identifier": "ghcr.io/deepcivic/procurement-grants-au:0.1.1",
       "runtimeHint": "docker",
       "transport": {
         "type": "stdio"

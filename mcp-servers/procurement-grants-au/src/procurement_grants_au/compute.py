@@ -117,6 +117,18 @@ def which_rules_apply(kb: KB, buyer_type: str, value: float | None, category: st
     return out
 
 
+def _in_force(e: dict, d: dt.date) -> bool:
+    """An entity list entry applies from its in_force_from day (inclusive) until its in_force_to day (exclusive)."""
+    f, t = e.get("in_force_from"), e.get("in_force_to")
+    return not (f and d < dt.date.fromisoformat(f)) and not (t and d >= dt.date.fromisoformat(t))
+
+
+def _changes_after(e: dict, d: dt.date) -> bool:
+    """The entry is inserted or ends after this day, so the list on this day is not the list for good."""
+    f, t = e.get("in_force_from"), e.get("in_force_to")
+    return bool((f and d < dt.date.fromisoformat(f)) or (t and d < dt.date.fromisoformat(t)))
+
+
 def rules_in_force(kb: KB, date: str | None) -> dict:
     d = day(date, kb)
     issues = {}
@@ -128,16 +140,16 @@ def rules_in_force(kb: KB, date: str | None) -> dict:
                            if i.get("earlier") == "caveat" else {})}
                        if i else {"label": label, "held": False,
                                   "note": "No issue in this knowledge base applied on this date."})
-    listed = []
-    for e in kb.entities["listed"]["entities"]:
-        f, t = e.get("in_force_from"), e.get("in_force_to")
-        if f and d < dt.date.fromisoformat(f):
-            continue
-        if t and d >= dt.date.fromisoformat(t):
-            continue
-        listed.append({"clause": e["clause"], "name": e["name"], "source": e["source"]})
-    pending = [e for e in kb.entities["listed"]["entities"] if (e.get("in_force_from") and d < dt.date.fromisoformat(e["in_force_from"]))
-               or (e.get("in_force_to") and d < dt.date.fromisoformat(e["in_force_to"]))]
+    listed = [{"clause": e["clause"], "name": e["name"], "source": e["source"]}
+              for e in kb.entities["listed"]["entities"] if _in_force(e, d)]
+    pending = [e for e in kb.entities["listed"]["entities"] if _changes_after(e, d)]
+    s30 = kb.entities["prescribed_corporate"]
+    prescribed = [{"item": e["item"], "name": e["name"], "source": e.get("source", s30["source"])}
+                  for e in s30["entities"] if _in_force(e, d)]
+    s30_pending = [e for e in s30["entities"] if _changes_after(e, d)]
+    # A knowledge base whose s 30 entries carry no dates holds one compilation's list only, so say so rather than
+    # imply the list was checked against later amendments.
+    s30_dated = any("in_force_from" in e or "in_force_to" in e for e in s30["entities"])
     rule = kb.sources.get("pgpa-rule", {})
     notes = []
     rt = rule.get("register_in_force_to")
@@ -146,9 +158,13 @@ def rules_in_force(kb: KB, date: str | None) -> dict:
                      f"Register as in force until {rt}; no later compilation is held. The entity lists apply the "
                      "amending instruments held here, by their dates.")
     return {"date": d.isoformat(), "date_given": date is not None, "issues": issues,
-            "prescribed_corporate": {"pinpoint": "PGPA Rule s 30", "count": len(kb.entities["prescribed_corporate"]["entities"]),
-                                     "entities": kb.entities["prescribed_corporate"]["entities"],
-                                     "note": "As in the compilation held; amendments to s 30 are not tracked by date."},
+            "prescribed_corporate": {"pinpoint": "PGPA Rule s 30", "count": len(prescribed), "entities": prescribed,
+                                     "changes_after_this_date": [{"item": e["item"], "name": e["name"],
+                                                                  "from": e.get("in_force_from"), "to": e.get("in_force_to"),
+                                                                  "by": e.get("repealed_by") or e.get("source", s30["source"])}
+                                                                 for e in s30_pending],
+                                     **({} if s30_dated else
+                                        {"note": "As in the compilation held; amendments to s 30 are not tracked by date."})},
             "listed_entities": {"pinpoint": "PGPA Rule Sch 1", "count": len(listed), "entities": listed,
                                 "changes_after_this_date": [{"clause": e["clause"], "name": e["name"],
                                                              "from": e.get("in_force_from"), "to": e.get("in_force_to"),
