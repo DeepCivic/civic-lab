@@ -82,12 +82,13 @@ class Screener:
 
     def dataset(self, source: str) -> store.Dataset | None:
         """The current dataset, reloaded if another process has refreshed it since the last call."""
-        ptr = store.pointer(self.root or store.data_dir(), source)
-        if ptr is None:
+        cur = store.current(source, self.root)
+        if cur is None:
             return None
+        version, checked, _ = cur
         cached = self._ds.get(source)
-        if cached and cached.version == f"{source}:{ptr['snapshot_id']}":
-            ds = dataclasses.replace(cached, checked_at=dt.datetime.fromisoformat(ptr["checked_at"]))
+        if cached and cached.version == version:
+            ds = dataclasses.replace(cached, checked_at=checked)
         else:
             ds = store.load(source, self.root)
             self._index.pop(source, None)
@@ -130,7 +131,8 @@ class Screener:
                 continue
             age = self.age_days(ds, at)
             out["datasets"][source] = {
-                "available": True, "dataset_version": ds.version, "records": ds.meta["record_count"],
+                "available": True, "dataset_version": ds.version, "origin": ds.origin,
+                "records": ds.meta["record_count"],
                 "source_url": ds.meta.get("source_url"), "retrieved_at": ds.meta["retrieved_at"],
                 "last_confirmed_at": ds.checked_at.isoformat(), "age_days": age,
                 "stale": age > _max_age(source), "stale_after_days": _max_age(source),

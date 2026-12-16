@@ -1,4 +1,5 @@
-"""Synthetic fixtures. Every name, number and record here is invented; no real list data is committed."""
+"""Synthetic fixtures. Every name, number and record here is invented. The real DFAT snapshot the package ships
+(src/sanctions_au/data/dfat.json) is hidden from every test except test_bundled_data.py, which checks that file."""
 
 from __future__ import annotations
 
@@ -119,6 +120,15 @@ def root(tmp_path, files, monkeypatch) -> Path:
     store.commit("dfat", x, recs, {"list_date": facts["list_date"]}, root=r)
     store.commit("abf", j, abf.parse(j.read_bytes()), {}, root=r)
     return r
+
+
+SHIPPED_BUNDLE_DIR = store.BUNDLED_DIR
+
+
+@pytest.fixture(autouse=True)
+def no_bundled_snapshot(tmp_path_factory, monkeypatch):
+    """Screen only against the synthetic data a test installs, never against the snapshot the package ships."""
+    monkeypatch.setattr(store, "BUNDLED_DIR", tmp_path_factory.mktemp("no-bundle"))
 
 
 NOW = dt.datetime.now(dt.timezone.utc)

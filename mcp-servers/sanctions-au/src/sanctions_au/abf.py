@@ -19,11 +19,14 @@ from typing import Any
 
 import httpx
 
+from . import __version__
 from .store import DatasetError
 
 PAGE_URL = "https://www.abf.gov.au/about-us/what-we-do/sponsor-sanctions/register-of-sanctioned-sponsors"
 ENDPOINT_URL = "https://www.abf.gov.au/_layouts/15/api/Data.aspx/GetSanctionsData"
-USER_AGENT = "sanctions-au (+https://github.com/DeepCivic/civic-lab)"
+# The name and version only. DFAT's site refuses a user agent with a URL in it (403) and resets the connection for
+# one that names github, so the earlier "sanctions-au (+https://github.com/...)" stopped every DFAT refresh.
+USER_AGENT = f"sanctions-au/{__version__}"
 MAX_BYTES = 50_000_000
 
 REQUIRED = ["sponsorname", "tradingname", "abn", "state", "postcode", "sanctionimposed", "sanctionimposeddate",

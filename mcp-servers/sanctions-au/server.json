@@ -3,7 +3,7 @@
   "name": "io.github.DeepCivic/sanctions-au",
   "title": "Australian sanctions screening (unofficial)",
   "description": "Unofficial: screen against the DFAT Consolidated List and ABF sanctioned sponsors, offline.",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "repository": {
     "url": "https://github.com/DeepCivic/civic-lab",
     "source": "github",
@@ -12,7 +12,7 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/deepcivic/sanctions-au:0.2.1",
+      "identifier": "ghcr.io/deepcivic/sanctions-au:0.3.0",
       "transport": {
         "type": "stdio"
       },
