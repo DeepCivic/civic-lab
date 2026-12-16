@@ -10,10 +10,13 @@ Derived components:
       A Python port of Harper's `starts_with_vowel` logic
       (harper-core/src/indefinite_article.rs).
 
-  * src/writing_au/_phrase_data.py
+  * src/writing_au/data/phrases.json
       Phrase-correction data extracted from Harper's `phrase_set_corrections`
       rule set (harper-core/src/linting/phrase_set_corrections/mod.rs).
-      Regenerate with tools/generate_phrase_data.py.
+      Regenerate with tools/generate_phrase_data.py, which records the Harper
+      commit it was read at in the file's `source.commit`. The current data
+      predates that record: its commit is not known (`null`) until the next
+      regeneration.
 
 A copy of the Apache License 2.0 is available at:
   https://www.apache.org/licenses/LICENSE-2.0
@@ -22,3 +25,44 @@ A copy of the Apache License 2.0 is available at:
 
 This project also bundles the en_AU Hunspell dictionary; see
 src/writing_au/dictionaries/en_AU/LICENSE for its terms.
+
+----
+
+This project bundles the Carnegie Mellon Pronouncing Dictionary (cmudict 0.7a),
+as packaged by NLTK, so the reading level works with no network:
+
+  * src/writing_au/data/nltk_data/corpora/cmudict.zip
+      From https://github.com/nltk/nltk_data, file packages/corpora/cmudict.zip
+      at commit 5f09e470fe339e1a119dd174ca284129a3c7a5bb (sha256
+      d07cca47fd72ad32ea9d8ad1219f85301eeaf4568f8b6b73747506a71fb5afd6),
+      unmodified. textstat reads it through NLTK to count syllables.
+
+  Copyright (C) 1993-2008 Carnegie Mellon University. All rights reserved.
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions
+  are met:
+
+  1. Redistributions of source code must retain the above copyright
+     notice, this list of conditions and the following disclaimer.
+     The contents of this file are deemed to be source code.
+
+  2. Redistributions in binary form must reproduce the above copyright
+     notice, this list of conditions and the following disclaimer in
+     the documentation and/or other materials provided with the
+     distribution.
+
+  THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY ``AS IS'' AND
+  ANY EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL CARNEGIE MELLON UNIVERSITY
+  NOR ITS EMPLOYEES BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+  The full notice, with the dictionary's description, is the README inside
+  the archive (cmudict/README).

@@ -94,7 +94,8 @@ describes it.
 | Path | Why | Instead |
 | :--- | :--- | :--- |
 | `mcp-servers/*/src/*/data/kb.json` | Generated knowledge bases. Quotations are verbatim source text with hashes and offsets | Never hand-edit. A change arrives as a whole regenerated file in its own change, with `NOTICE` and `CHANGELOG` updated |
-| `mcp-servers/writing-au/src/writing_au/_phrase_data.py` | Generated from Harper (Apache-2.0) | `tools/generate_phrase_data.py` |
+| `mcp-servers/writing-au/src/writing_au/data/phrases.json` | Generated from Harper (Apache-2.0); records the Harper commit | `tools/generate_phrase_data.py` |
+| `mcp-servers/writing-au/src/writing_au/data/nltk_data/` | Third-party data: NLTK's packaging of the CMU Pronouncing Dictionary (BSD-style) | Nothing |
 | `mcp-servers/writing-au/src/writing_au/dictionaries/` | Third-party dictionary data | Nothing |
 | `mcp-servers/*/NOTICE`, `mcp-servers/*/LICENSE`, `LICENSE`, `agents/LICENSE-UPSTREAM` | Licence and attribution records | Change only when the licensing actually changes |
 | `mcp-servers/*/tests/fixtures/bad/` | Deliberately bad inputs that detectors must catch | Add a fixture; never "fix" one |

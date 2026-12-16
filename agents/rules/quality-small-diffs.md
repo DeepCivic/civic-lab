@@ -12,7 +12,7 @@ tags: quality, review
 Large changes are hard to review, hide defects and are painful to revert. Aim for under 500
 changed lines and under 10 code files, with each change doing one thing.
 
-Generated files (`kb.json`, `_phrase_data.py`), lock files and documentation don't count
+Generated files (`kb.json`, `phrases.json`), lock files and documentation don't count
 toward the limit. A regenerated knowledge base belongs in a change of its own, so its diff
 isn't mixed up with code.
 

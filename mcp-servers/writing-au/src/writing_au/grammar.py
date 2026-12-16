@@ -15,10 +15,15 @@ This is rule/data-driven, not a statistical parser. POS-tagger-dependent checks
 
 from __future__ import annotations
 
+import json
 import re
+from importlib import resources
 
-from ._phrase_data import PHRASE_CORRECTIONS
 from .indefinite_article import CONSONANT, EITHER, VOWEL, starts_with_vowel_sound
+
+# Generated from Harper by tools/generate_phrase_data.py; data/phrases.json records the commit it was read at.
+PHRASE_CORRECTIONS: dict[str, list[str]] = json.loads(
+    resources.files("writing_au").joinpath("data/phrases.json").read_text(encoding="utf-8"))["phrases"]
 
 _DIALECT = "australian"
 

@@ -1,19 +1,24 @@
-"""Regenerate ``_phrase_data.py`` from Harper's phrase_set_corrections source.
+"""Regenerate ``data/phrases.json`` from Harper's phrase_set_corrections source.
 
 Usage:
-    python tools/generate_phrase_data.py /path/to/harper/harper-core/src/linting/phrase_set_corrections/mod.rs
+    python tools/generate_phrase_data.py MOD_RS [--commit SHA] [--out PATH]
 
-Extracts both the 1-to-1 and many-to-many phrase mappings and writes them to
-src/writing_au/_phrase_data.py. Harper is Apache-2.0 licensed; see NOTICE.
+MOD_RS is harper-core/src/linting/phrase_set_corrections/mod.rs from a Harper checkout; --commit is the Harper
+commit it was read at, recorded in the file so the data names its exact source (NOTICE). Extracts both the 1-to-1
+and many-to-many phrase mappings and writes them, sorted, to src/writing_au/data/phrases.json (or --out). The same
+source gives the same file byte for byte. Harper is Apache-2.0 licensed; see NOTICE.
 """
 
 from __future__ import annotations
 
+import argparse
+import json
 import re
-import sys
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "src" / "writing_au" / "_phrase_data.py"
+OUT = Path(__file__).resolve().parent.parent / "src" / "writing_au" / "data" / "phrases.json"
+SCHEMA = "writing-au/phrases@1"
+SOURCE_PATH = "harper-core/src/linting/phrase_set_corrections/mod.rs"
 
 
 def _norm(s: str) -> str:
@@ -42,26 +47,30 @@ def extract(src: str) -> dict[str, list[str]]:
     return {k: v for k, v in phrases.items() if k and v and any(_norm(x) != k for x in v)}
 
 
-def main() -> None:
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    phrases = dict(sorted(extract(Path(sys.argv[1]).read_text(encoding="utf-8")).items()))
-    lines = [
-        '"""Phrase-correction data for the grammar checker.',
-        "",
-        "Auto-generated from Harper's `phrase_set_corrections` rule set",
-        "(https://github.com/Automattic/harper, Apache-2.0). Each entry maps a",
-        "non-standard phrase to one or more suggested corrections. Do not edit by",
-        "hand; regenerate with tools/generate_phrase_data.py. See NOTICE.",
-        '"""',
-        "",
-        "# bad phrase (lower-case, single-spaced) -> list of suggested corrections",
-        "PHRASE_CORRECTIONS = {",
-        *[f"    {k!r}: {v!r}," for k, v in phrases.items()],
-        "}",
-    ]
-    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Wrote {len(phrases)} phrases to {OUT}")
+def document(phrases: dict[str, list[str]], commit: str | None) -> dict:
+    return {
+        "schema": SCHEMA,
+        "about": "Phrase-correction data for the grammar checker, extracted from Harper's phrase_set_corrections rule "
+                 "set (Apache-2.0). Each entry maps a non-standard phrase (lower-case, single-spaced) to one or more "
+                 "suggested corrections. Do not edit by hand; regenerate with tools/generate_phrase_data.py. See NOTICE.",
+        "source": {"repo": "https://github.com/Automattic/harper", "path": SOURCE_PATH, "commit": commit,
+                   "licence": "Apache-2.0"},
+        "phrases": dict(sorted(phrases.items())),
+    }
+
+
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("mod_rs", type=Path)
+    ap.add_argument("--commit", help="the Harper commit MOD_RS was read at")
+    ap.add_argument("--out", type=Path, default=OUT)
+    a = ap.parse_args(argv)
+    if a.commit is not None and not re.fullmatch(r"[0-9a-f]{40}", a.commit):
+        ap.error("--commit must be a full 40-character commit id")
+    doc = document(extract(a.mod_rs.read_text(encoding="utf-8")), a.commit)
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    a.out.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"Wrote {len(doc['phrases'])} phrases to {a.out}")
 
 
 if __name__ == "__main__":

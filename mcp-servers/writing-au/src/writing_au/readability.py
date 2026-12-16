@@ -8,7 +8,22 @@ age (age in years is roughly grade + 5).
 
 from __future__ import annotations
 
+from importlib import resources
+
 import textstat
+
+# textstat (0.7.10 and later) counts syllables with NLTK's CMU Pronouncing Dictionary and downloads it on first use,
+# which fails with no network. The package bundles that corpus (data/nltk_data/corpora/cmudict.zip, see NOTICE) and
+# puts it first on NLTK's search path, so the reading level never reaches for the network and every install counts
+# with the same copy. An older textstat that does not use NLTK needs none of this.
+try:
+    import nltk
+except ImportError:  # pragma: no cover - textstat without NLTK
+    nltk = None
+if nltk is not None:
+    _NLTK_DATA = str(resources.files("writing_au").joinpath("data/nltk_data"))
+    if _NLTK_DATA not in nltk.data.path:
+        nltk.data.path.insert(0, _NLTK_DATA)
 
 
 def _year_level(grade: float) -> str:

@@ -11,7 +11,11 @@ checks for Australian English writing:
 | `get_reading_level` | Reading age / grade level mapped to the Australian school year. |
 
 All checks are deterministic and run fully offline — the same input always
-produces the same output, with no network calls or LLM inference.
+produces the same output, with no network calls or LLM inference. Everything
+they read ships in the package: the en_AU dictionary, the phrase corrections
+(`src/writing_au/data/phrases.json`) and the CMU Pronouncing Dictionary that the
+reading level counts syllables with (`src/writing_au/data/nltk_data/`, which
+textstat would otherwise download on first use).
 
 ## How it works
 
@@ -29,7 +33,8 @@ produces the same output, with no network calls or LLM inference.
   rule/data-driven, not a statistical parser.
 - **Reading level** — [`textstat`](https://github.com/textstat/textstat)
   computes the Flesch-Kincaid grade, which is mapped to an Australian year level
-  (Foundation → Year 12 → Tertiary) and an approximate reading age.
+  (Foundation → Year 12 → Tertiary) and an approximate reading age. Syllables are
+  counted with the bundled CMU Pronouncing Dictionary (see [NOTICE](NOTICE)).
 
 ## Install
 
