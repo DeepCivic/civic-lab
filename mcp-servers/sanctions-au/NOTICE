@@ -5,16 +5,32 @@ sanctions-au is an unofficial, independent tool. It is not affiliated with, endo
 by the Department of Foreign Affairs and Trade, the Australian Border Force, the Department of
 Home Affairs or the Commonwealth of Australia.
 
-This software contains no list data. `sanctions-au refresh` downloads, or imports, two published
-datasets, and screens only against the copy you hold:
+This package includes one dataset, src/sanctions_au/data/dfat.json, a snapshot of:
 
 * DFAT Consolidated List: published by the Department of Foreign Affairs and Trade at
   https://www.dfat.gov.au/international-relations/security/sanctions/consolidated-list
+  (workbook: https://www.dfat.gov.au/sites/default/files/Australian_Sanctions_Consolidated_List.xlsx)
+
+  Source: Department of Foreign Affairs and Trade website – www.dfat.gov.au
+  Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/ . DFAT's copyright page,
+  https://www.dfat.gov.au/about-us/about-this-website/copyright , states that, with the exception of
+  the Commonwealth Coat of Arms and where otherwise noted, all material on the website is provided
+  under that licence, and gives the attribution above (read 16 December 2026). The workbook carries no
+  other terms.
+
+  Changes: the workbook is parsed into one record per listing, with its aliases and original-script
+  names grouped under it. No listing is added, removed or edited. The file records when the workbook
+  was retrieved and its SHA-256; the workbook itself is not included.
+
+The package includes no ABF data. `sanctions-au refresh` downloads, or imports, the DFAT list (for a
+newer copy than the one included) and:
+
 * ABF Register of Sanctioned Sponsors: published by the Australian Border Force at
   https://www.abf.gov.au/about-us/what-we-do/sponsor-sanctions/register-of-sanctioned-sponsors
   The page states that it is published under subsection 140K(4) of the Migration Act 1958.
 
-The reuse licences and terms of both publications have NOT been checked by the authors of this
+The reuse licence and terms of the ABF register have NOT been checked by the authors of this
 package. Check them before redistributing a snapshot or a result derived from one. The ABF register
 includes the names of individuals who are sole-trader sponsors; treat results as personal
 information where they identify a person.

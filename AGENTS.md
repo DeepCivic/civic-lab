@@ -94,6 +94,7 @@ describes it.
 | Path | Why | Instead |
 | :--- | :--- | :--- |
 | `mcp-servers/*/src/*/data/kb.json` | Generated knowledge bases. Quotations are verbatim source text with hashes and offsets | Never hand-edit. A change arrives as a whole regenerated file in its own change, with `NOTICE` and `CHANGELOG` updated |
+| `mcp-servers/sanctions-au/src/sanctions_au/data/dfat.json` | Generated from DFAT's published workbook (CC BY 4.0); its hashes are checked on load, so an edit makes it refuse to load | `tools/build_dfat_bundle.py` |
 | `mcp-servers/writing-au/src/writing_au/data/phrases.json` | Generated from Harper (Apache-2.0); records the Harper commit | `tools/generate_phrase_data.py` |
 | `mcp-servers/writing-au/src/writing_au/data/nltk_data/` | Third-party data: NLTK's packaging of the CMU Pronouncing Dictionary (BSD-style) | Nothing |
 | `mcp-servers/writing-au/src/writing_au/dictionaries/` | Third-party dictionary data | Nothing |

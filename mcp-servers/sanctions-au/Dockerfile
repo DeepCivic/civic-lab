@@ -1,4 +1,5 @@
-# One image, three uses (the same volume holds the snapshots):
+# One image, three uses. The image includes a DFAT snapshot (data/dfat.json), so DFAT screening works with no volume;
+# a volume holds refreshed snapshots (a newer DFAT list, and the ABF register):
 #   docker run --rm -v sanctions-data:/data IMAGE refresh              # fetch/refresh the data (needs network)
 #   docker run -i --rm -v sanctions-data:/data:ro IMAGE                # stdio MCP server (default), no network needed
 #   docker run --rm -p 8000:8000 -v sanctions-data:/data:ro IMAGE serve --http
@@ -17,7 +18,7 @@ RUN pip install --no-cache-dir . \
  && useradd --create-home --uid 10001 sanctions \
  && mkdir /data && chown sanctions:sanctions /data
 
-# The image holds no list data. HOST=0.0.0.0 only matters with --http, where the container
+# Refreshed data lives in /data, never in the image. HOST=0.0.0.0 only matters with --http, where the container
 # port is the boundary; publish it deliberately.
 ENV SANCTIONS_DATA_DIR=/data \
     HOST=0.0.0.0 \

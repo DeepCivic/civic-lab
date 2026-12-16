@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+- **Ships a DFAT Consolidated List snapshot** (`src/sanctions_au/data/dfat.json`, CC BY 4.0, attributed in
+  [NOTICE](NOTICE)), so DFAT screening works straight after install, with no refresh. It holds exactly the records
+  and hashes that `refresh --dfat-file` would store from the same workbook, and is checked against its own hashes
+  when loaded. Screening uses whichever copy was confirmed against DFAT more recently, the bundled one or the data
+  directory's; `dataset_status` names it (`origin`: `bundled` or `data_dir`). A refresh is refused if it would drop
+  below half the records of the dataset in use, bundled or not. A damaged bundle is reported, and never screened
+  against. `tools/build_dfat_bundle.py` regenerates it. The ABF register is not bundled.
+- **DFAT refreshes work again.** DFAT's site refuses a user agent that contains a URL, and resets the connection
+  for one that names github, so every download as `sanctions-au (+https://github.com/DeepCivic/civic-lab)` failed.
+  The client now identifies itself as `sanctions-au/<version>`.
+- Refreshed records are written as bytes, so a snapshot made on Windows hashes the same as one made elsewhere.
+
 ## 0.2.1 (2026-12-14)
 
 - `server.json` description shortened to the MCP Registry's 100-character limit, which rejected 0.2.0. No change to

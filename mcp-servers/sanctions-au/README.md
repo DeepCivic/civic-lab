@@ -1,8 +1,8 @@
 # Sanctions MCP (Australia)
 
 An [MCP](https://modelcontextprotocol.io) server that screens people, organisations, vessels and
-sponsors against two Australian sources, from **locally held, versioned snapshots**, and (optionally) looks up
-Legal Entity Identifiers at GLEIF:
+sponsors against two Australian sources, from **locally held, versioned snapshots** (a DFAT snapshot ships with the
+package), and (optionally) looks up Legal Entity Identifiers at GLEIF:
 
 - the **DFAT Consolidated List** (sanctions designations), and
 - the **ABF Register of Sanctioned Sponsors** (sponsors sanctioned for breaching their obligations).
@@ -41,7 +41,9 @@ stderr, and offers no tools.
 
 ## Quick start
 
-1. Install [uv](https://docs.astral.sh/uv/), then fetch the data once (this is the only step that uses the network):
+1. Install [uv](https://docs.astral.sh/uv/). DFAT screening works straight away, from the snapshot the package
+   ships (see [The bundled DFAT snapshot](#the-bundled-dfat-snapshot)). For the ABF register, and for a DFAT list
+   newer than the package's, fetch the data (this is the only step that uses the network):
 
    ```bash
    SANCTIONS="uvx --from git+https://github.com/DeepCivic/civic-lab#subdirectory=mcp-servers/sanctions-au sanctions-au"
@@ -74,6 +76,22 @@ the file in a browser and import it: `refresh --dfat-file FILE` (the `.xlsx`) or
 - **Staleness is measured from the last confirmation**, not the last change, so an unchanged list is not "stale" just
   because nothing was published. Warnings appear after 7 days (DFAT) and 35 days (ABF); override with
   `SANCTIONS_DFAT_MAX_AGE_DAYS` and `SANCTIONS_ABF_MAX_AGE_DAYS`.
+
+## The bundled DFAT snapshot
+
+The package ships `src/sanctions_au/data/dfat.json`: the DFAT Consolidated List as published, parsed by the same
+parser a refresh uses, with the same records hash and the same `dataset_version` a refresh of that workbook would
+store. It records when the workbook was retrieved and the workbook's SHA-256. It is regenerated from DFAT's workbook
+by `tools/build_dfat_bundle.py`, never edited by hand, and is checked against its own hashes when loaded: a damaged
+copy is reported and never screened against.
+
+- **Which copy is used.** Whichever was confirmed against DFAT more recently: a refresh newer than the package wins,
+  and a package newer than your last refresh wins. On a tie, your refreshed copy. `dataset_status` says which
+  (`origin`: `bundled` or `data_dir`), and every result quotes its `dataset_version`.
+- **Staleness is the same rule.** The bundled copy's age is counted from its retrieval, so it is stale 7 days after
+  the list was fetched for the release, not 7 days after you installed it. Refresh to clear the warning.
+- **Only DFAT.** The ABF register is not bundled: refresh it yourself.
+- Licensed CC BY 4.0 by DFAT; see [NOTICE](NOTICE) for the attribution and what was changed.
 
 ## How matching works
 
@@ -137,7 +155,8 @@ several defects in the Go server (the reporting-exceptions URL and field names, 
 
 ## Docker
 
-The image holds no data and defaults to a stdio server:
+The image includes the DFAT snapshot, so DFAT screening needs no volume. Refreshed data (a newer DFAT list, and the
+ABF register) lives in a volume. It defaults to a stdio server:
 
 ```bash
 docker run --rm -v sanctions-data:/data ghcr.io/deepcivic/sanctions-au refresh
@@ -155,12 +174,13 @@ platform's authentication.
 ## Terms of use
 
 Unofficial software, provided as is. Confirm any match against the current DFAT and ABF publications before acting.
-Check the reuse terms of both publications before redistributing data (see [NOTICE](NOTICE)).
+The DFAT list is CC BY 4.0: keep the attribution in [NOTICE](NOTICE) when you redistribute it. The ABF register's
+reuse terms have not been checked: check them before redistributing ABF data.
 
 ## Development
 
 ```bash
 cd mcp-servers/sanctions-au
 uv venv && uv pip install -e ".[dev]"
-uv run pytest        # synthetic, invented data only; no network
+uv run pytest        # no network; synthetic, invented data, except tests/test_bundled_data.py, which checks the shipped dfat.json
 ```
