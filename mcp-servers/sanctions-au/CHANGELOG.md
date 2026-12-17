@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 0.3.0 (2026-12-17)
 
 - **Ships a DFAT Consolidated List snapshot** (`src/sanctions_au/data/dfat.json`, CC BY 4.0, attributed in
   [NOTICE](NOTICE)), so DFAT screening works straight after install, with no refresh. It holds exactly the records
