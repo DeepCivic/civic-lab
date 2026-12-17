@@ -56,7 +56,20 @@ python -m writing_au.server --http   # streamable-HTTP on 0.0.0.0:8000/mcp
 The `--http` mode (also enabled by `MCP_TRANSPORT=http`) serves stateless
 streamable-HTTP and honours `HOST`/`PORT`. It's the form managed MCP hosts
 require — see [deploy/aws](deploy/aws/README.md) for AWS Bedrock AgentCore
-Runtime (Docker image included).
+Runtime.
+
+### Docker
+
+Each release publishes `ghcr.io/deepcivic/writing-au:<version>` for
+linux/amd64 and linux/arm64. It needs no network and no volume.
+
+```bash
+docker run -i --rm ghcr.io/deepcivic/writing-au:0.1.0                 # stdio
+docker run --rm -p 8000:8000 ghcr.io/deepcivic/writing-au:0.1.0 --http  # HTTP on /mcp
+```
+
+For a host that starts the image without arguments or environment, build it
+with HTTP as the default: `--build-arg MCP_TRANSPORT=http`.
 
 ### Register with Claude Code / Claude Desktop
 

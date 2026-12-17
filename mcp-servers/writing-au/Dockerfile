@@ -1,15 +1,31 @@
-# AWS Bedrock AgentCore Runtime requires linux/arm64.
-FROM --platform=linux/arm64 python:3.15-slim
+#   docker run -i --rm IMAGE                                  # stdio MCP server (default)
+#   docker run --rm -p 8000:8000 IMAGE --http                 # streamable-HTTP on /mcp, stateless
+#   docker run --rm -p 8000:8000 -e MCP_TRANSPORT=http IMAGE  # the same, set by environment
+# Everything is offline: the dictionary, phrase data and pronouncing dictionary ship in the image.
+# Multi-arch: `docker buildx build --platform linux/amd64,linux/arm64 .`
+# A host that can only run the image as it starts, such as AWS Bedrock AgentCore Runtime (linux/arm64, HTTP), builds
+# it with HTTP as the default: `docker buildx build --platform linux/arm64 --build-arg MCP_TRANSPORT=http .`
+FROM python:3.15-slim
+
+LABEL io.modelcontextprotocol.server.name="io.github.DeepCivic/writing-au" \
+      org.opencontainers.image.source="https://github.com/DeepCivic/civic-lab" \
+      org.opencontainers.image.description="Deterministic Australian English writing checks: spelling, grammar and reading level, offline." \
+      org.opencontainers.image.licenses="Apache-2.0"
 
 WORKDIR /app
-
-# Install the package (pure-Python deps; the en_AU dictionary is bundled).
 COPY pyproject.toml README.md LICENSE NOTICE ./
 COPY src ./src
-RUN pip install --no-cache-dir .
+RUN pip install --no-cache-dir . \
+ && useradd --create-home --uid 10001 writer
 
-# AgentCore expects the MCP server on 0.0.0.0:8000/mcp.
+# stdio unless built or run with MCP_TRANSPORT=http. HOST=0.0.0.0 only matters in HTTP mode, where the container
+# port is the boundary; publish it deliberately.
+ARG MCP_TRANSPORT=stdio
+ENV MCP_TRANSPORT=${MCP_TRANSPORT} \
+    HOST=0.0.0.0 \
+    PORT=8000 \
+    PYTHONUNBUFFERED=1
+USER writer
 EXPOSE 8000
 
-# Serve streamable-HTTP, stateless, on /mcp (see writing_au.server.main).
-CMD ["python", "-m", "writing_au.server", "--http"]
+ENTRYPOINT ["writing-au"]

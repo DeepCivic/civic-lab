@@ -11,7 +11,8 @@ meets its protocol contract:
 | `POST /mcp` endpoint | FastMCP's default streamable path is `/mcp` |
 | `application/json` + `text/event-stream` | handled by FastMCP |
 | Accept the platform `Mcp-Session-Id` header | handled by FastMCP |
-| **linux/arm64** container | `Dockerfile` pins `--platform=linux/arm64` |
+| **linux/arm64** container | build with `--platform linux/arm64` (the published image is also multi-arch) |
+| Starts in HTTP mode with no arguments | build with `--build-arg MCP_TRANSPORT=http` (the image defaults to stdio) |
 
 Verify locally first:
 
@@ -35,11 +36,11 @@ agentcore launch
 ```bash
 ACCOUNT=123456789012; REGION=ap-southeast-2; REPO=writing-au
 
-# 1. Build ARM64 image and push to ECR
+# 1. Build an ARM64 image that serves HTTP by default, and push it to ECR
 aws ecr create-repository --repository-name $REPO --region $REGION
 aws ecr get-login-password --region $REGION \
   | docker login --username AWS --password-stdin $ACCOUNT.dkr.ecr.$REGION.amazonaws.com
-docker buildx build --platform linux/arm64 \
+docker buildx build --platform linux/arm64 --build-arg MCP_TRANSPORT=http \
   -t $ACCOUNT.dkr.ecr.$REGION.amazonaws.com/$REPO:latest --push .
 
 # 2. Create the execution role (trust policy in trust-policy.json)
