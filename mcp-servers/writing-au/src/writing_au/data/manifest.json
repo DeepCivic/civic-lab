@@ -1,0 +1,16 @@
+{
+ "dataset": "writing-au",
+ "version": "9ddf6b5b6d3306399bec26c6e2e4beedb6563998",
+ "schema_version": "writing-au/phrases@1",
+ "generated_at_utc": "2026-12-18T22:14:13Z",
+ "pipeline_run": "local",
+ "file": "phrases.json",
+ "sha256": "ddb4bbb45fa82627b58391bbcc20285ee8e48bfb9a320c88dfb91cacd7e7c98e",
+ "bytes": 27937,
+ "counts": {
+  "phrases": 571
+ },
+ "sources": [],
+ "licence": "Apache-2.0 (Harper's phrase_set_corrections, https://github.com/Automattic/harper)",
+ "update_frequency": "monthly"
+}

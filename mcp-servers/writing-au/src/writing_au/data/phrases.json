@@ -4,7 +4,7 @@
  "source": {
   "repo": "https://github.com/Automattic/harper",
   "path": "harper-core/src/linting/phrase_set_corrections/mod.rs",
-  "commit": null,
+  "commit": "9ddf6b5b6d3306399bec26c6e2e4beedb6563998",
   "licence": "Apache-2.0"
  },
  "phrases": {
@@ -103,6 +103,136 @@
    "awaits",
    "waits for"
   ],
+  "back hand compliment": [
+   "backhanded compliment"
+  ],
+  "back hand compliments": [
+   "backhanded compliments"
+  ],
+  "back-hand compliment": [
+   "backhanded compliment"
+  ],
+  "back-hand compliments": [
+   "backhanded compliments"
+  ],
+  "backhand compliment": [
+   "backhanded compliment"
+  ],
+  "backhand compliments": [
+   "backhanded compliments"
+  ],
+  "backward engineer": [
+   "reverse engineer"
+  ],
+  "backward engineered": [
+   "reverse engineered"
+  ],
+  "backward engineering": [
+   "reverse engineering"
+  ],
+  "backward engineers": [
+   "reverse engineers"
+  ],
+  "backward-engineer": [
+   "reverse-engineer"
+  ],
+  "backward-engineered": [
+   "reverse-engineered"
+  ],
+  "backward-engineering": [
+   "reverse-engineering"
+  ],
+  "backward-engineers": [
+   "reverse-engineers"
+  ],
+  "backwards engineer": [
+   "reverse engineer"
+  ],
+  "backwards engineered": [
+   "reverse engineered"
+  ],
+  "backwards engineering": [
+   "reverse engineering"
+  ],
+  "backwards engineers": [
+   "reverse engineers"
+  ],
+  "backwards-engineer": [
+   "reverse-engineer"
+  ],
+  "backwards-engineered": [
+   "reverse-engineered"
+  ],
+  "backwards-engineering": [
+   "reverse-engineering"
+  ],
+  "backwards-engineers": [
+   "reverse-engineers"
+  ],
+  "bain of her existance": [
+   "bane of her existence"
+  ],
+  "bain of her existence": [
+   "bane of her existence"
+  ],
+  "bain of his existance": [
+   "bane of his existence"
+  ],
+  "bain of his existence": [
+   "bane of his existence"
+  ],
+  "bain of its existance": [
+   "bane of its existence"
+  ],
+  "bain of its existence": [
+   "bane of its existence"
+  ],
+  "bain of my existance": [
+   "bane of my existence"
+  ],
+  "bain of my existence": [
+   "bane of my existence"
+  ],
+  "bain of our existance": [
+   "bane of our existence"
+  ],
+  "bain of our existence": [
+   "bane of our existence"
+  ],
+  "bain of their existance": [
+   "bane of their existence"
+  ],
+  "bain of their existence": [
+   "bane of their existence"
+  ],
+  "bain of your existance": [
+   "bane of your existence"
+  ],
+  "bain of your existence": [
+   "bane of your existence"
+  ],
+  "bane marie": [
+   "bain marie"
+  ],
+  "bane maries": [
+   "bains marie",
+   "bain maries"
+  ],
+  "bane-marie": [
+   "bain-marie"
+  ],
+  "bane-maries": [
+   "bains-marie",
+   "bain-maries"
+  ],
+  "banes marie": [
+   "bains marie",
+   "bain maries"
+  ],
+  "banes-marie": [
+   "bains-marie",
+   "bain-maries"
+  ],
   "be use to": [
    "be used to"
   ],
@@ -157,6 +287,18 @@
   "client's side": [
    "client-side"
   ],
+  "combinate": [
+   "combine"
+  ],
+  "combinated": [
+   "combined"
+  ],
+  "combinates": [
+   "combines"
+  ],
+  "combinating": [
+   "combining"
+  ],
   "commitment toward": [
    "commitment to"
   ],
@@ -183,6 +325,12 @@
   ],
   "compulsing": [
    "compelling"
+  ],
+  "condensated": [
+   "condensed"
+  ],
+  "condensating": [
+   "condensing"
   ],
   "conform that": [
    "confirm that"
@@ -232,6 +380,18 @@
   "copywrote": [
    "copyrighted"
   ],
+  "dabble down": [
+   "double down"
+  ],
+  "dabbled down": [
+   "doubled down"
+  ],
+  "dabbles down": [
+   "doubles down"
+  ],
+  "dabbling down": [
+   "doubling down"
+  ],
   "date back from": [
    "date from",
    "date back to"
@@ -271,6 +431,12 @@
   ],
   "digestive tracks": [
    "digestive tracts"
+  ],
+  "dir": [
+   "directory"
+  ],
+  "dirs": [
+   "directories"
   ],
   "discuss about": [
    "discuss"
@@ -590,6 +756,9 @@
   "govts": [
    "governments"
   ],
+  "greater extend": [
+   "greater extent"
+  ],
   "grind to halt": [
    "grind to a halt"
   ],
@@ -604,6 +773,18 @@
   ],
   "had past": [
    "had passed"
+  ],
+  "hallucinisation": [
+   "hallucination"
+  ],
+  "hallucinisations": [
+   "hallucinations"
+  ],
+  "hallucinization": [
+   "hallucination"
+  ],
+  "hallucinizations": [
+   "hallucinations"
   ],
   "has past": [
    "has passed"
@@ -622,6 +803,87 @@
   ],
   "he's use to": [
    "he's used to"
+  ],
+  "hi jacked": [
+   "hijacked"
+  ],
+  "hi jacker": [
+   "hijacker"
+  ],
+  "hi jackers": [
+   "hijackers"
+  ],
+  "hi jacking": [
+   "hijacking"
+  ],
+  "hi jackings": [
+   "hijackings"
+  ],
+  "hi jacks": [
+   "hijacks"
+  ],
+  "hi-jack": [
+   "hijack"
+  ],
+  "hi-jacked": [
+   "hijacked"
+  ],
+  "hi-jacker": [
+   "hijacker"
+  ],
+  "hi-jackers": [
+   "hijackers"
+  ],
+  "hi-jacking": [
+   "hijacking"
+  ],
+  "hi-jackings": [
+   "hijackings"
+  ],
+  "hi-jacks": [
+   "hijacks"
+  ],
+  "high jack": [
+   "hijack"
+  ],
+  "high jacked": [
+   "hijacked"
+  ],
+  "high jacker": [
+   "hijacker"
+  ],
+  "high jackers": [
+   "hijackers"
+  ],
+  "high jacking": [
+   "hijacking"
+  ],
+  "high jackings": [
+   "hijackings"
+  ],
+  "high jacks": [
+   "hijacks"
+  ],
+  "high-jack": [
+   "hijack"
+  ],
+  "high-jacked": [
+   "hijacked"
+  ],
+  "high-jacker": [
+   "hijacker"
+  ],
+  "high-jackers": [
+   "hijackers"
+  ],
+  "high-jacking": [
+   "hijacking"
+  ],
+  "high-jackings": [
+   "hijackings"
+  ],
+  "high-jacks": [
+   "hijacks"
   ],
   "hit the nail in the head": [
    "hit the nail on the head"
@@ -732,6 +994,16 @@
   "in more details": [
    "in more detail"
   ],
+  "in retaliation to": [
+   "in retaliation for",
+   "in response to"
+  ],
+  "in that regards": [
+   "in that regard"
+  ],
+  "in this regards": [
+   "in this regard"
+  ],
   "infliction point": [
    "inflection point"
   ],
@@ -780,6 +1052,20 @@
   "layouting": [
    "laying out"
   ],
+  "lesser extend": [
+   "lesser extent"
+  ],
+  "level of details": [
+   "level of detail",
+   "levels of detail"
+  ],
+  "level-of-details": [
+   "level-of-detail",
+   "levels-of-details"
+  ],
+  "levels of details": [
+   "levels of detail"
+  ],
   "life is to short": [
    "life is too short"
   ],
@@ -792,13 +1078,33 @@
   "look forward for": [
    "look forward to"
   ],
+  "look forwards to": [
+   "look forward to"
+  ],
+  "look-a-like": [
+   "lookalike",
+   "look-alike"
+  ],
+  "look-a-likes": [
+   "lookalikes",
+   "look-alikes"
+  ],
   "looked forward for": [
+   "looked forward to"
+  ],
+  "looked forwards to": [
    "looked forward to"
   ],
   "looking forward for": [
    "looking forward to"
   ],
+  "looking forwards to": [
+   "looking forward to"
+  ],
   "looks forward for": [
+   "looks forward to"
+  ],
+  "looks forwards to": [
    "looks forward to"
   ],
   "made due with": [
@@ -974,6 +1280,12 @@
   "notifs": [
    "notifications"
   ],
+  "objective pronoun": [
+   "object pronoun"
+  ],
+  "objective pronouns": [
+   "object pronouns"
+  ],
   "operative system": [
    "operating system"
   ],
@@ -1019,14 +1331,86 @@
   "piggy bagging": [
    "piggybacking"
   ],
+  "play a factor": [
+   "play a part",
+   "play a role",
+   "be a factor",
+   "are a factor",
+   "am a factor"
+  ],
+  "played a factor": [
+   "played a part",
+   "played a role",
+   "was a factor",
+   "were a factor",
+   "were factors",
+   "been a factor"
+  ],
+  "played factors": [
+   "played parts",
+   "played roles",
+   "played a part",
+   "played a role",
+   "were a factor",
+   "were factors"
+  ],
+  "playing a factor": [
+   "playing a part",
+   "playing a role",
+   "a factor",
+   "being a factor"
+  ],
+  "plays a factor": [
+   "plays a part",
+   "plays a role",
+   "is a factor"
+  ],
   "point is mute": [
    "point is moot"
+  ],
+  "provocate": [
+   "provoke"
+  ],
+  "provocated": [
+   "provoked"
+  ],
+  "provocates": [
+   "provokes"
+  ],
+  "provocating": [
+   "provoking"
   ],
   "ptr": [
    "pointer"
   ],
   "ptrs": [
    "pointers"
+  ],
+  "reversed engineer": [
+   "reverse engineered",
+   "reverse engineer"
+  ],
+  "reversed engineered": [
+   "reverse engineered"
+  ],
+  "reversed engineering": [
+   "reverse engineering"
+  ],
+  "reversed engineers": [
+   "reverse engineers"
+  ],
+  "reversed-engineer": [
+   "reverse-engineered",
+   "reverse-engineer"
+  ],
+  "reversed-engineered": [
+   "reverse-engineered"
+  ],
+  "reversed-engineering": [
+   "reverse-engineering"
+  ],
+  "reversed-engineers": [
+   "reverse-engineers"
   ],
   "rise the question": [
    "raise the question"
@@ -1043,8 +1427,29 @@
   "seams to be": [
    "seems to be"
   ],
+  "seize control over": [
+   "seize control of"
+  ],
+  "seized control over": [
+   "seized control of"
+  ],
+  "seizes control over": [
+   "seizes control of"
+  ],
+  "seizing control over": [
+   "seizing control of"
+  ],
   "server's side": [
    "server-side"
+  ],
+  "set up a bad example": [
+   "set a bad example"
+  ],
+  "sets up a bad example": [
+   "sets a bad example"
+  ],
+  "setting up a bad example": [
+   "setting a bad example"
   ],
   "she dose": [
    "she does"
@@ -1062,6 +1467,24 @@
   "side tangents": [
    "tangents",
    "aside"
+  ],
+  "sieze control over": [
+   "seize control of"
+  ],
+  "siezed control over": [
+   "seized control of"
+  ],
+  "siezes control over": [
+   "seizes control of"
+  ],
+  "siezing control over": [
+   "seizing control of"
+  ],
+  "sky rocketed": [
+   "skyrocketed"
+  ],
+  "sky rocketing": [
+   "skyrocketing"
   ],
   "someone dose": [
    "someone does"
@@ -1087,17 +1510,35 @@
   "stdout": [
    "standard output"
   ],
+  "subjective pronoun": [
+   "subject pronoun"
+  ],
+  "subjective pronouns": [
+   "subject pronouns"
+  ],
   "such bullocks": [
    "such bollocks"
+  ],
+  "take control over": [
+   "take control of"
   ],
   "take responsibility of": [
    "take responsibility for"
   ],
+  "taken control over": [
+   "taken control of"
+  ],
   "taken responsibility of": [
    "taken responsibility for"
   ],
+  "takes control over": [
+   "takes control of"
+  ],
   "takes responsibility of": [
    "takes responsibility for"
+  ],
+  "taking control over": [
+   "taking control of"
   ],
   "taking responsibility of": [
    "taking responsibility for"
@@ -1107,6 +1548,15 @@
   ],
   "thats bullocks": [
    "thats bollocks"
+  ],
+  "the worse thing": [
+   "the worst thing"
+  ],
+  "them self": [
+   "themself"
+  ],
+  "them selves": [
+   "themselves"
   ],
   "they all seam": [
    "they all seem"
@@ -1149,6 +1599,9 @@
   ],
   "too good too be true": [
    "too good to be true"
+  ],
+  "took control over": [
+   "took control of"
   ],
   "took responsibility of": [
    "took responsibility for"
@@ -1221,6 +1674,24 @@
   ],
   "what bullocks": [
    "what bollocks"
+  ],
+  "what dose a": [
+   "what does a"
+  ],
+  "what dose an": [
+   "what does an"
+  ],
+  "what dose it": [
+   "what does it"
+  ],
+  "what dose that": [
+   "what does that"
+  ],
+  "what dose the": [
+   "what does the"
+  ],
+  "what dose this": [
+   "what does this"
   ],
   "when dose": [
    "when does"
