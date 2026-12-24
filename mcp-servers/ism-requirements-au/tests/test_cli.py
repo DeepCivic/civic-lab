@@ -3,6 +3,7 @@ import json
 import pytest
 
 from ism_requirements_au import cli
+from ism_requirements_au import kb as K
 
 
 def run(args, capsys):
@@ -35,7 +36,7 @@ def test_verify_cli(clean_repo, tmp_path, capsys):
 
 def test_status(capsys):
     cli.main(["status"])
-    assert json.loads(capsys.readouterr().out)["ism_release"] == "2026.09"
+    assert json.loads(capsys.readouterr().out)["ism_release"] == K.load().release
 
 
 def test_bad_input_is_a_usage_error_not_a_traceback(bad_repo, capsys):

@@ -26,7 +26,7 @@ def good_entry(cid="ISM-2154", **kw):
 def test_plan_entry_roundtrip():
     p = T.plan(K.load(), "PROTECTED", "ML2", ["Identity services"])
     m = T.parse(p["yaml"])
-    assert m["ism_release"] == "2026.09" and m["scope"]["essentials_domains"] == ["Identity services"] and m["controls"]
+    assert m["ism_release"] == K.load().release and m["scope"]["essentials_domains"] == ["Identity services"] and m["controls"]
     assert all(c["text_sha256"] == T.text_sha256(K.load().control(c["id"])["statement"]) for c in m["controls"])
     e = T.entry(K.load(), "ism-2154", "implemented", "ci", ".github/workflows/ci.yml", ["requirements.txt"], "direct")
     assert not e["warnings"] and yaml.safe_load(e["yaml"])[0]["id"] == "ISM-2154"
