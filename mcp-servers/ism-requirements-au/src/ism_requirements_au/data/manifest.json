@@ -1,0 +1,66 @@
+{
+ "dataset": "ism-au",
+ "version": "2026.12.18",
+ "schema_version": 1,
+ "generated_at_utc": "2026-12-24T22:18:36Z",
+ "pipeline_run": "local",
+ "file": "kb.json",
+ "sha256": "c26498947020bf95753721ffd134c3c0acfb10f78b402ed434eca7471dbbb104",
+ "bytes": 412285,
+ "counts": {
+  "controls": 1228,
+  "rules": 29,
+  "heuristics": 12,
+  "preconditions": 8,
+  "obligations": 10,
+  "essentials": 58,
+  "sections": 72,
+  "sources": 7
+ },
+ "sources": [
+  {
+   "id": "ism",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": null
+  },
+  {
+   "id": "essentials",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": null
+  },
+  {
+   "id": "e8",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": null
+  },
+  {
+   "id": "pspf",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": null
+  },
+  {
+   "id": "nist",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": null
+  },
+  {
+   "id": "owasp",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": null
+  },
+  {
+   "id": "aescsf",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": null
+  }
+ ],
+ "licence": "CC BY 4.0 (ASD: the ISM OSCAL catalog and profiles, Essentials, Essential Eight, ASD publications); CC BY 3.0 AU (PSPF); public domain (NIST); OWASP and AESCSF by identifier only; Apache-2.0 (authored text)",
+ "update_frequency": "weekly"
+}

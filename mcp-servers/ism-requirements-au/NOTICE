@@ -8,8 +8,8 @@ and does not provide legal advice.
 The bundled knowledge base (src/ism_requirements_au/data/kb.json) contains the text of, quotations from, or identifiers
 taken from the following, used under their terms:
 
-* Australian Government Information Security Manual (September 2026), as the OSCAL catalog and baseline profiles
-  v2026.09.4 published by the Australian Signals Directorate (https://github.com/AustralianCyberSecurityCentre/ism-oscal):
+* Australian Government Information Security Manual (December 2026), as the OSCAL catalog and baseline profiles
+  v2026.12.18 published by the Australian Signals Directorate (https://github.com/AustralianCyberSecurityCentre/ism-oscal):
   control statements, revisions, update months, classification applicability and Essential Eight maturity-level tags,
   reproduced verbatim. (c) Commonwealth of Australia (Australian Signals Directorate), Creative Commons Attribution 4.0
   International.
