@@ -1,19 +1,19 @@
 {
  "dataset": "procurement-grants-au",
- "version": "2026-12-10",
+ "version": "2026-12-24",
  "schema_version": "procurement-grants-au/kb@2",
- "generated_at_utc": "2026-12-13T19:40:44Z",
+ "generated_at_utc": "2026-12-25T00:27:41Z",
  "pipeline_run": "local",
  "file": "kb.json",
- "sha256": "ad805f685fc6157b1262d802d5da8e88d5012e2379423e8eeade510d88ca8a8e",
- "bytes": 11474103,
+ "sha256": "d8d46f2e953ac14e37e3e7b1caa3bf5c89fc52322b71b36b49815d9bd7478014",
+ "bytes": 11425303,
  "counts": {
-  "sources": 62,
-  "passages": 18972,
+  "sources": 63,
+  "passages": 18922,
   "qa": 20,
-  "glossary": 322,
+  "glossary": 305,
   "buyer_types": 8,
-  "prescribed_corporate": 25,
+  "prescribed_corporate": 50,
   "listed_entities": 18
  },
  "sources": [
@@ -66,10 +66,16 @@
    "retrieved": "2026-12-04"
   },
   {
+   "id": "pgpa-rule-amend-cce-procurement",
+   "register_id": "F2026L01724",
+   "in_force_from": "2026-12-10",
+   "retrieved": "2026-12-16"
+  },
+  {
    "id": "pgpa-rule",
-   "register_id": "F2026C00700",
-   "in_force_from": "2026-07-01",
-   "retrieved": "2026-12-04"
+   "register_id": "F2026C01353",
+   "in_force_from": "2026-12-01",
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-206-cce",
@@ -87,73 +93,73 @@
    "id": "rmg-400",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-400-cce",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-400-nce",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-411",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-423",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-423-approaching",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-423-contracting",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-423-exemptions",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-423-other",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-423-planning",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-423-qa",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "australian-businesses-guidance",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "cgrps-faq",
@@ -165,31 +171,31 @@
    "id": "clausebank-pay-on-time",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-24"
   },
   {
    "id": "contract-management-guide",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "contract-management-guide-page",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "esp-policy",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "esp-policy-dcceew",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-10"
+   "retrieved": "2026-12-24"
   },
   {
    "id": "esp-policy-applying-it-dcceew",
@@ -213,31 +219,31 @@
    "id": "rmg-403",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-406",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-406-reporting-requirements",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-406-statement-and-data-sources",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-410",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-410-grants-process",
@@ -267,49 +273,49 @@
    "id": "rmg-414",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-414-beyond-the-delegation",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-414-considerations",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-414-managing-and-reporting",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-414-request-form",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-414-who-can-grant",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-415",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-417",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-10"
+   "retrieved": "2026-12-24"
   },
   {
    "id": "rmg-417-additional-information",
@@ -321,7 +327,7 @@
    "id": "rmg-420",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "rmg-422",
@@ -381,7 +387,7 @@
    "id": "supplier-code-guidance",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-05"
+   "retrieved": "2026-12-18"
   },
   {
    "id": "supplier-code-of-conduct",
