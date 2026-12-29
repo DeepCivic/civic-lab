@@ -7,12 +7,13 @@ kinds of artifact:
 
 ## `skills/`
 
-Reusable [agent skills](https://modelcontextprotocol.io), one directory per
+Reusable [agent skills](https://agentskills.io), one directory per
 skill with a `SKILL.md` definition, for drafting and reviewing work in
 Australian Government and go-to-market contexts:
 
 | Skill | Purpose |
 | --- | --- |
+| [ai-model-best-application](skills/ai-model-best-application/SKILL.md) | Work out the single most valuable use for an AI model, from what it can do and what the market needs. |
 | [au-gov-email-letter](skills/au-gov-email-letter/SKILL.md) | Draft or review emails/letters in Australian Government style. |
 | [au-gov-formal-writing](skills/au-gov-formal-writing/SKILL.md) | Draft or review formal Australian Government content using formal tone, per the Style Manual. |
 | [au-gov-report](skills/au-gov-report/SKILL.md) | Draft or review internal reports in Australian Government style. |
@@ -20,6 +21,17 @@ Australian Government and go-to-market contexts:
 | [maturity-model-architect](skills/maturity-model-architect/SKILL.md) | Collaboratively build a capability maturity model from one or more datasets. |
 | [oss-assessment](skills/oss-assessment/SKILL.md) | Evidence-first assessment of an OSS repository against the DPG Standard and OpenSSF guide, with emphasis on architecture and code. |
 | [oss-solution-architect](skills/oss-solution-architect/SKILL.md) | Turn requirements into an annotated OSS-based architecture with open decisions and a backlog. |
+| [product-feature-interpreter](skills/product-feature-interpreter/SKILL.md) | Analyse an enterprise software product for a buyer: what is standard, what is new, and what it means. |
+
+To install them, run this and choose the ones you want:
+
+```bash
+npx skills add DeepCivic/civic-lab
+```
+
+It uses the open [skills](https://github.com/vercel-labs/skills) installer, which works with Claude Code and other
+agents, and sends anonymous usage data unless you set `DISABLE_TELEMETRY=1`. You can also copy a skill's directory
+into your agent's skills folder.
 
 ## `mcp-servers/`
 
@@ -66,6 +78,8 @@ civic-lab/
 ├── agents/rules/                   # Engineering rules agents read on demand
 ├── .github/                        # CI + per-package release workflows
 ├── skills/                         # One directory per skill, each with a SKILL.md
+│   ├── ai-model-best-application/
+│   │   └── SKILL.md
 │   ├── au-gov-email-letter/
 │   │   └── SKILL.md
 │   ├── au-gov-formal-writing/
@@ -78,7 +92,9 @@ civic-lab/
 │   │   └── SKILL.md
 │   ├── oss-assessment/
 │   │   └── SKILL.md
-│   └── oss-solution-architect/
+│   ├── oss-solution-architect/
+│   │   └── SKILL.md
+│   └── product-feature-interpreter/
 │       └── SKILL.md
 └── mcp-servers/
     ├── abr-au/                     # MCP server: ABN Lookup / ABR data

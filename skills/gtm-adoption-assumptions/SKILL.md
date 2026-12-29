@@ -1,5 +1,6 @@
 ---
 name: gtm-adoption-assumptions
+license: Apache-2.0
 description: >
   Rapidly develop go-to-market and adoption assumptions for a product or service. 
   Identify the critical assumptions that need testing to gauge market adoption. 

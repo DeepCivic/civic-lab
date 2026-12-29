@@ -1,5 +1,6 @@
 ---
 name: product-feature-interpreter
+license: Apache-2.0
 description: >
   Produces a brand-agnostic, buyer-focused analysis of an enterprise software product. Separates table-stakes from novel capabilities, surfaces possible costs and organizational change needs, and identifies top risks with concrete causes. Output is a structured, neutral report that abstracts features from brand and marketing.
 ---

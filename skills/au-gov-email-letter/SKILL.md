@@ -1,5 +1,6 @@
 ---
 name: au-gov-email-letter
+license: Apache-2.0
 description: >
   Draft or review emails/letters in Australian Government style.
   Applies plain language, Standard tone, inclusive language, and accessibility.
