@@ -18,6 +18,8 @@ reliable access to **Australian Business Register** (ABN Lookup) data.
 | `build_index` | Optional: plan, then build, a local index of the bulk extract, scoped to what you need. |
 | `explain_codes` | ABN/GST status, name-type, state and entity-type code tables. |
 
+[![ABN Lookup (unofficial client) MCP server](https://mcprush.com/badge/abn-lookup-unofficial-client-mcp/card.svg)](https://mcprush.com/to/abn-lookup-unofficial-client-mcp?ref=badge)
+
 ## Quick start
 
 1. Register for your own free ABN Lookup web services GUID at

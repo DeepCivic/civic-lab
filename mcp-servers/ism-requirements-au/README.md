@@ -15,6 +15,8 @@ advice: only an assessor sets an assessment outcome, and this server never propo
 - **Honest about evidence.** Each finding carries a mapping *fidelity*. Only `direct` mappings are described as enforced
   by a mechanism. Absence findings say "not found here", not "not done".
 
+[![Australian ISM requirements and authorisation readiness MCP server](https://mcprush.com/badge/australian-ism-requirements-and-authorisation-mcp/card.svg)](https://mcprush.com/to/australian-ism-requirements-and-authorisation-mcp?ref=badge)
+
 ## What you get
 
 Given a repository and a short system profile, it answers four questions:

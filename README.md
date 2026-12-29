@@ -34,6 +34,15 @@ Australian Government and go-to-market contexts:
 | [sanctions-au](mcp-servers/sanctions-au/) | Screen people, organisations, vessels and sponsors against the DFAT Consolidated List and the ABF Register of Sanctioned Sponsors, from local versioned snapshots. Potential matches with reasons, conflicts and confidence; offline screening, batch support. Plus optional GLEIF LEI lookups (off by default). |
 | [writing-au](mcp-servers/writing-au/) | Deterministic Australian English writing checks: spelling, grammar, and reading level. |
 
+Each server is also listed on [MCPrush](https://mcprush.com/deepcivic):
+
+[![ABN Lookup (unofficial client) MCP server](https://mcprush.com/badge/abn-lookup-unofficial-client-mcp/card.svg)](https://mcprush.com/to/abn-lookup-unofficial-client-mcp?ref=badge)
+[![Australian ISM requirements and authorisation readiness MCP server](https://mcprush.com/badge/australian-ism-requirements-and-authorisation-mcp/card.svg)](https://mcprush.com/to/australian-ism-requirements-and-authorisation-mcp?ref=badge)
+[![Australian privacy review (APPs) MCP server](https://mcprush.com/badge/australian-privacy-review-apps-mcp/card.svg)](https://mcprush.com/to/australian-privacy-review-apps-mcp?ref=badge)
+[![Australian Government procurement and grants rules MCP server](https://mcprush.com/badge/australian-government-procurement-and-grants-mcp/card.svg)](https://mcprush.com/to/australian-government-procurement-and-grants-mcp?ref=badge)
+[![Australian sanctions screening (unofficial) MCP server](https://mcprush.com/badge/australian-sanctions-screening-unofficial-mcp/card.svg)](https://mcprush.com/to/australian-sanctions-screening-unofficial-mcp?ref=badge)
+[![Australian English writing checks MCP server](https://mcprush.com/badge/australian-english-writing-checks-mcp/card.svg)](https://mcprush.com/to/australian-english-writing-checks-mcp?ref=badge)
+
 Each server is an independent Python package (its own `pyproject.toml`),
 released on its own, in the same way as
 [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers):

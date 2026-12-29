@@ -13,6 +13,8 @@ It is **not legal advice** and gives **no verdicts**: it shows what the rules sa
 - **Deterministic.** The same question over the same knowledge base gives the same answer. Labels come from fixed rules
   over the text, and each names its rule. The question-and-answer pairs were reviewed by a person.
 
+[![Australian Government procurement and grants rules MCP server](https://mcprush.com/badge/australian-government-procurement-and-grants-mcp/card.svg)](https://mcprush.com/to/australian-government-procurement-and-grants-mcp?ref=badge)
+
 ## What it covers
 
 | Use | Sources |
