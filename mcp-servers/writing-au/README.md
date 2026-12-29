@@ -21,7 +21,7 @@ textstat would otherwise download on first use).
 
 ## How it works
 
-- **Spelling** — the bundled [en_AU Hunspell dictionary](src/writing_au/dictionaries/en_AU)
+- **Spelling** — the bundled [en_AU Hunspell dictionary](https://github.com/DeepCivic/civic-lab/tree/main/mcp-servers/writing-au/src/writing_au/dictionaries/en_AU)
   (~50k entries) is the source of truth, read with the pure-Python
   [`spylls`](https://github.com/zverok/spylls) engine. American spellings are
   labelled `americanism` (via a curated map + `-ize`/`-yze` suffix rules, each
@@ -30,13 +30,13 @@ textstat would otherwise download on first use).
 - **Grammar** — three layers: (1) 400+ curated phrase corrections (idioms,
   eggcorns, usage errors) and (2) dialect-aware `a`/`an` detection, both ported
   from [Harper](https://github.com/Automattic/harper) (Apache-2.0; see
-  [NOTICE](NOTICE)), plus (3) high-precision mechanical rules for repeated words,
+  [NOTICE](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/writing-au/NOTICE)), plus (3) high-precision mechanical rules for repeated words,
   spacing, punctuation, capitalisation and `could of` → `could have`. It is
   rule/data-driven, not a statistical parser.
 - **Reading level** — [`textstat`](https://github.com/textstat/textstat)
   computes the Flesch-Kincaid grade, which is mapped to an Australian year level
   (Foundation → Year 12 → Tertiary) and an approximate reading age. Syllables are
-  counted with the bundled CMU Pronouncing Dictionary (see [NOTICE](NOTICE)).
+  counted with the bundled CMU Pronouncing Dictionary (see [NOTICE](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/writing-au/NOTICE)).
 
 ## Install
 
@@ -57,7 +57,7 @@ python -m writing_au.server --http   # streamable-HTTP on 0.0.0.0:8000/mcp
 
 The `--http` mode (also enabled by `MCP_TRANSPORT=http`) serves stateless
 streamable-HTTP and honours `HOST`/`PORT`. It's the form managed MCP hosts
-require — see [deploy/aws](deploy/aws/README.md) for AWS Bedrock AgentCore
+require — see [deploy/aws](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/writing-au/deploy/aws/README.md) for AWS Bedrock AgentCore
 Runtime.
 
 ### Docker
@@ -129,8 +129,10 @@ pytest
 
 ## Licensing
 
-This MCP server is part of [civic-lab](../../) and is licensed under the
-[Apache License 2.0](LICENSE). It bundles and ports third-party work under permissive
-terms — see [NOTICE](NOTICE) for the Harper attribution. The bundled en_AU
+This MCP server is part of [civic-lab](https://github.com/DeepCivic/civic-lab) and is licensed under the
+[Apache License 2.0](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/writing-au/LICENSE). It bundles and ports third-party work under permissive
+terms — see [NOTICE](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/writing-au/NOTICE) for the Harper attribution. The bundled en_AU
 dictionary is distributed under its original SCOWL-derived permissive terms;
-see [LICENSE](src/writing_au/dictionaries/en_AU/LICENSE).
+see [LICENSE](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/writing-au/src/writing_au/dictionaries/en_AU/LICENSE).
+
+<!-- The MCP Registry reads this line on PyPI to check who owns the package. mcp-name: io.github.DeepCivic/writing-au -->

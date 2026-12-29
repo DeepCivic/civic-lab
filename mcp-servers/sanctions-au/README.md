@@ -93,7 +93,7 @@ copy is reported and never screened against.
 - **Staleness is the same rule.** The bundled copy's age is counted from its retrieval, so it is stale 7 days after
   the list was fetched for the release, not 7 days after you installed it. Refresh to clear the warning.
 - **Only DFAT.** The ABF register is not bundled: refresh it yourself.
-- Licensed CC BY 4.0 by DFAT; see [NOTICE](NOTICE) for the attribution and what was changed.
+- Licensed CC BY 4.0 by DFAT; see [NOTICE](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/sanctions-au/NOTICE) for the attribution and what was changed.
 
 ## How matching works
 
@@ -153,7 +153,7 @@ An LEI says who an entity is, not whether it is sanctioned: use it to confirm id
 record with no parent is normal; `get_reporting_exceptions` returns why GLEIF says it has none. The rebuild fixes
 several defects in the Go server (the reporting-exceptions URL and field names, the ISIN path, relationship fields,
 8-character BICs). They are recorded, with what was checked and what was not, in
-[docs/gleif-upstream-notes.md](docs/gleif-upstream-notes.md).
+[docs/gleif-upstream-notes.md](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/sanctions-au/docs/gleif-upstream-notes.md).
 
 ## Docker
 
@@ -176,7 +176,7 @@ platform's authentication.
 ## Terms of use
 
 Unofficial software, provided as is. Confirm any match against the current DFAT and ABF publications before acting.
-The DFAT list is CC BY 4.0: keep the attribution in [NOTICE](NOTICE) when you redistribute it. The ABF register's
+The DFAT list is CC BY 4.0: keep the attribution in [NOTICE](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/sanctions-au/NOTICE) when you redistribute it. The ABF register's
 reuse terms have not been checked: check them before redistributing ABF data.
 
 ## Development
@@ -186,3 +186,5 @@ cd mcp-servers/sanctions-au
 uv venv && uv pip install -e ".[dev]"
 uv run pytest        # no network; synthetic, invented data, except tests/test_bundled_data.py, which checks the shipped dfat.json
 ```
+
+<!-- The MCP Registry reads this line on PyPI to check who owns the package. mcp-name: io.github.DeepCivic/sanctions-au -->

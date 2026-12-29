@@ -1,10 +1,12 @@
 [project]
 name = "writing-au"
-version = "0.1.0"
+version = "0.1.1"
 description = "MCP server providing deterministic Australian English writing checks: spelling, grammar, and reading level."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.15"
+authors = [{ name = "DeepCivic" }]
+keywords = ["mcp", "australian-english", "spelling", "grammar", "readability", "reading-level", "writing"]
 dependencies = [
     "mcp>=1.22,<2",  # 2.x renamed FastMCP; older 1.x breaks on current pydantic
     "spylls>=0.1.7",
@@ -13,6 +15,11 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/DeepCivic/civic-lab/tree/main/mcp-servers/writing-au"
+Repository = "https://github.com/DeepCivic/civic-lab"
+Changelog = "https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/writing-au/CHANGELOG.md"
 
 [project.scripts]
 writing-au = "writing_au.server:main"

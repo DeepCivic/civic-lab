@@ -55,7 +55,8 @@ released on its own, in the same way as
   when you push a `<package>-v<version>` tag. A package with a `Dockerfile`
   publishes its image to ghcr.io, and one with a `server.json` publishes to
   the MCP Registry. PyPI is opt-in: only a package whose `server.json` lists
-  a PyPI package is published there, and none currently do.
+  a PyPI package is published there. All six servers do, from their first
+  release after 17 December 2026.
 
 ## Repository layout
 

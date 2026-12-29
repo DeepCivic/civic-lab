@@ -70,8 +70,9 @@ network. There is no repository-wide `make`, lint or test target; don't report o
 - Adding a runtime dependency to any package.
 - Changing what an existing detector, rule or scoring step flags.
 - Editing anything under `.github/`.
-- Pushing a release tag. A tag publishes the Docker image and the MCP Registry entry.
-- Publishing to PyPI. It is opt-in per package, and none currently opts in.
+- Pushing a release tag. A tag publishes the PyPI package, the Docker image and the MCP Registry entry.
+- Changing which packages publish to PyPI. It is opt-in per package, through `server.json`, and all six opt in. A
+  published version can never be replaced or reused.
 - Adding a new top-level directory, or a new server or skill.
 - Deleting anything you were not asked to delete.
 

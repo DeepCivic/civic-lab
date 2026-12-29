@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (2026-12-29)
+
+- Published to PyPI as `privacy-review-au`, as well as the Docker image, so an MCP client can run it with `uvx` and no Docker.
+- `server.json` description reworded to use the words people search for. No change to what the server does.
+
 ## 0.2.0 (2026-12-14)
 
 The server is now a privacy review first, and a threshold assessment second.

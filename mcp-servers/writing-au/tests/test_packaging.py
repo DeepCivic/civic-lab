@@ -20,7 +20,7 @@ def _version() -> str:
 def test_server_json_agrees_with_the_package_and_fits_the_registry():
     sj = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))
     assert sj["version"] == _version()
-    assert sj["packages"][0]["identifier"] == f"ghcr.io/deepcivic/writing-au:{_version()}"
+    assert [p["identifier"] for p in sj["packages"] if p["registryType"] == "oci"] == [f"ghcr.io/deepcivic/writing-au:{_version()}"]
     # The Registry rejects a description over 100 characters at publish time, after the image is already pushed.
     assert len(sj["description"]) <= 100, len(sj["description"])
 

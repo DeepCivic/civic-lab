@@ -101,7 +101,7 @@ Or use the `privacy_review` prompt, which runs the whole workflow.
    not settle from the material.
 5. **Draft the threshold assessment** with `threshold_assessment` when the team is ready to complete one.
 
-The details are in [docs/using-the-review.md](docs/using-the-review.md).
+The details are in [docs/using-the-review.md](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/privacy-review-au/docs/using-the-review.md).
 
 ## Tools
 
@@ -189,17 +189,19 @@ material where the answer would show up.
   authorities are on review, varied, or allegations only, and the output says so.
 
 The knowledge base, its sources and its known gaps are described in
-[docs/sources-and-limits.md](docs/sources-and-limits.md).
+[docs/sources-and-limits.md](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/privacy-review-au/docs/sources-and-limits.md).
 
 ## Documentation
 
-- [Using the review](docs/using-the-review.md): levels, open questions, documents and observations, `interrogate`, CI.
-- [Findings reference](docs/findings-reference.md): the decided-case patterns, rules and heuristics, what the scanner detects and how it stays quiet.
-- [Threshold assessment](docs/threshold-assessment.md): the 17 questions, outcomes, agencies, Digital ID and SOCI.
-- [Sources and limits](docs/sources-and-limits.md): what the knowledge base contains, how current it is, and what it does not cover.
-- [CHANGELOG](CHANGELOG.md).
-- [PROVENANCE.md](PROVENANCE.md): what the knowledge base contains, where each source came from, how to check a quotation, and which parts are judgement.
+- [Using the review](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/privacy-review-au/docs/using-the-review.md): levels, open questions, documents and observations, `interrogate`, CI.
+- [Findings reference](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/privacy-review-au/docs/findings-reference.md): the decided-case patterns, rules and heuristics, what the scanner detects and how it stays quiet.
+- [Threshold assessment](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/privacy-review-au/docs/threshold-assessment.md): the 17 questions, outcomes, agencies, Digital ID and SOCI.
+- [Sources and limits](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/privacy-review-au/docs/sources-and-limits.md): what the knowledge base contains, how current it is, and what it does not cover.
+- [CHANGELOG](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/privacy-review-au/CHANGELOG.md).
+- [PROVENANCE.md](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/privacy-review-au/PROVENANCE.md): what the knowledge base contains, where each source came from, how to check a quotation, and which parts are judgement.
 
 ## Licence
 
-Apache-2.0. Bundled legal text and quotations carry their own terms; see [NOTICE](NOTICE).
+Apache-2.0. Bundled legal text and quotations carry their own terms; see [NOTICE](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/privacy-review-au/NOTICE).
+
+<!-- The MCP Registry reads this line on PyPI to check who owns the package. mcp-name: io.github.DeepCivic/privacy-review-au -->

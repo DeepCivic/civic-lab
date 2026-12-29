@@ -94,7 +94,7 @@ An MCP client configuration:
 `src/procurement_grants_au/data/kb.json`, schema `procurement-grants-au/kb@2`. It is generated, never edited by hand.
 Each passage is labelled by fixed rules (function, modality, process, audience, stage, the figures and defined terms it
 holds) and carries its reading level (Australian year level; the target for questions is Year 9). A person reviewed
-each question-and-answer pair. [PROVENANCE.md](PROVENANCE.md) gives each source's version, retrieval date and licence,
+each question-and-answer pair. [PROVENANCE.md](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/procurement-grants-au/PROVENANCE.md) gives each source's version, retrieval date and licence,
 how to check a passage against its source, what is left out, and which parts are judgement rather than data.
 
 What the file holds, by section: `sources`, `attribution`, `passages` (each with its text, hash, anchor in its source,
@@ -123,3 +123,5 @@ The server's own code is Apache-2.0.
 - Deadlines are counted in days from the day after the event. Whether a weekend or public holiday moves the last day
   is not decided here.
 - No exemption, carve-out or entity-specific policy is decided or held.
+
+<!-- The MCP Registry reads this line on PyPI to check who owns the package. mcp-name: io.github.DeepCivic/procurement-grants-au -->
