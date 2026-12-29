@@ -20,6 +20,8 @@ draft the threshold assessment itself.
 > production. Every finding says what to confirm before you rely on it. See
 > [What you can rely on](#what-you-can-rely-on).
 
+[![Australian privacy review (APPs) MCP server](https://mcprush.com/badge/australian-privacy-review-apps-mcp/card.svg)](https://mcprush.com/to/australian-privacy-review-apps-mcp?ref=badge)
+
 ## What a review looks like
 
 Abridged output for the deliberately bad project in `tests/fixtures/bad`:

@@ -23,6 +23,8 @@ package), and (optionally) looks up Legal Entity Identifiers at GLEIF:
 `search_by_bic`, `search_by_isin`, `search_by_country`, `get_relationships`, `autocomplete`, `get_lei_issuer`,
 `list_lei_issuers`, `get_reporting_exceptions`. See [GLEIF lookups](#gleif-lookups-optional).
 
+[![Australian sanctions screening (unofficial) MCP server](https://mcprush.com/badge/australian-sanctions-screening-unofficial-mcp/card.svg)](https://mcprush.com/to/australian-sanctions-screening-unofficial-mcp?ref=badge)
+
 ## Configuration
 
 All by environment variable, in the same style as the sibling servers (a flag is on for `1`, `true`, `yes` or `on`).

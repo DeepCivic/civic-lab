@@ -17,6 +17,8 @@ they read ships in the package: the en_AU dictionary, the phrase corrections
 reading level counts syllables with (`src/writing_au/data/nltk_data/`, which
 textstat would otherwise download on first use).
 
+[![Australian English writing checks MCP server](https://mcprush.com/badge/australian-english-writing-checks-mcp/card.svg)](https://mcprush.com/to/australian-english-writing-checks-mcp?ref=badge)
+
 ## How it works
 
 - **Spelling** — the bundled [en_AU Hunspell dictionary](src/writing_au/dictionaries/en_AU)
