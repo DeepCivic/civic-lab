@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.2 (unreleased)
+## 0.1.2 (2026-12-29)
 
 - Published to PyPI as `ism-requirements-au`, as well as the Docker image, so an MCP client can run it with `uvx` and no Docker.
 - `server.json` description reworded to use the words people search for. No change to what the server does.
