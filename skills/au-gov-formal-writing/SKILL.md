@@ -1,5 +1,6 @@
 ---
 name: au-gov-formal-writing
+license: Apache-2.0
 description: >
   Draft or review formal Australian Government content in line with the
   Australian Government Style Manual. Applies formal tone,

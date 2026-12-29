@@ -1,5 +1,6 @@
 ---
 name: maturity-model-architect
+license: Apache-2.0
 version: 2.0
 description: >
   Collaboratively builds a capability maturity model from one or more datasets.

@@ -1,5 +1,6 @@
 ---
 name: au-gov-report
+license: Apache-2.0
 description: >
   Draft or review internal reports in Australian Government style.
   If no structure is given, generates a compliant one automatically.
