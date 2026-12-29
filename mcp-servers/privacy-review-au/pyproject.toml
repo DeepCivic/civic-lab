@@ -1,6 +1,6 @@
 [project]
 name = "privacy-review-au"
-version = "0.2.0"
+version = "0.2.1"
 description = "MCP server that reviews an Australian project for privacy issues under the Australian Privacy Principles: findings ranked by decided-case precedent, face-value APP contraventions and cautions, open questions with the evidence that would settle them, and a draft privacy threshold assessment. Verified legislation and case-law citations."
 readme = "README.md"
 license = "Apache-2.0"

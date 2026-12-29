@@ -20,8 +20,7 @@ def test_versions_agree():
     server = json.loads((ROOT / "server.json").read_text())
     assert abr_au.__version__ == v == server["version"]
     for pkg in server["packages"]:
-        assert pkg["registryType"] == "oci"  # image only: not published to PyPI
-        assert pkg["identifier"].endswith(f":{v}")
+        assert v == (pkg["version"] if pkg["registryType"] == "pypi" else pkg["identifier"].rpartition(":")[2])
 
 
 def test_registry_name_is_verifiable():

@@ -16,7 +16,8 @@ def test_version_agrees():
     assert m and m.group(1) == procurement_grants_au.__version__
     sj = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))
     assert sj["version"] == procurement_grants_au.__version__
-    assert sj["packages"][0]["identifier"].endswith(f":{procurement_grants_au.__version__}")
+    [image] = [p["identifier"] for p in sj["packages"] if p["registryType"] == "oci"]
+    assert image.endswith(f":{procurement_grants_au.__version__}")
     assert len(sj["description"]) <= 100
 
 

@@ -264,7 +264,7 @@ ABR_LIVE=1 uv run pytest -m live       # live ABN Lookup (add ABR_GUID for real 
 npx @modelcontextprotocol/inspector uv run abr-au
 ```
 
-CI ([mcp-servers.yml](../../.github/workflows/mcp-servers.yml)) tests every
+CI ([mcp-servers.yml](https://github.com/DeepCivic/civic-lab/blob/main/.github/workflows/mcp-servers.yml)) tests every
 server in `mcp-servers/` on Linux, macOS and Windows, on the current stable
 Python, the only version supported. It also launches each server over stdio
 and lists its tools.
@@ -272,12 +272,13 @@ and lists its tools.
 ## Releasing
 
 Push a tag named `abr-au-v<version>` that matches `pyproject.toml`.
-[mcp-release.yml](../../.github/workflows/mcp-release.yml) then publishes:
+[mcp-release.yml](https://github.com/DeepCivic/civic-lab/blob/main/.github/workflows/mcp-release.yml) then publishes:
 
+- the Python package to [PyPI](https://pypi.org/project/abr-au/);
 - the `amd64`/`arm64` image to `ghcr.io/deepcivic/abr-au`;
-- [server.json](server.json) to the [MCP Registry](https://registry.modelcontextprotocol.io).
+- [server.json](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/abr-au/server.json) to the [MCP Registry](https://registry.modelcontextprotocol.io).
 
-The package is not published to PyPI. Bump the version in `pyproject.toml`,
+PyPI never accepts the same version twice. Bump the version in `pyproject.toml`,
 `src/abr_au/__init__.py` and `server.json`. A test fails if they disagree.
 
 ## Terms of use
@@ -290,7 +291,7 @@ your responsibility:
 | Agreement / ABR guidance | How abr-au handles it |
 | --- | --- |
 | A GUID is issued to you under a **non-transferable** licence. | No GUID ships with abr-au. Each user or deployment registers its own. A hosted HTTP server spends its operator's GUID, so put it behind authentication (see [Remote](#remote-streamable-http)). |
-| Do not suggest the Commonwealth **endorses or is affiliated** with you. | Named and described as an unofficial client. The disclaimer appears in the server instructions, `register_status`, this README and [NOTICE](NOTICE). |
+| Do not suggest the Commonwealth **endorses or is affiliated** with you. | Named and described as an unofficial client. The disclaimer appears in the server instructions, `register_status`, this README and [NOTICE](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/abr-au/NOTICE). |
 | Do not use the services in a **false, misleading or deceptive** way. | Every answer carries `provenance` (web service or bulk extract, with dates), and name matches are labelled as candidates. |
 | **Withdrawn** details must be deleted when you're notified. | Web responses are never cached or stored. The local index is rebuilt from scratch by each `update-index`, which drops anything withdrawn from the extract. Anything *you* store from answers remains your responsibility. |
 | Data is provided **as is**, with no warranty that it is correct or current. | Surfaced in the disclaimer, and as `extract_date` / `extract_age_days` on local answers. |
@@ -303,11 +304,13 @@ The offline index needs no GUID and no agreement.
 
 ## Licensing
 
-Code: Apache License 2.0 ([LICENSE](LICENSE)), as part of [civic-lab](../../).
+Code: Apache License 2.0 ([LICENSE](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/abr-au/LICENSE)), as part of [civic-lab](https://github.com/DeepCivic/civic-lab).
 
 Data: this package bundles **no** register data. The ABN Bulk Extract is
 published by the Australian Business Register under
 [CC BY 3.0 AU](https://creativecommons.org/licenses/by/3.0/au/). If you share
 an index or outputs built from it, keep the attribution that tools return in
 `provenance.attribution`. Web-service data is used under the ABN Lookup web
-services terms for your GUID. See [NOTICE](NOTICE).
+services terms for your GUID. See [NOTICE](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/abr-au/NOTICE).
+
+<!-- The MCP Registry reads this line on PyPI to check who owns the package. mcp-name: io.github.DeepCivic/abr-au -->

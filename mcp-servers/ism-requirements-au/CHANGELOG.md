@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 (unreleased)
+
+- Published to PyPI as `ism-requirements-au`, as well as the Docker image, so an MCP client can run it with `uvx` and no Docker.
+- `server.json` description reworded to use the words people search for. No change to what the server does.
+
 ## 0.1.1 (2026-12-14)
 
 - `server.json` description shortened to the MCP Registry's 100-character limit, which rejected 0.1.0. No change to

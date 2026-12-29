@@ -107,7 +107,8 @@ def test_versions_agree_and_the_launch_script_exists():
     meta = tomllib.loads((PKG / "pyproject.toml").read_text())
     registry = json.loads((PKG / "server.json").read_text())
     assert meta["project"]["version"] == registry["version"] == sanctions_au.__version__
-    assert registry["packages"][0]["identifier"].endswith(f":{sanctions_au.__version__}")
+    [image] = [p["identifier"] for p in registry["packages"] if p["registryType"] == "oci"]
+    assert image.endswith(f":{sanctions_au.__version__}")
     assert meta["project"]["scripts"]["sanctions-au"] == "sanctions_au.cli:main"
 
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 (unreleased)
+
+- Published to PyPI as `procurement-grants-au`, as well as the Docker image, so an MCP client can run it with `uvx` and no Docker.
+- `server.json` description reworded to use the words people search for. No change to what the server does.
+
 ## 0.1.1 (2026-12-16)
 
 - `rules_in_force` reads the PGPA Rule s 30 list (prescribed corporate Commonwealth entities) by date, as it already

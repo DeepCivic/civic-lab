@@ -43,5 +43,4 @@ def test_registry_entry_matches_package():
     server = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))
     assert server["version"] == v
     assert all(p["identifier"].endswith(":" + v) for p in server["packages"] if p["registryType"] == "oci")
-    assert not any(p["registryType"] == "pypi" for p in server["packages"])  # not published to PyPI
     assert f'io.modelcontextprotocol.server.name="{server["name"]}"' in (ROOT / "Dockerfile").read_text(encoding="utf-8")

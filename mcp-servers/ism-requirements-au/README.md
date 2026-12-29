@@ -218,23 +218,25 @@ behind it, and says how firmly the repository evidences it (`fidelity` and `conf
 - **Know a later ISM release.** It carries ISM v2026.09.4 only; `track_impact` flags manifest entries whose control has
   since changed.
 
-Where the knowledge base comes from, its licences and its known gaps are in [PROVENANCE.md](PROVENANCE.md).
+Where the knowledge base comes from, its licences and its known gaps are in [PROVENANCE.md](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/ism-requirements-au/PROVENANCE.md).
 
 ## What it covers
 
 29 rules and 12 assessment-gap heuristics over software development, web and AI application development, credentials,
-identity, TLS, network exposure, logging and patching, plus 8 authorisation preconditions. See [docs/rules.md](docs/rules.md)
-for each rule, its controls, fidelity and detectors, and [PROVENANCE.md](PROVENANCE.md) for where the knowledge base comes
+identity, TLS, network exposure, logging and patching, plus 8 authorisation preconditions. See [docs/rules.md](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/ism-requirements-au/docs/rules.md)
+for each rule, its controls, fidelity and detectors, and [PROVENANCE.md](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/ism-requirements-au/PROVENANCE.md) for where the knowledge base comes
 from and its gaps. Hardening and security-monitoring controls are in the control scope and carry Essential Eight levels and
 Essentials actions; rules for them grow with later releases.
 
 ## Documentation
 
-- [Rules](docs/rules.md): each rule and heuristic, its controls, fidelity, phase and detectors.
-- [PROVENANCE.md](PROVENANCE.md): the knowledge base's sources, versions and licences, how it is checked, and its known gaps.
-- [CHANGELOG](CHANGELOG.md).
+- [Rules](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/ism-requirements-au/docs/rules.md): each rule and heuristic, its controls, fidelity, phase and detectors.
+- [PROVENANCE.md](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/ism-requirements-au/PROVENANCE.md): the knowledge base's sources, versions and licences, how it is checked, and its known gaps.
+- [CHANGELOG](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/ism-requirements-au/CHANGELOG.md).
 
 ## Licence
 
 Apache-2.0. The knowledge base includes material from ASD (CC BY 4.0), the PSPF (CC BY 3.0 AU) and NIST (public domain), and
-refers to OWASP and AESCSF by identifier only; see [NOTICE](NOTICE).
+refers to OWASP and AESCSF by identifier only; see [NOTICE](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/ism-requirements-au/NOTICE).
+
+<!-- The MCP Registry reads this line on PyPI to check who owns the package. mcp-name: io.github.DeepCivic/ism-requirements-au -->
