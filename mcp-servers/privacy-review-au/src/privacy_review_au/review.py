@@ -41,14 +41,16 @@ DOC_EXT = {".md", ".mdx", ".txt", ".rst", ".adoc", ".html", ".htm"}
 
 # --------------------------------------------------------------------------- inputs
 
-def _read_documents(paths: list[Path]) -> tuple[list[SourceFile], list[str]]:
+def _read_documents(paths: list[Path]) -> tuple[list[SourceFile], list[str], list[str]]:
     files: list[SourceFile] = []
     unread: list[str] = []
+    outside: list[str] = []
     for p in paths:
         if p.is_dir():
             w = walk(p, max_files=2000)
             files += [SourceFile(f.path, f"{p.name}/{f.rel}", f.text) for f in w.files if f.path.suffix.lower() in DOC_EXT]
             unread += [f"{p.name}/{r}" for r in w.unread_documents]
+            outside += [f"{p.name}/{r}" for r in w.outside_roots]
         elif p.is_file():
             ext = p.suffix.lower()
             if ext in UNREAD_DOC_EXT:
@@ -59,7 +61,7 @@ def _read_documents(paths: list[Path]) -> tuple[list[SourceFile], list[str]]:
                 unread.append(p.name)
         else:
             raise ValueError(f"document not found: {p}")
-    return files, unread
+    return files, unread, outside
 
 
 def _merge_mentions(a: dict, b: dict, cap: int = 6) -> dict:
@@ -121,16 +123,18 @@ def build(kb: KB, path: Path | None = None, *, documents: list[Path] | None = No
     if path is not None:
         scan = scan_path(kb, path, exclude=exclude, entity_type=entity_type, kind=kind, sensitive_context=sensitive_context,
                          min_severity="info", as_at=as_at, use_git=use_git, digital_id_role=role)
-    doc_files, unread = _read_documents(documents or [])
-    if scan is None and (doc_files or unread or obs):
+    doc_files, unread, outside = _read_documents(documents or [])
+    if scan is None and (doc_files or unread or outside or obs):
         scan = {"findings": [], "data_inventory": {}, "context": {}, "doc_mentions": {},
                 "coverage": {"code": 0, "markup": 0, "infrastructure": 0, "schema": 0, "documents": 0, "privacy_policies": 0,
-                             "tests": 0, "code_examined": False, "unread_documents": [], "data_files_not_parsed": []}}
+                             "tests": 0, "code_examined": False, "unread_documents": [], "data_files_not_parsed": [],
+                             "links_outside_allowed_directories": []}}
     if scan is not None:
         scan["doc_mentions"] = _merge_mentions(scan.get("doc_mentions") or {}, O.mentions(doc_files))
         scan["coverage"]["documents"] += len(doc_files)
         scan["coverage"]["documents_supplied"] = [f.rel for f in doc_files][:50]
         scan["coverage"]["unread_documents"] = (scan["coverage"].get("unread_documents") or []) + unread
+        scan["coverage"]["links_outside_allowed_directories"] = scan["coverage"]["links_outside_allowed_directories"] + outside
 
     findings: list[dict] = []
     for f in (scan or {}).get("findings", []):
@@ -270,6 +274,14 @@ def _gaps(kb: KB, th: dict, rows: dict, findings: list[dict], scan: dict | None,
                                        "where data goes.",
                      "what_would_resolve": "Read them and submit what they say as observations (list_observation_kinds), then run the review again.",
                      "files": cov["unread_documents"][:20]})
+    if cov.get("links_outside_allowed_directories"):
+        gaps.append({"id": "links-not-followed", "type": "input", "priority": "medium",
+                     "question": f"{len(cov['links_outside_allowed_directories'])} link(s) lead outside the directories this server may "
+                                 "read, so they were not examined.",
+                     "why_it_matters": "What they point to may bear on the review, and nothing here covers it.",
+                     "what_would_resolve": "Read them another way and submit what they say as observations, or have the operator add "
+                                           "their directory to the allowed ones.",
+                     "files": cov["links_outside_allowed_directories"][:20]})
     if not cov.get("documents") and not had_docs:
         gaps.append({"id": "no-documents", "type": "input", "priority": "medium",
                      "question": "No design, requirements or architecture documents were examined.",

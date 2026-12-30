@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **The reading level never uses the network.** On first use textstat didn't recognise the bundled dictionary, and
+  downloaded another copy into `~/nltk_data`. That copy, or any other one on NLTK's search path, was then used in place
+  of the bundled one, so a result could depend on the machine. Only the bundled dictionary is used now.
+
 - **HTTP mode answers under a real hostname.** Bound to anything other than loopback, including the default `0.0.0.0`,
   it answered 421 to any client whose Host header was not localhost. With `HOST=127.0.0.1` that check stays on.
 

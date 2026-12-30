@@ -149,7 +149,7 @@ The server is isolated by default. It reads only the paths you give it and makes
 
 | Setting | Effect |
 | --- | --- |
-| `PRIVACY_REVIEW_AU_ROOTS` (path list) or `serve --root DIR` | Only these directories may be read. Required for HTTP mode. |
+| `PRIVACY_REVIEW_AU_ROOTS` (path list) or `serve --root DIR` | Only these directories may be read. A link inside them that leads outside is not read, and is listed in `coverage.links_outside_allowed_directories`. Required for HTTP mode. |
 | `PRIVACY_REVIEW_AU_LIVE=1` or `serve --allow-live` | Enables `probe_deployment`, which fetches the page you name and its privacy policy. |
 | `serve --http [--host H --port P]` | Streamable HTTP at `/mcp`. Refuses to start without roots, because it reads files for remote clients. |
 

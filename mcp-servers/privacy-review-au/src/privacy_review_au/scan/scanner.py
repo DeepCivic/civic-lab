@@ -44,7 +44,7 @@ def join_entries(kb: KB, ids: list[str], as_at: dt.date, include_heuristics: boo
     return entries
 
 
-def coverage(files: list, unread: list[str], dumps: list[str]) -> dict:
+def coverage(files: list, unread: list[str], dumps: list[str], outside: list[str]) -> dict:
     """What kinds of material were examined, so 'not found' is only ever claimed about what was looked at."""
     c = {"code": 0, "markup": 0, "infrastructure": 0, "schema": 0, "documents": 0, "privacy_policies": 0, "tests": 0}
     for f in files:
@@ -66,6 +66,7 @@ def coverage(files: list, unread: list[str], dumps: list[str]) -> dict:
     c["code_examined"] = (c["code"] + c["markup"] + c["infrastructure"] + c["schema"]) > 0
     c["unread_documents"] = unread[:50]
     c["data_files_not_parsed"] = dumps[:50]
+    c["links_outside_allowed_directories"] = outside[:50]
     return c
 
 
@@ -167,7 +168,7 @@ def scan_path(kb: KB, root: Path, *, max_files: int = 20000, exclude: list[str] 
                     "sensitive_context_terms": sens_terms, "privacy_policy_files": policies[:10],
                     "digital_id_terms": digid_terms, "digital_id_role": digital_id_role},
         "data_inventory": inv,
-        "coverage": coverage(w.files, w.unread_documents, w.binary_dumps),
+        "coverage": coverage(w.files, w.unread_documents, w.binary_dumps, w.outside_roots),
         "doc_mentions": O.mentions([f for f in w.files if f.is_prose and not f.is_test and not _NOT_DESIGN.search(f.lower_rel)
                                    and not D.POLICY_PATH.search(f.lower_rel)]),
         "summary": {"by_severity": summary, "by_tier": {t: sum(1 for f in out if f["tier"] == t) for t in ("rule", "heuristic")},

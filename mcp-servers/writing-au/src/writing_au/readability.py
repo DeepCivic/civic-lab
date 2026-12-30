@@ -8,22 +8,60 @@ age (age in years is roughly grade + 5).
 
 from __future__ import annotations
 
+import threading
+import zipfile
+from collections.abc import Iterator
+from contextlib import contextmanager
+from functools import lru_cache
 from importlib import resources
 
 import textstat
 
-# textstat (0.7.10 and later) counts syllables with NLTK's CMU Pronouncing Dictionary and downloads it on first use,
-# which fails with no network. The package bundles that corpus (data/nltk_data/corpora/cmudict.zip, see NOTICE) and
-# puts it first on NLTK's search path, so the reading level never reaches for the network and every install counts
-# with the same copy. An older textstat that does not use NLTK needs none of this.
+# textstat (0.7.10 and later) counts syllables with NLTK's CMU Pronouncing Dictionary. The package bundles that corpus
+# (see NOTICE). An older textstat that does not use NLTK needs none of this.
 try:
     import nltk
+    import nltk.corpus
 except ImportError:  # pragma: no cover - textstat without NLTK
     nltk = None
-if nltk is not None:
-    _NLTK_DATA = str(resources.files("writing_au").joinpath("data/nltk_data"))
-    if _NLTK_DATA not in nltk.data.path:
-        nltk.data.path.insert(0, _NLTK_DATA)
+_CMUDICT_ZIP = resources.files("writing_au").joinpath("data/nltk_data/corpora/cmudict.zip")
+_lock = threading.Lock()
+
+
+class _BundledCmudict:
+    """Stands in for ``nltk.corpus.cmudict``, reading the bundled zip."""
+
+    @staticmethod
+    @lru_cache(maxsize=1)
+    def dict() -> dict[str, list[list[str]]]:
+        """Pronunciations by lower-case word. Each line is ``WORD number PHONEME...``."""
+        words: dict[str, list[list[str]]] = {}
+        with _CMUDICT_ZIP.open("rb") as f, zipfile.ZipFile(f) as z:
+            for line in z.read("cmudict/cmudict").decode("utf-8").splitlines():
+                if pieces := line.split():
+                    words.setdefault(pieces[0].lower(), []).append(pieces[2:])
+        return words
+
+
+@contextmanager
+def _bundled_dictionary_only() -> Iterator[None]:
+    """Make textstat count with the bundled dictionary and nothing else.
+
+    Putting the bundled copy on NLTK's search path is not enough. textstat does not recognise it as a zip and downloads
+    another into the user's home directory, which NLTK then prefers, so the result depends on the machine. NLTK also
+    refuses a dictionary in a group-writable directory, which is how a package installs under umask 002. NLTK is put
+    back afterwards for anything else in the process.
+    """
+    if nltk is None:  # pragma: no cover - textstat without NLTK
+        yield
+        return
+    with _lock:
+        corpus, download = nltk.corpus.cmudict, nltk.download
+        nltk.corpus.cmudict, nltk.download = _BundledCmudict, lambda *args, **kwargs: False
+        try:
+            yield
+        finally:
+            nltk.corpus.cmudict, nltk.download = corpus, download
 
 
 def _year_level(grade: float) -> str:
@@ -53,7 +91,14 @@ def get_reading_level(text: str) -> dict:
             "note": "No text provided.",
         }
 
-    fk_grade = textstat.flesch_kincaid_grade(text)
+    with _bundled_dictionary_only():
+        fk_grade = textstat.flesch_kincaid_grade(text)
+        ease = textstat.flesch_reading_ease(text)
+        metrics = {
+            "sentences": textstat.sentence_count(text),
+            "words": textstat.lexicon_count(text),
+            "syllables": textstat.syllable_count(text),
+        }
     # Grade can go negative for trivial text; clamp for reporting.
     grade = max(fk_grade, 0.0)
 
@@ -62,12 +107,8 @@ def get_reading_level(text: str) -> dict:
         # Reading age tops out at adult (~18); beyond that it is not meaningful.
         "reading_age_years": round(min(grade, 13) + 5),
         "flesch_kincaid_grade": round(fk_grade, 1),
-        "flesch_reading_ease": round(textstat.flesch_reading_ease(text), 1),
-        "metrics": {
-            "sentences": textstat.sentence_count(text),
-            "words": textstat.lexicon_count(text),
-            "syllables": textstat.syllable_count(text),
-        },
+        "flesch_reading_ease": round(ease, 1),
+        "metrics": metrics,
         "note": (
             "Flesch-Kincaid grade is a US grade level; Australian year levels "
             "align approximately 1:1. Reading age is grade + 5 years."

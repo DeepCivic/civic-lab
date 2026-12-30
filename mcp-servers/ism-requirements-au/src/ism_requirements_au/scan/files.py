@@ -4,6 +4,7 @@ Noise control happens here, before any detector runs:
 - inside a git work tree, only files git would track are read (``.gitignore`` is honoured);
 - build output, dependency and cache directories are skipped even when committed;
 - minified or generated bundles are skipped;
+- when the allowed directories are set, a link that leads outside them is listed and not read;
 - a file containing ``ism-review: ignore-file`` is skipped; a line containing ``ism-review: ignore`` is suppressed.
 """
 
@@ -13,6 +14,8 @@ import os
 import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from ..roots import allowed_roots, is_within
 
 SKIP_DIRS = {
     ".git", ".hg", ".svn", "node_modules", ".venv", "venv", "env", "__pycache__", ".mypy_cache", ".pytest_cache",
@@ -74,6 +77,7 @@ class WalkResult:
     all_paths: list[str]
     skipped_large: list[str] = field(default_factory=list)
     unread_documents: list[str] = field(default_factory=list)
+    outside_roots: list[str] = field(default_factory=list)  # links to somewhere the server may not read
     skipped_generated: int = 0
     ignored_by_marker: list[str] = field(default_factory=list)
     total_seen: int = 0
@@ -83,7 +87,9 @@ class WalkResult:
 
 def _git_listing(root: Path) -> list[str] | None:
     try:
-        r = subprocess.run(["git", "-C", str(root), "ls-files", "-co", "--exclude-standard", "-z"],
+        # core.fsmonitor names a program that git runs. The scanned directory's own .git/config can set it, so without
+        # this a scan would run whatever that directory chose.
+        r = subprocess.run(["git", "-c", "core.fsmonitor=false", "-C", str(root), "ls-files", "-co", "--exclude-standard", "-z"],
                            capture_output=True, timeout=60, check=False)
     except (OSError, subprocess.SubprocessError):
         return None
@@ -103,6 +109,10 @@ def _os_listing(root: Path) -> list[str]:
 
 def walk(root: Path, max_files: int = 20000, extra_excludes: list[str] | None = None, use_git: bool = True) -> WalkResult:
     root = root.resolve()
+    # A link that stays in the scanned directory is always fine, so a command-line run on a directory outside the
+    # configured roots still works.
+    roots = allowed_roots()
+    readable = [root, *roots]
     excludes = [e.strip("/") for e in (extra_excludes or [])]
     listing = _git_listing(root) if use_git else None
     res = WalkResult([], [], gitignore_honoured=listing is not None)
@@ -113,6 +123,10 @@ def walk(root: Path, max_files: int = 20000, extra_excludes: list[str] | None = 
         if any(rel == e or rel.startswith(e + "/") for e in excludes):
             continue
         res.total_seen += 1
+        p = root / rel
+        if roots and not is_within(p.resolve(), readable):
+            res.outside_roots.append(rel)
+            continue
         res.all_paths.append(rel)
         name = parts[-1].lower()
         ext = ("." + name.rsplit(".", 1)[1]) if "." in name else ""
@@ -121,7 +135,6 @@ def walk(root: Path, max_files: int = 20000, extra_excludes: list[str] | None = 
             continue
         if ext not in TEXT_EXT and name not in NAMED and not name.startswith(".env") and not name.startswith("dockerfile"):
             continue
-        p = root / rel
         try:
             size = p.stat().st_size
         except OSError:

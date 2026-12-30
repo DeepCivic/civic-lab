@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import datetime as dt
 import functools
-import os
 from collections.abc import Callable
 from pathlib import Path
 from typing import Annotated, Any, Literal, TypeVar
@@ -33,10 +32,10 @@ from . import kb as _kb
 from . import observations as _obs
 from . import review as _rv
 from . import threshold as _th
+from .roots import ROOTS_ENV, allowed_roots, is_within
 from .scan import live as _live
 from .scan.scanner import scan_path
 
-ROOTS_ENV = "PRIVACY_REVIEW_AU_ROOTS"
 
 INSTRUCTIONS = """\
 Reviews an Australian project for privacy issues under the Australian Privacy Principles (Privacy Act 1988
@@ -90,15 +89,11 @@ def anticipated(fn: F) -> F:
     return wrapper  # type: ignore[return-value]
 
 
-def allowed_roots() -> list[Path]:
-    return [Path(p).expanduser().resolve() for p in os.environ.get(ROOTS_ENV, "").split(os.pathsep) if p.strip()]
-
-
 def check_path(path: str) -> Path:
     """Resolve a path to scan, refusing anything outside the configured roots (when roots are set)."""
     p = Path(path).expanduser().resolve()
     roots = allowed_roots()
-    if roots and not any(p == r or r in p.parents for r in roots):
+    if roots and not is_within(p, roots):
         raise PermissionError(f"{p} is outside the directories this server may read ({ROOTS_ENV})")
     return p
 

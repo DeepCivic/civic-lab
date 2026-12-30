@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Links can't lead out of the allowed directories.** With `PRIVACY_REVIEW_AU_ROOTS` set, a symbolic link inside an allowed
+  directory was followed wherever it pointed. One that leads outside is now skipped, and listed in
+  `coverage.links_outside_allowed_directories` and in the open questions. With no directories set, links are followed as before.
+- **A scan no longer runs a program the scanned directory names.** `git ls-files` obeyed `core.fsmonitor` in the project's
+  own `.git/config`, so scanning a directory someone else prepared could run their code. A normal `git clone` doesn't
+  carry that file.
 - **`serve --http` starts again.** It crashed at startup on MCP SDK 2.x, which a fresh install now gets. On SDK 1.x it
   started, but with `HOST` set to anything other than loopback it answered 421 to clients using the real hostname.
 

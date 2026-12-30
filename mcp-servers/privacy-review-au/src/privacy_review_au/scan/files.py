@@ -4,6 +4,7 @@ Noise control lives here, before any detector runs:
 - inside a git work tree, only files git would track are read (``.gitignore`` is honoured);
 - build output, dependency and cache directories are skipped even when committed;
 - minified or generated bundles are skipped (they repeat source that is scanned elsewhere);
+- when the allowed directories are set, a link that leads outside them is listed and not read;
 - a file containing the marker ``privacy-review: ignore-file`` is skipped, and a finding on a
   line containing ``privacy-review: ignore`` is suppressed (see detectors).
 """
@@ -14,6 +15,8 @@ import os
 import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from ..roots import allowed_roots, is_within
 
 SKIP_DIRS = {
     ".git", ".hg", ".svn", "node_modules", ".venv", "venv", "env", "__pycache__", ".mypy_cache", ".pytest_cache",
@@ -82,6 +85,7 @@ class WalkResult:
     skipped_generated: list[str] = field(default_factory=list)
     ignored_by_marker: list[str] = field(default_factory=list)
     unread_documents: list[str] = field(default_factory=list)
+    outside_roots: list[str] = field(default_factory=list)  # links to somewhere the server may not read
 
 
 def _looks_generated(name: str, text: str) -> bool:
@@ -96,7 +100,9 @@ def _looks_generated(name: str, text: str) -> bool:
 def _git_listing(root: Path) -> list[str] | None:
     """Files git would track under root (tracked plus untracked-not-ignored), or None if not a git tree."""
     try:
-        r = subprocess.run(["git", "-C", str(root), "ls-files", "-co", "--exclude-standard", "-z"],
+        # core.fsmonitor names a program that git runs. The scanned directory's own .git/config can set it, so without
+        # this a scan would run whatever that directory chose.
+        r = subprocess.run(["git", "-c", "core.fsmonitor=false", "-C", str(root), "ls-files", "-co", "--exclude-standard", "-z"],
                            capture_output=True, timeout=60, check=False)
     except (OSError, subprocess.SubprocessError):
         return None
@@ -116,6 +122,10 @@ def _os_listing(root: Path) -> list[str]:
 
 def walk(root: Path, max_files: int = 20000, extra_excludes: list[str] | None = None, use_git: bool = True) -> WalkResult:
     root = root.resolve()
+    # A link that stays in the scanned directory is always fine, so a command-line run on a directory outside the
+    # configured roots still works.
+    roots = allowed_roots()
+    readable = [root, *roots]
     excludes = [e.strip("/") for e in (extra_excludes or [])]
     listing = _git_listing(root) if use_git else None
     res = WalkResult([], [], [], 0, False, gitignore_honoured=listing is not None)
@@ -128,6 +138,9 @@ def walk(root: Path, max_files: int = 20000, extra_excludes: list[str] | None = 
         p = root / rel
         name = parts[-1]
         res.total_seen += 1
+        if roots and not is_within(p.resolve(), readable):
+            res.outside_roots.append(rel)
+            continue
         ext = p.suffix.lower()
         if ext in UNREAD_DOC_EXT and ext not in DUMP_EXT:
             res.unread_documents.append(rel)

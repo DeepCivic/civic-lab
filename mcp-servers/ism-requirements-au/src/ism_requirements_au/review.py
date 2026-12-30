@@ -165,6 +165,7 @@ def build(kb: KB, path: Path, *, classification: str, entity_type: str, hosting:
         "essentials_domains": domains, "findings": out, "open_questions": questions, "next_steps": steps,
         "coverage": {"files_scanned": len(w.files), "files_seen": w.total_seen, "truncated": w.truncated, "gitignore_honoured": w.gitignore_honoured,
                      "skipped_large": w.skipped_large[:20], "skipped_generated": w.skipped_generated, "unread_documents": w.unread_documents[:30],
+                     "links_outside_allowed_directories": w.outside_roots[:30],
                      "ci_found": ctx["has_ci"], "web": ctx["web"], "ai": ctx["ai"], "agents": ctx["agents"], "cloud_iac": ctx["cloud"],
                      "ism_markers": len(markers), "unknown_ism_markers": unknown_markers[:10]},
         "caveats": ["Static analysis of one directory. Absence findings (confidence low) mean 'not found here', not 'not done'; policies, tickets and platform settings live elsewhere.",
@@ -225,6 +226,8 @@ def compact(full: dict, *, level: str = "all", limit: int = 5, offset: int = 0, 
             out["more"] = {**more, "next": f"review_project(level=..., offset={offset + limit}, limit={limit}) or detail=full"}
         out["next_steps"] = full["next_steps"]
         out["coverage"] = {k: full["coverage"][k] for k in ("files_scanned", "truncated", "ci_found", "web", "ai", "agents", "cloud_iac")} | {"unread_documents": len(full["coverage"]["unread_documents"])}
+        if full["coverage"]["links_outside_allowed_directories"]:
+            out["coverage"]["links_outside_allowed_directories"] = len(full["coverage"]["links_outside_allowed_directories"])
         out["next"] = "interrogate(<finding id>) for evidence and what settles it; level_meaning and caveats are in kb_status."
     if delta:
         out["delta"] = delta

@@ -8,7 +8,6 @@ Run with:  ism-requirements-au                                 (stdio)
 from __future__ import annotations
 
 import functools
-import os
 from collections.abc import Callable
 from pathlib import Path
 from typing import Annotated, Any, Literal, TypeVar
@@ -31,8 +30,7 @@ from . import kb as _kb
 from . import profile as _pr
 from . import review as _rv
 from . import track as _tr
-
-ROOTS_ENV = "ISM_REQUIREMENTS_AU_ROOTS"
+from .roots import ROOTS_ENV, allowed_roots, is_within
 
 INSTRUCTIONS = """\
 Helps a project team build a system that can be authorised under the Australian Government Information Security Manual (ISM):
@@ -72,14 +70,10 @@ def anticipated(fn: F) -> F:
     return wrapper  # type: ignore[return-value]
 
 
-def allowed_roots() -> list[Path]:
-    return [Path(p).expanduser().resolve() for p in os.environ.get(ROOTS_ENV, "").split(os.pathsep) if p.strip()]
-
-
 def check_path(path: str) -> Path:
     p = Path(path).expanduser().resolve()
     roots = allowed_roots()
-    if roots and not any(p == r or r in p.parents for r in roots):
+    if roots and not is_within(p, roots):
         raise PermissionError(f"{p} is outside the directories this server may read ({ROOTS_ENV})")
     return p
 
@@ -101,7 +95,8 @@ def _load() -> _kb.KB:
 def _manifest(manifest_path: str | None, manifest_yaml: str | None, project: str | None = None) -> dict:
     if manifest_yaml:
         return _tr.parse(manifest_yaml)
-    p = check_path(manifest_path) if manifest_path else (check_path(project) / _tr.DEFAULT_MANIFEST if project else None)
+    # The joined path is checked too: .ism or controls.yaml can itself be a link to somewhere else.
+    p = check_path(manifest_path) if manifest_path else (check_path(str(check_path(project) / _tr.DEFAULT_MANIFEST)) if project else None)
     if p is None or not p.is_file():
         raise ValueError(f"manifest not found; pass manifest_path or manifest_yaml (default {_tr.DEFAULT_MANIFEST})")
     return _tr.parse(p.read_text(encoding="utf-8"))

@@ -125,7 +125,7 @@ The server is isolated by default. It reads only the paths you give it, makes no
 
 | Setting | Effect |
 | --- | --- |
-| `ISM_REQUIREMENTS_AU_ROOTS` (path list) or `serve --root DIR` | Only these directories may be read (`/work` in the image). Required for HTTP mode. |
+| `ISM_REQUIREMENTS_AU_ROOTS` (path list) or `serve --root DIR` | Only these directories may be read (`/work` in the image). A link inside them that leads outside is not read, and is listed in `coverage.links_outside_allowed_directories`. Required for HTTP mode. |
 | `serve --http [--host H --port P]` | Streamable HTTP at `/mcp`. `HOST` and `PORT` set the defaults. Refuses to start without roots, because it reads files for remote clients. |
 
 ## Command line and CI
