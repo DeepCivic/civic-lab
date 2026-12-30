@@ -38,6 +38,11 @@ def parse(text: str) -> dict:
     for i, c in enumerate(data["controls"]):
         if not isinstance(c, dict):
             raise ValueError(f"controls[{i}] must be a mapping with at least 'id' (got {c!r:.60}); track_entry returns a valid entry")
+        where = f"controls[{i}] {c.get('id') or '(no id)'}"
+        if c.get("mechanism") and not isinstance(c["mechanism"], dict):
+            raise ValueError(f"{where}: 'mechanism' must be a mapping, e.g. {{kind: ci, ref: .github/workflows/ci.yml}} (got {c['mechanism']!r:.60})")
+        if c.get("evidence") and not isinstance(c["evidence"], list):
+            raise ValueError(f"{where}: 'evidence' must be a list of paths or URLs (got {c['evidence']!r:.60})")
     if data.get("scope") is not None and not isinstance(data["scope"], dict):
         raise ValueError("'scope' must be a mapping, e.g. {classification: PROTECTED, e8_target: ML2}")
     return data
@@ -117,9 +122,9 @@ def gaps(kb: KB, manifest: dict, classification: str | None = None, e8_target: s
     cl = classification or scope.get("classification")
     if not cl:
         raise ValueError("classification is not in the manifest scope; pass classification")
-    tag = classification_tag(cl)
+    tag = classification_tag(str(cl))
     e8t = e8_target or (scope.get("e8_target") if scope.get("e8_target") in E8_LEVELS else None)
-    have = {c.get("id", "").upper(): c for c in manifest["controls"]}
+    have = {str(c.get("id", "")).upper(): c for c in manifest["controls"]}
     out = {"undeclared_rule_controls": [], "weak_entries": [], "applicable_not_declared": 0}
     rule_ids = []
     for r in kb.rules:

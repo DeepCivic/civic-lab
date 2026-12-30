@@ -73,7 +73,12 @@ def main() -> None:
     """
     http = "--http" in sys.argv or os.getenv("MCP_TRANSPORT", "").lower() in ("http", "streamable-http")
     if http:
-        mcp.settings.host = os.getenv("HOST", "0.0.0.0")
+        host = os.getenv("HOST", "0.0.0.0")
+        mcp.settings.host = host
+        if host not in ("127.0.0.1", "localhost", "::1"):
+            # FastMCP chose its localhost-only Host check when it was built, before the host was known. Left on, it
+            # answers 421 to every client that uses the real hostname.
+            mcp.settings.transport_security = None
         mcp.settings.port = int(os.getenv("PORT", "8000"))
         mcp.settings.stateless_http = True
         mcp.run(transport="streamable-http")

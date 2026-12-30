@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **HTTP mode answers under a real hostname.** Bound to anything other than loopback, including the default `0.0.0.0`,
+  it answered 421 to any client whose Host header was not localhost. With `HOST=127.0.0.1` that check stays on.
+
 ## 0.1.1 (2026-12-29)
 
 - Published to PyPI as `writing-au`, as well as the Docker image, so an MCP client can run it with `uvx` and no Docker.

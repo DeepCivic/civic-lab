@@ -23,6 +23,11 @@ ACN_WEIGHTS = (8, 7, 6, 5, 4, 3, 2, 1)
 # turns an identifier into.
 _FLOAT_RE = re.compile(r"^\s*\d+(\.\d+)?([eE][+-]?\d+)?\s*$")
 
+# Far longer than any identifier. "1e10000000" is ten characters but ten million
+# digits, and writing them out takes minutes, so past this length only the
+# leading digits are kept. The value is too long to be valid either way.
+_MAX_EXPANDED_DIGITS = 40
+
 
 def _digits(value: Any) -> tuple[str, list[str]]:
     """Return (digit string, notes) for an arbitrary identifier value."""
@@ -46,6 +51,10 @@ def _digits(value: Any) -> tuple[str, list[str]]:
             dec = None
         if dec is not None and dec == dec.to_integral_value():
             notes.append("float_formatting_removed")
+            if dec and dec.adjusted() >= _MAX_EXPANDED_DIGITS:
+                notes.append("digits_truncated")
+                lead = dec.as_tuple().digits[:_MAX_EXPANDED_DIGITS]
+                return "".join(map(str, lead)).ljust(_MAX_EXPANDED_DIGITS, "0"), notes
             return str(int(dec)), notes
     return re.sub(r"\D", "", text), notes
 

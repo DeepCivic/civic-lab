@@ -1,3 +1,4 @@
+import pytest
 from conftest import ABN_CO, ACN_CO, make_abn
 
 from abr_au.identifiers import (
@@ -56,6 +57,19 @@ def test_invalid_reasons():
     assert validate_abn("51824753557")["reason"] == "checksum_failed"
     # Womblex's synthetic test ABNs are not checksum-valid; neither is a placeholder.
     assert validate_abn("11111111111")["reason"] == "checksum_failed"
+
+
+@pytest.mark.parametrize("raw,truncated", [
+    ("1e10000000", True), ("9.9E+999999999999999999", True), ("1e5000", True), ("51824753556e40", True),
+    ("1e20", False), ("5.1824753556E+10", False), ("0e10000000", False),
+])
+def test_huge_exponents_are_rejected_without_being_written_out(raw, truncated):
+    # Before the cap, "1e10000000" ran for over a minute and "1e5000" raised ValueError.
+    for v in (validate_abn(raw), validate_acn(raw)):
+        assert ("digits_truncated" in v["notes"]) is truncated
+        assert len(v["digits"]) <= 40
+        if truncated:
+            assert not v["valid"] and v["reason"] == "too_many_digits"
 
 
 def test_two_identifiers_in_one_cell_flagged():

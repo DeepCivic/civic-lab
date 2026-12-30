@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **`serve --http` starts again.** It crashed at startup on MCP SDK 2.x, which a fresh install now gets. On SDK 1.x it
+  started, but with `HOST` set to anything other than loopback it answered 421 to clients using the real hostname.
+
 ## 0.2.1 (2026-12-29)
 
 - Published to PyPI as `privacy-review-au`, as well as the Docker image, so an MCP client can run it with `uvx` and no Docker.

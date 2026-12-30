@@ -147,6 +147,34 @@ def test_malformed_manifest_is_an_error_not_a_crash(clean_repo, tmp_path):
         server.track_gaps(manifest_yaml="scope: PROTECTED\ncontrols: []\n")
 
 
+@pytest.mark.parametrize("field,value,ok", [
+    ("mechanism", "ci.yml", False), ("mechanism", ["ci.yml"], False), ("mechanism", 5, False),
+    ("evidence", "requirements.txt", False), ("evidence", 5, False), ("evidence", {"path": "requirements.txt"}, False),
+    ("mechanism", {"kind": "ci", "ref": ".github/workflows/ci.yml"}, True), ("evidence", ["requirements.txt"], True),
+    ("evidence", None, True),
+])
+def test_wrongly_shaped_entry_fields_are_named(clean_repo, tmp_path, field, value, ok):
+    import shutil
+
+    proj = tmp_path / "p"
+    shutil.copytree(clean_repo, proj)
+    manifest_for(proj, [good_entry(**{field: value})])
+    errors = T.verify(K.load(), proj)["errors"]
+    if ok:
+        assert errors == []
+    else:
+        assert len(errors) == 1 and errors[0].startswith(f"controls[0] ISM-2154: '{field}' must be a ")
+        with pytest.raises(ToolError):
+            server.track_gaps(project=str(proj))
+
+
+def test_gaps_reads_ids_and_classifications_that_are_not_text():
+    m = T.parse("scope: {classification: PROTECTED}\ncontrols:\n  - id: 2154\n  - id:\n")
+    assert T.gaps(K.load(), m)["applicable_not_declared"] > 0
+    with pytest.raises(ValueError, match="unknown classification"):
+        T.gaps(K.load(), T.parse("scope: {classification: 5}\ncontrols: []\n"))
+
+
 def test_phase_is_validated(clean_repo, tmp_path):
     import shutil
 

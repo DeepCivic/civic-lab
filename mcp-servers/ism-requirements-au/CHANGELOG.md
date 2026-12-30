@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **`serve --http` starts again.** It crashed at startup on MCP SDK 2.x, which a fresh install now gets. On SDK 1.x it
+  started, but with `HOST` set to anything other than loopback it answered 421 to clients using the real hostname.
+- **A malformed manifest is an error, not a crash.** `mechanism` that is not a mapping, `evidence` that is not a list, and
+  an `id` or `classification` that is not text are now reported by `verify`, `track_gaps`, `track_impact` and
+  `draft_ssp_annex`. `evidence` given as plain text was read one character at a time.
+
 ## 0.1.2 (2026-12-29)
 
 - Published to PyPI as `ism-requirements-au`, as well as the Docker image, so an MCP client can run it with `uvx` and no Docker.

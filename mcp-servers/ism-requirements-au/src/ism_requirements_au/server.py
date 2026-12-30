@@ -18,9 +18,13 @@ from pydantic import Field
 try:  # mcp >= 2
     from mcp.server.mcpserver import MCPServer as _Server
     from mcp.server.mcpserver.exceptions import ToolError
+
+    _MCP_V2 = True
 except ImportError:  # mcp 1.x
     from mcp.server.fastmcp import FastMCP as _Server
     from mcp.server.fastmcp.exceptions import ToolError
+
+    _MCP_V2 = False
 
 from . import annex as _annex
 from . import kb as _kb
@@ -414,11 +418,22 @@ def irap_readiness(path: str, entity_type: str = "non_corporate_commonwealth", c
 Do not predict assessment outcomes; only an assessor sets those."""
 
 
+def _serve_http(host: str, port: int) -> None:
+    if _MCP_V2:
+        mcp.run("streamable-http", host=host, port=port)
+        return
+    mcp.settings.host, mcp.settings.port = host, port
+    if host not in ("127.0.0.1", "localhost", "::1"):
+        # 1.x chose its localhost-only Host check when the server object was built, before the host was known. Left on,
+        # it answers 421 to every client that uses the real hostname. 2.x makes this choice itself, from the host.
+        mcp.settings.transport_security = None
+    mcp.run(transport="streamable-http")
+
+
 def main(http: bool = False, host: str = "127.0.0.1", port: int = 8000) -> None:
     if http:
         if not allowed_roots():
             raise SystemExit(f"HTTP mode reads files on behalf of remote clients. Set {ROOTS_ENV} or pass --root DIR to limit which directories may be read.")
-        mcp.settings.host, mcp.settings.port = host, port
-        mcp.run(transport="streamable-http")
+        _serve_http(host, port)
     else:
         mcp.run()
