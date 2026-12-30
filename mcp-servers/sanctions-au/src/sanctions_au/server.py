@@ -7,9 +7,11 @@ Run with:  python -m sanctions_au.server          (stdio)
 from __future__ import annotations
 
 import functools
+import inspect
 import os
 import sys
 from collections.abc import Callable
+from contextvars import ContextVar
 from typing import Annotated, Any, Literal, TypeVar
 
 from pydantic import Field
@@ -26,7 +28,7 @@ except ImportError:  # mcp 1.x
     _MCP_V2 = False
 
 from . import config, gleif_tools, store
-from .service import MAX_BATCH, Screener, Subject, SubjectType
+from .service import MAX_BATCH, Screener, Subject, SubjectType, unrecognised_warning
 
 _SCREENING = """\
 Screens people, organisations, vessels and sponsors against two Australian sources, using locally held
@@ -76,7 +78,24 @@ def build_instructions() -> str:
 
 INSTRUCTIONS = build_instructions()
 
-mcp = _Server("sanctions", instructions=INSTRUCTIONS)
+# Arguments of the current screen_subject call that it has no parameter for.
+_unrecognised: ContextVar[tuple[str, ...]] = ContextVar("unrecognised", default=())
+
+
+class _SanctionsServer(_Server):
+    """The SDK drops unknown arguments before a tool runs. Screening has to report them: a birth date sent as "dob"
+    would otherwise look as if it had been compared."""
+
+    async def call_tool(self, name: str, arguments: dict[str, Any], *args: Any, **kwargs: Any) -> Any:
+        unknown = sorted(set(arguments) - set(inspect.signature(screen_subject).parameters)) if name == "screen_subject" else []
+        token = _unrecognised.set(tuple(unknown))
+        try:
+            return await super().call_tool(name, arguments, *args, **kwargs)
+        finally:
+            _unrecognised.reset(token)
+
+
+mcp = _SanctionsServer("sanctions", instructions=INSTRUCTIONS)
 _screener: Screener | None = None
 F = TypeVar("F", bound=Callable[..., Any])
 
@@ -142,7 +161,11 @@ def screen_subject(
                       sanctioned_from=sanctioned_from, sanctioned_to=sanctioned_to)
     s = screener()
     now, datasets = store.now(), s.datasets(sources)
-    return {**s.screen(subject, sources, now, datasets), **s.envelope(sources, now, datasets)}
+    out = {**s.screen(subject, sources, now, datasets), **s.envelope(sources, now, datasets)}
+    if unknown := list(_unrecognised.get()):
+        out["unrecognised_fields"] = unknown
+        out["warnings"].append(unrecognised_warning(unknown))
+    return out
 
 
 @screening_tool

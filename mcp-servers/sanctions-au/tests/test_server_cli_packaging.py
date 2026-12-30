@@ -86,6 +86,24 @@ def test_tools_return_results_and_report_expected_failures(root):
         server.get_record("abf", "nope")
 
 
+def test_screen_subject_reports_arguments_it_does_not_know(root):
+    import asyncio
+
+    def call(**arguments):  # through the SDK, which drops unknown arguments before the tool runs
+        result = asyncio.run(server.mcp.call_tool("screen_subject", arguments))
+        content = result[0] if isinstance(result, tuple) else result.content
+        return json.loads(content[0].text)
+
+    server._screener = None
+    out = call(name="Kellan Dresdorf", dob="1971", nationality="Freedonia")
+    assert out["unrecognised_fields"] == ["dob", "nationality"]
+    assert any("not recognised" in w and "dob, nationality" in w for w in out["warnings"])
+    assert out["overall"] == "potential_match" and "dob" not in out["subject"]
+    # Nothing carries over to the next call, and known fields are not reported.
+    clean = call(name="Kellan Dresdorf", date_of_birth="1971", country="Freedonia", sources="dfat")
+    assert "unrecognised_fields" not in clean and not any("not recognised" in w for w in clean["warnings"])
+
+
 def test_refresh_imports_files_and_a_bad_file_keeps_the_current_dataset(tmp_path, files, monkeypatch, capsys):
     monkeypatch.setenv("SANCTIONS_DATA_DIR", str(tmp_path / "d"))
     x, j = files

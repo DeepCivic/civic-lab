@@ -76,6 +76,10 @@ def _basis(ev: list[dict[str, Any]], conflicts: list[str]) -> str:
     return f"agreeing on: {', '.join(kinds)}; " + (f"conflicts: {'; '.join(conflicts)}" if conflicts else "no conflicts found")
 
 
+def unrecognised_warning(fields: list[str]) -> str:
+    return f"Fields not recognised, so not used: {', '.join(fields)}."
+
+
 def _echo(s: Subject) -> dict[str, Any]:
     """The subject as understood, and any fields that were not."""
     unknown = sorted(s.model_extra or {})
@@ -209,7 +213,7 @@ class Screener:
             counts[r["overall"]] = counts.get(r["overall"], 0) + 1
         envelope = self.envelope(sources, at, datasets)
         if unknown := sorted({f for r in results for f in r.get("unrecognised_fields", [])}):
-            envelope["warnings"].append(f"Fields not recognised, so not used: {', '.join(unknown)}. Each result lists its own.")
+            envelope["warnings"].append(f"{unrecognised_warning(unknown)} Each result lists its own.")
         return {"summary": {"subjects": len(results), **counts}, "results": results, **envelope}
 
     def envelope(self, sources: str, at: dt.datetime,

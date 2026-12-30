@@ -7,8 +7,8 @@
   without a word. They are now listed in `not_used`.
 - **A name too short to compare no longer gives `no_match`.** With an identifier that matched nothing, "Xi" returned
   `no_match` although the name was never compared. It now returns `insufficient_information`.
-- **Unknown fields in `screen_batch` are reported.** A birth date sent as `dob` was dropped silently. It is now listed in
-  that result's `unrecognised_fields`, and in `warnings`.
+- **Unknown fields are reported.** `screen_subject` and `screen_batch` silently dropped a birth date sent as `dob`. It is
+  now listed in the result's `unrecognised_fields`, and in `warnings`.
 - **One-word names find longer listed names.** A search for "Putin" or "Wagner" returned `no_match`, because a match
   on words needed at least two. A one-word search now returns every listed name containing that word, on DFAT and the
   ABF register, at `low` confidence unless something else agrees. Searches for longer names are unchanged.

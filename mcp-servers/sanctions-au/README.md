@@ -119,8 +119,10 @@ citizenship, a different ABN) lowers it one step and is listed in `conflicts`. W
 Each source returns one status: `potential_match`, `no_match`, `insufficient_information` (with what to add),
 `not_applicable` (vessels are not on the ABF register) or `dataset_unavailable`. `overall` is `incomplete`, never
 `no_match`, when any source could not be screened in full. In `screen_batch`, a subject with invalid input gets
-`overall: invalid_input` and an `error`, and the other subjects are still screened. A field it doesn't recognise, such as
-`dob` for `date_of_birth`, is listed in `unrecognised_fields`.
+`overall: invalid_input` and an `error`, and the other subjects are still screened.
+
+A field that `screen_subject` or `screen_batch` doesn't recognise, such as `dob` for `date_of_birth`, is not used. It is
+listed in `unrecognised_fields` and in `warnings`.
 
 `not_used` lists the inputs that a source did not compare, either because it doesn't hold them or because they were too
 short or the wrong length.
