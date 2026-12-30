@@ -121,7 +121,8 @@ def screen_subject(
     date_of_birth: Annotated[str | None, Field(description="Year or full date. Only the year is compared.")] = None,
     country: Annotated[str | None, Field(description="Nationality or country, as a country name.")] = None,
     address: Annotated[str | None, Field(description="Address or place; matched on shared words.")] = None,
-    identifier: Annotated[str | None, Field(description="Passport or other identifier number.")] = None,
+    identifier: Annotated[str | None, Field(description="Passport or other identifier number, at least six "
+                                                        "letters and digits.")] = None,
     imo: Annotated[str | None, Field(description="Vessel IMO number.")] = None,
     abn: Annotated[str | None, Field(description="ABN, for sponsors.")] = None,
     acn: Annotated[str | None, Field(description="ACN, for sponsors.")] = None,

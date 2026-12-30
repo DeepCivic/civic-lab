@@ -211,6 +211,8 @@ behind it, and says how firmly the repository evidences it (`fidelity` and `conf
   not "failed".
 - **See outside the repository.** Platform settings, tenant policies, tickets and documents held elsewhere are invisible,
   so absence findings mean "not found here".
+- **Tell the two ATOs apart.** A document named after the Australian Taxation Office (`ATO-integration.md`) is taken for an
+  authorisation to operate. Documents are found by name or heading only, so confirm each one.
 - **Read PDFs or Office files.** It finds documents such as a system security plan by file name and lists them as unread
   so your assistant can read them.
 - **Cover every control.** Of the controls that apply, it has rules for the ones a repository can evidence. Physical,

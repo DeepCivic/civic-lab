@@ -213,6 +213,29 @@ def test_search_names_service(built_index: Path):
     assert empty["count"] == 0 and "legal-form" in empty["note"]
 
 
+def test_search_says_when_the_limit_cut_matches_off(built_index: Path):
+    s = svc(built_index)
+    names = {"name": "example", "name_types": ["MN", "LGL", "BN", "OTN", "DGR", "TRD"]}
+    everything = s.search_names(**names, limit=100)
+    total = everything["count"]
+    assert total >= 2 and everything["truncated"] is False and "note" not in everything
+    exactly = s.search_names(**names, limit=total)
+    assert exactly["count"] == total and exactly["truncated"] is False
+    cut = s.search_names(**names, limit=total - 1)
+    assert cut["count"] == total - 1 and cut["truncated"] is True and "limit" in cut["note"]
+    assert [h["abn"] for h in cut["results"]] == [h["abn"] for h in everything["results"]][:total - 1]
+
+
+def test_web_search_says_when_the_limit_cut_matches_off():
+    names = {"Message": "", "Names": [
+        {"Abn": abn, "IsCurrent": True, "Name": "EXAMPLE", "NameType": "Entity Name", "Postcode": "2600",
+         "Score": 100, "State": "ACT"} for abn in (LIVE_ABN, ABN_CO)]}
+    s = svc(None, web_client(lambda r: jsonp(names)))
+    assert s.search_names("example", limit=2)["truncated"] is False
+    cut = s.search_names("example", limit=1)
+    assert cut["count"] == 1 and cut["truncated"] is True and "Raise limit" in cut["note"]
+
+
 def test_search_web_client_side_filters():
     names = {"Message": "", "Names": [
         {"Abn": LIVE_ABN, "AbnStatus": "0000000001", "IsCurrent": True, "Name": "EXAMPLE",

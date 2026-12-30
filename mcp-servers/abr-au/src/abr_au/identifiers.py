@@ -42,6 +42,7 @@ def _digits(value: Any) -> tuple[str, list[str]]:
         if value.is_integer():
             notes.append("numeric_input_coerced")
             return str(int(value)), notes
+        notes.append("not_a_whole_number")
         return "", notes
     text = str(value).strip()
     if _FLOAT_RE.match(text) and ("." in text or "e" in text.lower()):
@@ -49,14 +50,19 @@ def _digits(value: Any) -> tuple[str, list[str]]:
             dec = Decimal(text)
         except InvalidOperation:
             dec = None
-        if dec is not None and dec == dec.to_integral_value():
+        if dec is not None and dec != dec.to_integral_value():
+            # Dropping the point would make "5182475355.6" a valid ABN that nobody wrote.
+            notes.append("not_a_whole_number")
+            return "", notes
+        if dec is not None:
             notes.append("float_formatting_removed")
             if dec and dec.adjusted() >= _MAX_EXPANDED_DIGITS:
                 notes.append("digits_truncated")
                 lead = dec.as_tuple().digits[:_MAX_EXPANDED_DIGITS]
                 return "".join(map(str, lead)).ljust(_MAX_EXPANDED_DIGITS, "0"), notes
             return str(int(dec)), notes
-    return re.sub(r"\D", "", text), notes
+    # int() turns digits of any script into ASCII, so a valid result is usable as a key.
+    return "".join(str(int(c)) for c in re.findall(r"\d", text)), notes
 
 
 def abn_is_valid(digits: str) -> bool:
@@ -118,7 +124,7 @@ def validate_abn(value: Any) -> dict[str, Any]:
         "notes": notes,
     }
     if not digits:
-        result["reason"] = "no_digits"
+        result["reason"] = "not_a_whole_number" if "not_a_whole_number" in notes else "no_digits"
     elif len(digits) < 11:
         result["reason"] = "too_few_digits"
     elif len(digits) > 11:
@@ -150,7 +156,7 @@ def validate_acn(value: Any) -> dict[str, Any]:
         "notes": notes,
     }
     if not digits:
-        result["reason"] = "no_digits"
+        result["reason"] = "not_a_whole_number" if "not_a_whole_number" in notes else "no_digits"
     elif len(digits) > 9:
         result["reason"] = "too_many_digits"
         if len(digits) == 11 and abn_is_valid(digits):

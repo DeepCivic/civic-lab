@@ -5,6 +5,9 @@ This is a faithful Python port of Harper's ``starts_with_vowel`` logic
 begins with a vowel *sound* — handling initialisms ("an SQL" vs "a SQL"),
 acronyms ("a NASA"), and dialect-specific cases ("herb") — rather than just a
 vowel letter. See NOTICE for attribution.
+
+Changed from Harper: initialisms that look pronounceable but are spelled out ("an MOU",
+"an SES officer"), "FAQ" as either, and "unanimous" as a consonant sound.
 """
 
 from __future__ import annotations
@@ -14,6 +17,10 @@ _H_DROPPING_DIALECTS = {"american", "canadian"}
 
 # Letters whose *name* begins with a vowel sound (F = "eff", H = "aitch", etc.).
 _VOWEL_SOUND_LETTERS = set("AEFHILMNORSX")
+
+# Consonant-vowel-consonant and similar shapes that _likely_acronym takes for words like NASA, but which are read letter
+# by letter. Listed, not inferred: a heading in capitals has real words of the same shape ("A FEE", "A SEA CHANGE").
+_SPELLED_OUT = frozenset("FOI HIV HOA LOI MIT MOA MOU NAA RAC ROI SES SOE SUV".split())
 
 VOWEL = "vowel"
 CONSONANT = "consonant"
@@ -53,13 +60,13 @@ def starts_with_vowel_sound(word: str, dialect: str = "australian") -> str | Non
         return None
     dialect = dialect.lower()
 
-    if word in ("LED", "SQL", "URL"):
+    if word in ("FAQ", "LED", "SQL", "URL"):
         return EITHER
 
     word = _partial_initialism(word)
 
     is_initialism = all((not c.isalpha()) or c.isupper() for c in word)
-    if len(word) == 1 or (is_initialism and not _likely_acronym(word)):
+    if len(word) == 1 or (is_initialism and (word in _SPELLED_OUT or not _likely_acronym(word))):
         return VOWEL if word[0].upper() in _VOWEL_SOUND_LETTERS else CONSONANT
 
     w = word.lower()
@@ -72,6 +79,8 @@ def starts_with_vowel_sound(word: str, dialect: str = "australian") -> str | Non
     if sw("eule"):
         return VOWEL
     if sw("uk", "ude", "euph", "eug", "eul", "euc", "one") or w == "once":
+        return CONSONANT
+    if sw("unanim"):  # before "una", which is there for "unable" and "unaware"
         return CONSONANT
     if sw("hour", "unin", "unim", "una", "unu", "urb", "int"):
         return VOWEL

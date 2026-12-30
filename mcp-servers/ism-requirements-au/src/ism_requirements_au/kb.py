@@ -27,6 +27,17 @@ def classification_tag(value: str) -> str:
     raise ValueError(f"unknown classification {value!r}; use one of: NON-CLASSIFIED (or OFFICIAL), OFFICIAL: Sensitive, PROTECTED, SECRET, TOP SECRET")
 
 
+def manifest_e8_target(scope: dict) -> str | None:
+    """The Essential Eight target a manifest names, or None for none. Anything else is an error: read as "none", a typo
+    such as "ml2" would quietly drop the Essential Eight from every check."""
+    v = scope.get("e8_target")
+    if v is None or v == "none":
+        return None
+    if v in E8_LEVELS:
+        return v
+    raise ValueError(f"unknown e8_target {v!r}; use one of: {', '.join(E8_LEVELS)}, none")
+
+
 class KB:
     def __init__(self, data: dict) -> None:
         self.data = data

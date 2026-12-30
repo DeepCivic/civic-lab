@@ -94,3 +94,36 @@ def test_essentials_domains_are_inferred_with_evidence(bad_repo):
     r = run(bad_repo)
     ds = {d["domain"]: d for d in r["essentials_domains"]["domains"]}
     assert "Identity services" in ds and ds["Identity services"]["evidence"] and r["essentials_domains"]["source"] == "inferred"
+
+
+PRECONDITION_PATHS = [
+    # (path, the precondition it is evidence of, or None)
+    ("docs/SSP.docx", "PRE-SSP"), ("docs/AcmeSSP.pdf", "PRE-SSP"), ("docs/my_ssp_v2.md", "PRE-SSP"),
+    ("docs/System Security Plan.md", "PRE-SSP"), ("docs/ssp/overview.md", "PRE-SSP"), ("SSP v1.2", "PRE-SSP"),
+    ("docs/SystemSecurityPlan.docx", "PRE-SSP"), ("docs/ATO-letter.pdf", "PRE-ATO"),
+    ("docs/incident-response-plan.md", "PRE-IRP"), ("docs/risk_assessment.xlsx", "PRE-SRMP"),
+    ("docs/AcmeIncidentResponsePlan.docx", "PRE-IRP"), ("docs/IncidentResponsePlaybook.md", "PRE-IRP"),
+    ("docs/SSPv2.docx", "PRE-SSP"), ("docs/SSPOverview.docx", "PRE-SSP"), ("oscal/ssp.json", "PRE-SSP"),
+    # Parts of ordinary words
+    ("src/classpath.py", None), ("src/crossplatform.js", None), ("docs/crossplatform.md", None), ("docs/validators.md", None),
+    ("docs/automation/creator.md", None), ("CLASSPATH.txt", None), ("docs/potato.pdf", None),
+    # Named after a document, but code
+    ("src/incident_response.py", None), ("src/risk_assessment.py", None), ("lib/ssp.c", None),
+    (".github/workflows/incident-response.yml", None), ("src/risk-assessment/package.json", None), ("docs/ssp.mp4", None),
+]
+
+
+@pytest.mark.parametrize("path,precondition", PRECONDITION_PATHS)
+def test_what_counts_as_a_precondition_document(path, precondition):
+    from ism_requirements_au.scan.detectors import precondition_status
+
+    found = {p["id"] for p in precondition_status(K.load().preconditions, [], [path], []) if p["found"]}
+    assert found == ({precondition} if precondition else set())
+
+
+def test_a_review_that_read_nothing_is_not_ready(tmp_path, clean_repo):
+    kw = {"entity_type": "private_sector", "supplies_government": False}
+    empty = run(tmp_path, **kw)["readiness"]
+    assert empty["ready_to_proceed_to_authorisation"] is False and "nothing was reviewed" in empty["not_assessed"]
+    read = run(clean_repo, **kw)["readiness"]
+    assert read["ready_to_proceed_to_authorisation"] is True and "not_assessed" not in read

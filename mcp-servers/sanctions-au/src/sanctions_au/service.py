@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from . import store
 from .match import (TIER_EXACT, TIER_ONE_WORD, Name, Query, alnum, best_by_record, evidence, has_identifier, id_tokens,
@@ -35,6 +35,10 @@ MAX_AGE_DAYS = {"dfat": 7, "abf": 35}  # an ABF month, plus a few days; both can
 
 
 class Subject(BaseModel):
+    # Extra fields are kept so that they can be reported. Pydantic's default drops them, and a birth date sent as "dob"
+    # would look as if it had been compared.
+    model_config = ConfigDict(extra="allow")
+
     ref: str | None = Field(None, description="Your own reference, returned unchanged (useful in batches).")
     name: str | None = Field(None, description="Person, organisation, vessel or sponsor name.")
     aliases: list[str] = Field(default_factory=list, description="Other names to screen as well.")
@@ -43,7 +47,7 @@ class Subject(BaseModel):
     date_of_birth: str | None = Field(None, description="Year or full date. Only the year is compared.")
     country: str | None = Field(None, description="Nationality or country, as a country name.")
     address: str | None = None
-    identifier: str | None = Field(None, description="Passport or other identifier number.")
+    identifier: str | None = Field(None, description="Passport or other identifier number, at least six letters and digits.")
     imo: str | None = Field(None, description="Vessel IMO number.")
     abn: str | None = None
     acn: str | None = None
@@ -70,6 +74,21 @@ def _confidence(tier: int, identifier: bool, name_given: bool, corroborated: boo
 def _basis(ev: list[dict[str, Any]], conflicts: list[str]) -> str:
     kinds = sorted({e["field"] for e in ev})
     return f"agreeing on: {', '.join(kinds)}; " + (f"conflicts: {'; '.join(conflicts)}" if conflicts else "no conflicts found")
+
+
+def _echo(s: Subject) -> dict[str, Any]:
+    """The subject as understood, and any fields that were not."""
+    unknown = sorted(s.model_extra or {})
+    out: dict[str, Any] = {"ref": s.ref, "subject": s.model_dump(exclude_none=True, exclude={"ref", *unknown})}
+    if unknown:
+        out["unrecognised_fields"] = unknown
+    return out
+
+
+def _unusable_names(s: Subject) -> list[str]:
+    """Which of name and aliases are too short to compare."""
+    return ([f for f, given in (("name", [s.name]), ("aliases", s.aliases))
+             if any(t and not Query(t).usable for t in given)])
 
 
 class Screener:
@@ -160,7 +179,7 @@ class Screener:
                 except ValueError as exc:
                     raise ValueError(f"{label} must be YYYY-MM-DD, got {value!r}") from exc
         wanted = [s for s in store.SOURCES if sources in ("all", s)]
-        result: dict[str, Any] = {"ref": subject.ref, "subject": subject.model_dump(exclude_none=True, exclude={"ref"})}
+        result: dict[str, Any] = _echo(subject)
         for source in wanted:
             ds = datasets.get(source)
             if ds is None:
@@ -184,13 +203,14 @@ class Screener:
             try:
                 results.append(self.screen(s, sources, at, datasets))
             except ValueError as exc:  # one bad subject is reported in its place, not fatal to the batch
-                results.append({"ref": s.ref, "subject": s.model_dump(exclude_none=True, exclude={"ref"}),
-                                "overall": "invalid_input", "error": str(exc)})
+                results.append({**_echo(s), "overall": "invalid_input", "error": str(exc)})
         counts: dict[str, int] = {}
         for r in results:
             counts[r["overall"]] = counts.get(r["overall"], 0) + 1
-        return {"summary": {"subjects": len(results), **counts}, "results": results,
-                **self.envelope(sources, at, datasets)}
+        envelope = self.envelope(sources, at, datasets)
+        if unknown := sorted({f for r in results for f in r.get("unrecognised_fields", [])}):
+            envelope["warnings"].append(f"Fields not recognised, so not used: {', '.join(unknown)}. Each result lists its own.")
+        return {"summary": {"subjects": len(results), **counts}, "results": results, **envelope}
 
     def envelope(self, sources: str, at: dt.datetime,
                  datasets: dict[str, store.Dataset | None] | None = None) -> dict[str, Any]:
@@ -212,13 +232,16 @@ class Screener:
             warnings += ABF_CAVEATS
         return {"dataset_versions": versions, "warnings": warnings, "disclaimer": DISCLAIMER}
 
-    def _finish(self, status_when_none: str, scored: list[dict[str, Any]], not_used: list[str],
-                one_word: set[str]) -> dict[str, Any]:
+    def _finish(self, scored: list[dict[str, Any]], not_used: list[str], one_word: set[str]) -> dict[str, Any]:
         # One common word can match a hundred records, so at equal confidence those go last. Otherwise a one-word
         # alias could push the full name's own matches past MAX_MATCHES.
         scored.sort(key=lambda m: (-RANK[m["confidence"]], m["record_id"] in one_word, m["record"]["name"].casefold(),
                                    m["record_id"]))
-        return {"status": "potential_match" if scored else status_when_none,
+        if not scored and "name" in not_used:  # nothing matched, but the name was never compared
+            return {"status": "insufficient_information", "matches": [], "not_used": not_used,
+                    "reason": "Nothing else supplied matched, and the name was too short to compare. Needs a name of at "
+                              "least three letters."}
+        return {"status": "potential_match" if scored else "no_match",
                 "matches": scored[:MAX_MATCHES], "total_matches": len(scored),
                 "truncated": len(scored) > MAX_MATCHES, "not_used": not_used}
 
@@ -234,9 +257,15 @@ class Screener:
         queries = self._queries(s)
         not_used = [f for f, v in (("abn", s.abn), ("acn", s.acn), ("sanctioned_from", s.sanctioned_from),
                                    ("sanctioned_to", s.sanctioned_to)) if v]
+        not_used += _unusable_names(s)
+        if s.identifier and len(ident) < 6:
+            not_used.append("identifier")
+        if s.imo and len(imo) != 7:  # every IMO number has seven digits, so this one can't match
+            not_used.append("imo")
+            imo = ""
         if not queries and not imo and len(ident) < 6:
             return {"status": "insufficient_information", "matches": [], "not_used": not_used,
-                    "reason": "Needs a name of at least three letters, an IMO number, or an identifier of at "
+                    "reason": "Needs a name of at least three letters, a 7-digit IMO number, or an identifier of at "
                               "least six characters."}
         kinds = {"individual": {"Individual"}, "organisation": {"Entity"}, "vessel": {"Vessel"},
                  "sponsor": {"Individual", "Entity"}, "any": {"Individual", "Entity", "Vessel"}}[s.subject_type]
@@ -304,7 +333,7 @@ class Screener:
                                                         "committees", "listing_information", "instrument_of_designation",
                                                         "control_date", "measures")} | {"aliases_total": len(r["aliases"])}})
         one_word = {rid for rid, found in hits.items() if max(h[0] for h in found) == TIER_ONE_WORD}
-        return self._finish("no_match", scored, not_used, one_word)
+        return self._finish(scored, not_used, one_word)
 
     # -- ABF ----------------------------------------------------------------------------------
 
@@ -317,6 +346,8 @@ class Screener:
         queries = self._queries(s)
         not_used = [f for f, v in (("date_of_birth", s.date_of_birth), ("country", s.country), ("address", s.address),
                                    ("identifier", s.identifier), ("imo", s.imo)) if v]
+        not_used += _unusable_names(s)
+        not_used += [f for f, v, ok in (("abn", s.abn, len(abn) == 11), ("acn", s.acn, len(acn) == 9)) if v and not ok]
         if not queries and len(abn) != 11 and len(acn) != 9:
             return {"status": "insufficient_information", "matches": [], "not_used": not_used,
                     "reason": "Needs a sponsor name of at least three letters, an 11-digit ABN or a 9-digit ACN."}
@@ -368,7 +399,7 @@ class Screener:
                            "matched_on": ev, "conflicts": conflicts, "notes": notes,
                            "record": {**r, "name": r["sponsor_name"]}})
         one_word = {rid for rid, found in hits.items() if max(h[0] for h in found) == TIER_ONE_WORD}
-        return self._finish("no_match", scored, not_used, one_word)
+        return self._finish(scored, not_used, one_word)
 
     # -- records ------------------------------------------------------------------------------
 

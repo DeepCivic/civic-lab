@@ -37,6 +37,8 @@ from .web import AbrWebClient, WebError
 SOURCES = ("auto", "local", "web")
 MAX_BATCH_LOCAL = 1000
 MAX_BATCH_WEB = 25
+MORE_MATCHES = ("More names may match than are returned here. Raise limit (up to 100), or add words, a state or a "
+                "postcode to narrow.")
 
 CAVEATS = {
     "snapshot": (
@@ -415,30 +417,33 @@ class AbrService:
                 "as they have not been updated since 2012. Pass name_types including 'TRD' to "
                 "search them.")
         use_local, use_web = self._resolve(source)
+        web_limit = min(limit * 3, 200)
         if use_local:
             out = self.index.search(name, mode=mode, state=state, postcode=postcode,
                                     active_only=active_only, name_types=types, limit=limit)
             for hit in out["results"]:
                 hit["abn_formatted"] = format_abn(hit["abn"])
             res = {"query": name, "normalised_key": out["key"], "count": len(out["results"]),
-                   "results": out["results"], **scope,
+                   "truncated": out["more_matches"], "results": out["results"], **scope,
                    "provenance": self._local_provenance(self._local_meta() or {}),
                    "caveats": [CAVEATS["name_match"], CAVEATS["snapshot"]]}
             res["caveats"] += self._scope_caveats(res["provenance"])
             if not out["key"]:
                 res["note"] = ("The name contains only legal-form words (e.g. PTY, LTD) or "
                                "punctuation, which matching ignores; add distinctive words.")
+            if out["more_matches"]:
+                res["note"] = MORE_MATCHES
             if out["candidate_pool_truncated"]:
                 res["note"] = ("Very common terms: only the best-ranked candidates were "
                                "considered. Add words, a state or a postcode to narrow.")
             if res["results"] or not use_web:
                 return res
             try:
-                names = self.web.matching_names(name, max_results=min(limit * 3, 200))
+                names = self.web.matching_names(name, max_results=web_limit)
             except WebError as exc:
                 return {**res, "web_fallback_error": str(exc)}
         else:
-            names = self.web.matching_names(name, max_results=min(limit * 3, 200))
+            names = self.web.matching_names(name, max_results=web_limit)
         results = []
         for n in names:
             if state and str(n.get("State", "")).upper() != state.upper():
@@ -456,11 +461,13 @@ class AbrService:
                 "postcode": n.get("Postcode", ""), "score": n.get("Score"),
                 "is_current": n.get("IsCurrent"),
             })
-            if len(results) >= limit:
-                break
-        return {"query": name, "count": len(results), "results": results, **scope,
+        # A full page from the web service means it may hold more than it sent.
+        truncated = len(results) > limit or len(names) >= web_limit
+        results = results[:limit]
+        return {"query": name, "count": len(results), "truncated": truncated, "results": results, **scope,
                 "provenance": self._web_provenance(), "caveats": [CAVEATS["name_match"]],
-                "note": "Web search filters (state/postcode/active_only) are applied client-side."}
+                "note": "Web search filters (state/postcode/active_only) are applied client-side."
+                        + (f" {MORE_MATCHES}" if truncated else "")}
 
     def status(self) -> dict[str, Any]:
         out: dict[str, Any] = {"local_index": {"path": str(self.index.path), "available": False},

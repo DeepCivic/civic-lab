@@ -568,7 +568,9 @@ class LocalIndex:
         name_types: list[str] | None = None,
         limit: int = 20,
     ) -> dict[str, Any]:
-        """Name search, one result per ABN, exact-key matches first."""
+        """Name search, one result per ABN, exact-key matches first. ``more_matches`` says whether ``limit`` cut any off."""
+        want = limit + 1  # one extra, only to see whether there is one
+        row_cap = want * 5
         key = name_key(name)
         filters, params = [], []
         if state:
@@ -587,13 +589,16 @@ class LocalIndex:
             "r.state, r.postcode, n.name_type, n.name_text"
         )
         results: dict[str, dict[str, Any]] = {}
-        truncated = False
+        truncated = capped = False
 
         def add(rows: Iterable[sqlite3.Row], match: str) -> None:
+            nonlocal capped
+            rows = list(rows)
+            capped = capped or len(rows) >= row_cap
             for row in rows:
                 hit = results.get(row["abn"])
                 if hit is None:
-                    if len(results) >= limit:
+                    if len(results) >= want:
                         continue
                     hit = {k: row[k] for k in (
                         "abn", "abn_status", "entity_type_ind", "entity_type_text",
@@ -613,9 +618,9 @@ class LocalIndex:
                     f"SELECT {cols} FROM names n JOIN records r ON r.id = n.rec_id "
                     f"WHERE n.name_key = ?{where} "
                     "ORDER BY r.abn_status = 'ACT' DESC, n.name_type IN ('MN','LGL') DESC, r.abn "
-                    f"LIMIT ?", (key, *params, limit * 5),
+                    f"LIMIT ?", (key, *params, row_cap),
                 ), "exact_name")
-            if key and mode in ("auto", "tokens") and len(results) < limit:
+            if key and mode in ("auto", "tokens") and len(results) < want:
                 q = fts_query(name)
                 if has_fts and q:
                     pool = 20_000 if filters else max(2_000, limit * 50)
@@ -625,7 +630,7 @@ class LocalIndex:
                         f"JOIN names n ON n.id = f.nid JOIN records r ON r.id = n.rec_id "
                         f"WHERE 1=1{where} "
                         "ORDER BY f.rank, r.abn_status = 'ACT' DESC LIMIT ?",
-                        (q, pool, *params, limit * 5),
+                        (q, pool, *params, row_cap),
                     ).fetchall()
                     pool_hits = con.execute(
                         "SELECT count(*) FROM (SELECT 1 FROM names_fts WHERE names_fts MATCH ? LIMIT ?)",
@@ -637,6 +642,7 @@ class LocalIndex:
                     like = "%" + "%".join(key.split(" ")) + "%"
                     add(con.execute(
                         f"SELECT {cols} FROM names n JOIN records r ON r.id = n.rec_id "
-                        f"WHERE n.name_key LIKE ?{where} LIMIT ?", (like, *params, limit * 5),
+                        f"WHERE n.name_key LIKE ?{where} LIMIT ?", (like, *params, row_cap),
                     ), "all_tokens")
-        return {"key": key, "results": list(results.values()), "candidate_pool_truncated": truncated}
+        return {"key": key, "results": list(results.values())[:limit], "candidate_pool_truncated": truncated,
+                "more_matches": truncated or capped or len(results) > limit}

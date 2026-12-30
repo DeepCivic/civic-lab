@@ -72,6 +72,17 @@ def test_huge_exponents_are_rejected_without_being_written_out(raw, truncated):
             assert not v["valid"] and v["reason"] == "too_many_digits"
 
 
+@pytest.mark.parametrize("raw", ["5182475355.6", "51824753e-556", 5182475355.6, "0.040856165"])
+def test_a_number_with_a_fraction_is_not_an_identifier(raw):
+    for v in (validate_abn(raw), validate_acn(raw)):
+        assert not v["valid"] and v["digits"] == "" and v["reason"] == "not_a_whole_number"
+
+
+def test_digits_of_another_script_give_an_ascii_key():
+    v = validate_abn("".join(chr(0x0660 + int(c)) for c in ATO_EXAMPLE_ABN))
+    assert v["valid"] and v["abn"] == ATO_EXAMPLE_ABN
+
+
 def test_two_identifiers_in_one_cell_flagged():
     v = validate_abn(f"{ATO_EXAMPLE_ABN} / {ATO_EXAMPLE_ABN}")
     assert not v["valid"] and "may_contain_two_identifiers" in v["notes"]

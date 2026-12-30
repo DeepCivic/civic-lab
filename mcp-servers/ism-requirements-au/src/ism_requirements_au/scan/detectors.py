@@ -14,7 +14,7 @@ import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 
-from .files import SourceFile
+from .files import UNREAD_DOC_EXT, SourceFile
 
 LINE_IGNORE = "ism-review: ignore"
 CONFIDENCES = ["low", "medium", "high"]
@@ -337,13 +337,41 @@ def shared_secrets(files: list[SourceFile]) -> list[Finding]:
 
 
 # ---- precondition documents ------------------------------------------------------------------------------------------
+# File types that can hold a plan, a matrix or an authorisation. Code named after one (incident_response.py) is not one.
+_DOCUMENT_EXT = {"", ".md", ".markdown", ".mdx", ".txt", ".rst", ".adoc", ".org", ".tex", ".html", ".htm", ".csv", ".json", ".yaml",
+                 ".yml", ".xml", ".xlsm", ".ods", ".docm", ".dotx", ".pages", ".numbers", ".key", ".eml", ".msg"} | UNREAD_DOC_EXT
+
+
+# Formats that hold a plan (OSCAL) as well as ordinary configuration, so the folder's name alone is not enough.
+_STRUCTURED_EXT = (".json", ".yaml", ".yml", ".xml")
+
+
+def _term_pattern(term: str) -> str:
+    """The term as whole words. Unbounded, "ATO" is found in validators and "SSP" in classpath."""
+    if " " in term:  # distinctive enough to be found inside AcmeIncidentResponsePlaybook
+        return "(?i:" + re.escape(term).replace(r"\ ", r"[\s_-]*") + "s?)(?![a-z])"
+    word, end = re.escape(term), r"(?=v?\d|[^A-Za-z]|$)"
+    # In capitals, the abbreviation can also touch other words: AcmeSSP, SSPAnnex.
+    return rf"(?<![A-Za-z])(?i:{word}){end}|(?<![A-Z]){word.upper()}(?:{end}|(?=[A-Z][a-z]))"
+
+
+def _names_a_document(path: str, rx: re.Pattern) -> bool:
+    if path.startswith(".github/workflows/"):
+        return False
+    name = path.rsplit("/", 1)[-1]
+    ext = "." + name.rsplit(".", 1)[1].lower() if "." in name else ""
+    if ext not in _DOCUMENT_EXT and not ext[1:2].isdigit():  # "SSP v1.2" has no real extension
+        return False
+    return bool(rx.search(name if ext in _STRUCTURED_EXT else path))
+
+
 def precondition_status(kb_pre: list[dict], files: list[SourceFile], all_paths: list[str], unread: list[str]) -> list[dict]:
     """For each authorisation precondition: where it appears to exist, by file name or heading."""
     out = []
     for p in kb_pre:
         terms = [t.strip() for t in p["looks_for"].split(",") if t.strip()]
-        rx = re.compile("|".join(re.escape(t).replace(r"\ ", r"[\s_-]*") for t in terms), re.I)
-        by_name = [x for x in all_paths if rx.search(x.rsplit("/", 1)[-1]) or rx.search(x)]
+        rx = re.compile("|".join(_term_pattern(t) for t in terms))
+        by_name = [x for x in all_paths if _names_a_document(x, rx)]
         by_heading = [f.rel for f in files if f.is_prose and not f.is_test and any(rx.search(ln) for ln in f.lines[:40] if ln.lstrip().startswith("#") or ln.isupper())]
         found = sorted(set(by_name + by_heading))
         out.append({"id": p["id"], "title": p["title"], "found": found[:5], "unread": [x for x in found if x in unread][:5]})

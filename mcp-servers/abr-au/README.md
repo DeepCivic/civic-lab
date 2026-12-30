@@ -195,13 +195,15 @@ both of which ran over the full extract:
   joins are deterministic. Name matching is not.
 - **Spreadsheets damage identifiers.** `51824753556.0`, `5.18E+10` and
   `ABN: 51-824-753-556` are all normalised. An ACN that lost its leading zeros
-  gets a *reported* zero-padded candidate. It is never silently assumed.
+  gets a *reported* zero-padded candidate. It is never silently assumed. A
+  number with a fraction, such as `5182475355.6`, is not valid.
 - **Names are candidates, not identity.** `search_names` compares a
   normalised key: case, punctuation and accents are folded, `&` becomes
   `AND`, and a leading `THE` / `THE TRUSTEE FOR` and legal-form words (`PTY`,
   `LTD`, `LIMITED`, `INC`, `P/L`) are ignored. Geography words and `CO` are
   kept, because they distinguish real entities. Confirm any hit with
-  `lookup_abn`.
+  `lookup_abn`. `truncated: true` means more names may match than `limit`
+  let through.
 - **Know the name types.** `MN` is a non-individual's legal name and `LGL`
   an individual's. `BN` names are current ASIC-registered business names.
   `TRD` trading names are legacy. The ABR "recommend[s] that you avoid using

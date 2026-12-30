@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Code and lookalike names no longer count as authorisation documents.** `validators.py` counted as an authorisation to
+  operate (ATO), `classpath.py` as a system security plan (SSP) and `incident_response.py` as the plan itself, which
+  removed real blockers. Names are now matched as whole words, and only in file types that can hold a document. JSON, YAML
+  and XML files must be named after the document themselves; its name on their folder isn't enough.
+- **A review that read no files is never ready.** An empty or wrong path could return
+  `ready_to_proceed_to_authorisation: true`. It is now `false`, with the reason in `not_assessed`.
+- **An unknown `e8_target` in the manifest is an error.** `ml2` or `ML4` was read as no target, which dropped the Essential
+  Eight from the results. `ML1`, `ML2`, `ML3`, `none` and leaving it out are accepted.
 - **Links can't lead out of the allowed directories.** With `ISM_REQUIREMENTS_AU_ROOTS` set, a symbolic link inside an allowed
   directory was followed wherever it pointed. One that leads outside is now skipped, and listed in
   `coverage.links_outside_allowed_directories`. The default manifest,

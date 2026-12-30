@@ -7,7 +7,7 @@ import io
 import json
 
 from . import track as T
-from .kb import KB, classification_tag
+from .kb import KB, classification_tag, manifest_e8_target
 
 TEMPLATE = {
     "name": "System security plan annex template", "version": "September 2026",
@@ -53,7 +53,7 @@ def draft(kb: KB, manifest: dict, *, applicable_only: bool = True, sections: lis
         raise ValueError("sheet must be controls or principles")
     scope = manifest.get("scope") or {}
     tag = classification_tag(str(scope.get("classification", ""))) if scope.get("classification") else None
-    e8t = scope.get("e8_target") if scope.get("e8_target") in ("ML1", "ML2", "ML3") else None
+    e8t = manifest_e8_target(scope)
     have = {str(c.get("id", "")).upper(): c for c in manifest.get("controls", [])}
     rows = []
     for c in kb.controls("principle" if sheet == "principles" else "control"):

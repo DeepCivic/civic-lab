@@ -1,3 +1,5 @@
+import pytest
+
 from writing_au.grammar import check_grammar
 
 
@@ -94,3 +96,40 @@ def test_phrase_preserves_case():
 def test_phrase_word_boundary():
     # "stdin" maps to "standard input"; must not fire inside a longer token.
     assert "phrase" not in _rules(check_grammar("The stdinx variable is unrelated."))
+
+
+@pytest.mark.parametrize("text", [
+    "A unanimous vote.", "It passed by a unanimously agreed motion.", "Sign an MOU today.", "They signed an MOU and a contract.",
+    "She is an SES officer.", "He runs an HIV clinic.", "Lodge an FOI request.", "Drive an SUV.", "Read a FAQ or an FAQ.",
+    "An unable or unaware person.", "It is a NASA and a NAIDOC Week event.", "A FEE APPLIES.", "A SEA CHANGE.",
+])
+def test_correct_articles_are_not_flagged(text):
+    assert "a_an" not in _rules(check_grammar(text)), check_grammar(text)["issues"]
+
+
+@pytest.mark.parametrize("text,article", [
+    ("It was an unanimous vote.", "a"), ("They signed a MOU.", "an"), ("They filed a FOI request.", "an"),
+    ("She is a SES officer.", "an"), ("He was a unable helper.", "an"), ("It is an NASA mission.", "a"),
+])
+def test_wrong_articles_are_still_flagged(text, article):
+    assert [i["suggestion"] for i in _by_rule(check_grammar(text), "a_an")] == [article]
+
+
+@pytest.mark.parametrize("text", [
+    "Visit www.abs.gov.au for the data.", "See https://www.abs.gov.au/census?a=b;c,d for more.", "Go to abs.gov.au today.",
+    "Email jo.smith@agency.gov.au today.", "Open file.txt and Annual-Report.v2.pdf now.", "Save the .pdf version.",
+    "Section 4.a applies.", "See clause 12.3.b of the Act.", "Bring identification, e.g. a passport.",
+    "The U.S. office opens at 9 a.m. daily.", "It uses node.js and ASP.NET today.",
+])
+def test_punctuation_inside_names_and_addresses_is_not_flagged(text):
+    assert check_grammar(text)["ok"], check_grammar(text)["issues"]
+
+
+@pytest.mark.parametrize("text,rule", [
+    ("It ended.Next came rain.", "missing_space_after_punctuation"), ("It ended.next came rain.", "missing_space_after_punctuation"),
+    ("Apples,pears and plums.", "missing_space_after_punctuation"), ("Stop!Go now.", "missing_space_after_punctuation"),
+    ("In 2024.A new rule began.", "missing_space_after_punctuation"), ("See www.abs.gov.au today.Then call.", "missing_space_after_punctuation"),
+    ("It ended .", "space_before_punctuation"), ("It ended. then it rained.", "sentence_capitalisation"),
+])
+def test_real_punctuation_errors_are_still_flagged(text, rule):
+    assert rule in _rules(check_grammar(text))

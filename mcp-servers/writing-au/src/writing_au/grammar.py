@@ -10,7 +10,7 @@ Three layers, all deterministic:
     punctuation and capitalisation.
 
 This is rule/data-driven, not a statistical parser. POS-tagger-dependent checks
-(e.g. noun/verb confusion) are out of scope; see ASSESSMENT.md.
+(e.g. noun/verb confusion) are out of scope.
 """
 
 from __future__ import annotations
@@ -36,6 +36,24 @@ _PHRASE_RE = re.compile(
     + r")(?![A-Za-z])",
     flags=re.IGNORECASE,
 )
+
+
+# Text where punctuation joins the parts and takes no space: "www.abs.gov.au", "a.b@c.gov.au", "report.pdf", "e.g.",
+# "section 4.a". Domains and files are recognised by their endings, because "end.Next" has the same shape.
+_JOINED_RE = re.compile(
+    r"""
+      \b[a-z][a-z0-9+.-]*://\S+                                     # URL
+    | \b(?:www\.|mailto:)\S+
+    | [\w.+-]+@[\w-]+(?:\.[\w-]+)+                                  # email address
+    | \b(?:[a-z0-9-]+\.)+(?:com|org|net|gov|edu|info|io|au|nz|uk)\b(?:/\S*)?
+    | (?<!\w)[\w-]*(?:\.[\w-]+)*\.(?:txt|pdf|docx?|xlsx?|pptx?|csv|tsv|json|ya?ml|toml|xml|html?|md|py|js|ts|css|sql|sh
+        |png|jpe?g|gif|svg|mp[34]|zip|gz|exe|NET)\b                  # file name, or an extension alone
+    | (?<![\w.])(?:[A-Za-z]\.)+[A-Za-z]\b                           # e.g. i.e. a.m. U.S.
+    | (?<![\w.])\d{1,3}(?:\.\d{1,3})*\.[a-z]\b                     # section 4.a
+    """, re.VERBOSE)
+
+# After "e.g.", "a.m." or "U.S." the full stop belongs to the abbreviation, so a small letter may well be right.
+_MID_SENTENCE_RE = re.compile(r"(?<![\w.])(?:[A-Za-z]\.){2,}\s+$")
 
 
 def _excerpt(text: str, start: int, end: int, pad: int = 20) -> str:
@@ -78,8 +96,18 @@ def _phrase_corrections(issues, text):
              m.start(), m.end(), suggestion=primary)
 
 
-def _indefinite_article(issues, text):
+def _joined_spans(text: str) -> list[tuple[int, int]]:
+    return [m.span() for m in _JOINED_RE.finditer(text)]
+
+
+def _inside(spans: list[tuple[int, int]], pos: int) -> bool:
+    return any(start <= pos < end for start, end in spans)
+
+
+def _indefinite_article(issues, text, joined):
     for m in re.finditer(r"(?<![A-Za-z])([Aa]n?)\s+([A-Za-z][A-Za-z0-9'’-]*)", text):
+        if _inside(joined, m.start(1)):  # the "a" of "section 4.a"
+            continue
         article = m.group(1).lower()
         nxt = re.split(r"[^A-Za-z0-9]", m.group(2))[0] or m.group(2)
         sound = starts_with_vowel_sound(nxt, _DIALECT)
@@ -92,7 +120,7 @@ def _indefinite_article(issues, text):
                  m.start(1), m.end(1), suggestion=_match_case(m.group(1), correct))
 
 
-def _mechanical(issues, text):
+def _mechanical(issues, text, joined):
     # Repeated word: "the the".
     for m in re.finditer(r"\b(\w+)\s+\1\b", text, flags=re.IGNORECASE):
         _add(issues, text, "repeated_word",
@@ -112,12 +140,16 @@ def _mechanical(issues, text):
 
     # Space before punctuation.
     for m in re.finditer(r"\s+([,.;:!?])", text):
+        if _inside(joined, m.start(1)):  # "the .pdf version"
+            continue
         _add(issues, text, "space_before_punctuation",
              f"Remove the space before '{m.group(1)}'.", m.start(), m.end(),
              suggestion=m.group(1))
 
-    # Missing space after sentence punctuation (skip decimals like 3.14).
+    # Missing space after sentence punctuation (skip decimals like 3.14, and joined text like abs.gov.au).
     for m in re.finditer(r"([,;:!?]|\.(?!\d))([A-Za-z])", text):
+        if _inside(joined, m.start()):
+            continue
         _add(issues, text, "missing_space_after_punctuation",
              f"Add a space after '{m.group(1)}'.", m.start(), m.end(),
              suggestion=f"{m.group(1)} {m.group(2)}")
@@ -129,6 +161,8 @@ def _mechanical(issues, text):
 
     # Sentence not starting with a capital letter.
     for m in re.finditer(r"(?:^|[.!?]\s+)([a-z])", text):
+        if _MID_SENTENCE_RE.search(text[max(0, m.start(1) - 20):m.start(1)]):
+            continue
         _add(issues, text, "sentence_capitalisation",
              f"Sentence should start with a capital letter ('{m.group(1).upper()}').",
              m.start(1), m.end(1), suggestion=m.group(1).upper())
@@ -139,8 +173,9 @@ def check_grammar(text: str) -> dict:
     text = text or ""
     issues = []
     _phrase_corrections(issues, text)
-    _indefinite_article(issues, text)
-    _mechanical(issues, text)
+    joined = _joined_spans(text)
+    _indefinite_article(issues, text, joined)
+    _mechanical(issues, text, joined)
     issues.sort(key=lambda i: i["offset"])
     return {
         "ok": not issues,

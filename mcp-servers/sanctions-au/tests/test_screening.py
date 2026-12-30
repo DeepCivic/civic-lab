@@ -69,8 +69,34 @@ def test_one_word_also_searches_the_abf_register(root):
 
 def test_one_word_matches_are_listed_after_fuller_ones(root):
     fuller, one_word = ({"record_id": i, "confidence": "low", "record": {"name": n}} for i, n in (("1", "Zed"), ("2", "Abe")))
-    out = Screener(root)._finish("no_match", [one_word, fuller], [], {"2"})
+    out = Screener(root)._finish([one_word, fuller], [], {"2"})
     assert [m["record_id"] for m in out["matches"]] == ["1", "2"]
+
+
+def test_inputs_too_short_to_compare_are_reported(root):
+    r = screen(root, name="Nobody Listed", identifier="AB12", imo="12345", aliases=["Xi"], abn="123", acn="45")
+    assert r["dfat"]["status"] == "no_match" and set(r["dfat"]["not_used"]) == {"identifier", "imo", "aliases", "abn", "acn"}
+    assert r["abf"]["status"] == "no_match" and set(r["abf"]["not_used"]) == {"identifier", "imo", "aliases", "abn", "acn"}
+    used = screen(root, name="Nobody Listed", identifier="AB1234", imo="1234567", abn="33 000 000 000")
+    assert used["dfat"]["not_used"] == ["abn"] and "abn" not in used["abf"]["not_used"]
+
+
+def test_a_name_too_short_to_compare_is_never_no_match(root):
+    r = screen(root, "dfat", name="Xi", identifier="ZZ 7654321")
+    assert r["dfat"]["status"] == "insufficient_information" and r["dfat"]["not_used"] == ["name"]
+    assert r["overall"] == "incomplete"
+    # The identifier can still settle it.
+    assert screen(root, "dfat", name="Xi", identifier="FX 1234567")["dfat"]["status"] == "potential_match"
+
+
+def test_unrecognised_batch_fields_are_reported_not_dropped(root):
+    out = Screener(root).screen_many([Subject(name="Kellan Dresdorf", dob="1990"), Subject(name="Nobody Listed")])
+    first, second = out["results"]
+    assert first["unrecognised_fields"] == ["dob"] and "dob" not in first["subject"]
+    assert "unrecognised_fields" not in second
+    assert any("not recognised" in w and "dob" in w for w in out["warnings"])
+    clean = Screener(root).screen_many([Subject(name="Nobody Listed", date_of_birth="1990")])
+    assert not any("not recognised" in w for w in clean["warnings"])
 
 
 def test_an_alias_is_screened_as_a_name(root):

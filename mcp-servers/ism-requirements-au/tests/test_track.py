@@ -189,3 +189,23 @@ def test_phase_is_validated(clean_repo, tmp_path):
 def test_ci_workflow_does_not_assume_pypi():
     run = next(ln for ln in server.track_ci()["yaml"].splitlines() if "verify" in ln and "run:" in ln)
     assert "git+https://github.com/DeepCivic/civic-lab#subdirectory=mcp-servers/ism-requirements-au" in run
+
+
+@pytest.mark.parametrize("value,ok", [("ML1", True), ("ML2", True), ("none", True), (None, True), ("ml2", False), ("ML4", False), (2, False)])
+def test_an_unknown_e8_target_is_an_error(clean_repo, tmp_path, value, ok):
+    import shutil
+
+    proj = tmp_path / "p"
+    shutil.copytree(clean_repo, proj)
+    manifest_for(proj, [good_entry()])
+    m = yaml.safe_load((proj / ".ism/controls.yaml").read_text(encoding="utf-8"))
+    m["scope"]["e8_target"] = value
+    (proj / ".ism/controls.yaml").write_text(yaml.safe_dump(m), encoding="utf-8")
+    errors = [e for e in T.verify(K.load(), proj)["errors"] if "e8_target" in e]
+    if ok:
+        assert errors == [] and server.track_gaps(project=str(proj))
+    else:
+        assert len(errors) == 1 and "ML1, ML2, ML3, none" in errors[0]
+        for tool in (server.track_gaps, server.draft_ssp_annex):
+            with pytest.raises(ToolError, match="e8_target"):
+                tool(project=str(proj))

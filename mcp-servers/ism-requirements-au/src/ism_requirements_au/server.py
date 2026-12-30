@@ -163,7 +163,8 @@ def authorisation_readiness(path: str, entity_type: EntityType, classification: 
     management plan, authorisation to operate, register entry, IRAP report) with what each is missing, and the obligations that route to them."""
     full = _run(path, classification, entity_type, hosting, phase, provides_cloud_service, provides_gateway, True, False, False, None)
     k = _load()
-    return {"phase": phase, "ready_to_proceed_to_authorisation": full["readiness"]["ready_to_proceed_to_authorisation"], "preconditions": [
+    ready = {k_: v for k_, v in full["readiness"].items() if k_ in ("ready_to_proceed_to_authorisation", "not_assessed")}
+    return {"phase": phase, **ready, "preconditions": [
         {**p, "obligation": k.precondition(p["id"])["obligation"], "if_missing": k.precondition(p["id"])["missing"] if p["status"] == "not_found" else None}
         for p in full["readiness"]["preconditions"]], "obligations": full["applicability_full"]["obligations"],
         "note": "Found by file name or heading only; confirm the content meets the control. Documents held outside the repository are not visible."}

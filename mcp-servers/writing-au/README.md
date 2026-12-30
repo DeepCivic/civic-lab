@@ -26,7 +26,9 @@ textstat would otherwise download on first use).
   [`spylls`](https://github.com/zverok/spylls) engine. American spellings are
   labelled `americanism` (via a curated map + `-ize`/`-yze` suffix rules, each
   verified against the dictionary); other unknown words are labelled
-  `misspelling`. Both come with suggestions.
+  `misspelling`. Both come with suggestions. Words that are correct in Australia
+  for one meaning (`license`, `practice`, `meter`, `tire`) are flagged only where
+  the words before them show the American use; `check`, `draft` and `curb` never are.
 - **Grammar** — three layers: (1) 400+ curated phrase corrections (idioms,
   eggcorns, usage errors) and (2) dialect-aware `a`/`an` detection, both ported
   from [Harper](https://github.com/Automattic/harper) (Apache-2.0; see

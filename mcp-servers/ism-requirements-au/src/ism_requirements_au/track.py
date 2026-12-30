@@ -9,7 +9,7 @@ from pathlib import Path
 
 import yaml
 
-from .kb import E8_LEVELS, KB, classification_tag
+from .kb import KB, classification_tag, manifest_e8_target
 
 STATUSES = ["implemented", "partial", "planned", "not_applicable", "risk_accepted"]
 FIDELITIES = ["direct", "partial", "supporting"]
@@ -123,7 +123,7 @@ def gaps(kb: KB, manifest: dict, classification: str | None = None, e8_target: s
     if not cl:
         raise ValueError("classification is not in the manifest scope; pass classification")
     tag = classification_tag(str(cl))
-    e8t = e8_target or (scope.get("e8_target") if scope.get("e8_target") in E8_LEVELS else None)
+    e8t = e8_target or manifest_e8_target(scope)
     have = {str(c.get("id", "")).upper(): c for c in manifest["controls"]}
     out = {"undeclared_rule_controls": [], "weak_entries": [], "applicable_not_declared": 0}
     rule_ids = []
@@ -218,7 +218,11 @@ def verify(kb: KB, root: Path, manifest_path: Path | None = None, strict: bool =
         tag = classification_tag(str(scope.get("classification", "")))
     except ValueError as exc:
         errors.append(f"scope.classification: {exc}")
-    e8t = scope.get("e8_target") if scope.get("e8_target") in E8_LEVELS else None
+    e8t = None
+    try:
+        e8t = manifest_e8_target(scope)
+    except ValueError as exc:
+        errors.append(f"scope.e8_target: {exc}")
     seen: set[str] = set()
     for i, c in enumerate(m["controls"]):
         cid = str(c.get("id", "")).upper()

@@ -12,6 +12,7 @@ from .scan import detectors as D
 from .scan.scanner import scan_path
 
 LEVELS = ["info", "plan", "gap", "blocker"]
+NOTHING_READ = "No readable files were found at this path, so nothing was reviewed. Check the path."
 LEVEL_MEANING = {
     "blocker": "Authorisation cannot proceed on current evidence: a precondition is missing, or a rule in a mandatory obligation reads as not met.",
     "gap": "A control in scope reads as unmet or unevidenced; the questions say what would settle it.",
@@ -152,6 +153,11 @@ def build(kb: KB, path: Path, *, classification: str, entity_type: str, hosting:
     run_id = hashlib.sha1((kb.release + "|" + "|".join(sorted(f["id"] for f in out))).encode()).hexdigest()[:10]
     remember(run_id, out)
     blockers = [f["id"] for f in out if f["level"] == "blocker"]
+    readiness = {"ready_to_proceed_to_authorisation": not blockers, "blockers": len(blockers), "preconditions": pre_rows}
+    if not w.files:
+        # No blockers found is not the same as nothing looked at.
+        readiness["ready_to_proceed_to_authorisation"] = False
+        readiness["not_assessed"] = NOTHING_READ
     steps = []
     for ph in kb.phases[cur:]:
         items = [f for f in out if f["phase"] == ph and f["level"] in ("blocker", "gap", "plan")]
@@ -161,7 +167,7 @@ def build(kb: KB, path: Path, *, classification: str, entity_type: str, hosting:
         "run_id": run_id, "ism_release": kb.release, "root": s["root"], "phase": phase,
         "applicability": {k: appl[k] for k in ("classification", "entity_type", "authorisation_required", "e8_target", "e8_mandate")} | {"pspf": appl["pspf"]["binds"], "irap_required": appl["irap"]["required_for_this_system"]},
         "applicability_full": appl, "summary": {"by_level": by_level, "findings": len(out), "by_tier": {t: sum(1 for f in out if f["tier"] == t) for t in ("rule", "precondition", "heuristic")}},
-        "readiness": {"ready_to_proceed_to_authorisation": not blockers, "blockers": len(blockers), "preconditions": pre_rows},
+        "readiness": readiness,
         "essentials_domains": domains, "findings": out, "open_questions": questions, "next_steps": steps,
         "coverage": {"files_scanned": len(w.files), "files_seen": w.total_seen, "truncated": w.truncated, "gitignore_honoured": w.gitignore_honoured,
                      "skipped_large": w.skipped_large[:20], "skipped_generated": w.skipped_generated, "unread_documents": w.unread_documents[:30],

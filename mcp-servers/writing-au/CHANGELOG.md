@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **Correct Australian words are no longer called American.** `check`, `draft` and `curb` are never flagged. `license`,
+  `practice`, `meter` and `tire` are flagged only where the words before them show the American use: "a license" is
+  flagged, "to license" is not. `prize` is no longer "corrected" to `prise`, and `Labor` and `Gray` with a capital are
+  taken as names. The cost is that some American uses now go unflagged, such as "a bank check" or "a draft of air".
+- **`a`/`an` is right for more words.** "A unanimous vote", "an MOU", "an FOI request", "an SES officer" and similar were
+  flagged, and the wrong forms were not. `FAQ` takes either.
+- **Addresses, file names and abbreviations are not punctuation errors.** `www.abs.gov.au`, email addresses, `file.txt`,
+  `section 4.a`, `e.g.` and `9 a.m.` no longer ask for a space or a capital letter.
+
 - **The reading level never uses the network.** On first use textstat didn't recognise the bundled dictionary, and
   downloaded another copy into `~/nltk_data`. That copy, or any other one on NLTK's search path, was then used in place
   of the bundled one, so a result could depend on the machine. Only the bundled dictionary is used now.
