@@ -16,8 +16,8 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 
 from . import store
-from .match import (TIER_EXACT, Name, Query, alnum, best_by_record, evidence, has_identifier, id_tokens, make_name,
-                    norm, years)
+from .match import (TIER_EXACT, TIER_ONE_WORD, Name, Query, alnum, best_by_record, evidence, has_identifier, id_tokens,
+                    make_name, norm, years)
 
 Source = Literal["dfat", "abf"]
 SubjectType = Literal["any", "individual", "organisation", "vessel", "sponsor"]
@@ -212,8 +212,12 @@ class Screener:
             warnings += ABF_CAVEATS
         return {"dataset_versions": versions, "warnings": warnings, "disclaimer": DISCLAIMER}
 
-    def _finish(self, status_when_none: str, scored: list[dict[str, Any]], not_used: list[str]) -> dict[str, Any]:
-        scored.sort(key=lambda m: (-RANK[m["confidence"]], m["record"]["name"].casefold(), m["record_id"]))
+    def _finish(self, status_when_none: str, scored: list[dict[str, Any]], not_used: list[str],
+                one_word: set[str]) -> dict[str, Any]:
+        # One common word can match a hundred records, so at equal confidence those go last. Otherwise a one-word
+        # alias could push the full name's own matches past MAX_MATCHES.
+        scored.sort(key=lambda m: (-RANK[m["confidence"]], m["record_id"] in one_word, m["record"]["name"].casefold(),
+                                   m["record_id"]))
         return {"status": "potential_match" if scored else status_when_none,
                 "matches": scored[:MAX_MATCHES], "total_matches": len(scored),
                 "truncated": len(scored) > MAX_MATCHES, "not_used": not_used}
@@ -299,7 +303,8 @@ class Screener:
                            "record": {k: r[k] for k in ("id", "name", "type", "date_of_birth", "citizenship", "imo",
                                                         "committees", "listing_information", "instrument_of_designation",
                                                         "control_date", "measures")} | {"aliases_total": len(r["aliases"])}})
-        return self._finish("no_match", scored, not_used)
+        one_word = {rid for rid, found in hits.items() if max(h[0] for h in found) == TIER_ONE_WORD}
+        return self._finish("no_match", scored, not_used, one_word)
 
     # -- ABF ----------------------------------------------------------------------------------
 
@@ -362,7 +367,8 @@ class Screener:
             scored.append({"record_id": rid, "confidence": confidence, "confidence_basis": _basis(ev, conflicts),
                            "matched_on": ev, "conflicts": conflicts, "notes": notes,
                            "record": {**r, "name": r["sponsor_name"]}})
-        return self._finish("no_match", scored, not_used)
+        one_word = {rid for rid, found in hits.items() if max(h[0] for h in found) == TIER_ONE_WORD}
+        return self._finish("no_match", scored, not_used, one_word)
 
     # -- records ------------------------------------------------------------------------------
 

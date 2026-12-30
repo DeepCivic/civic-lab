@@ -5,6 +5,7 @@ import socket
 import pytest
 
 from sanctions_au import store
+from sanctions_au.match import TIER_EXACT, Query, make_name
 from sanctions_au.service import MAX_BATCH, Screener, Subject
 
 
@@ -41,6 +42,35 @@ def test_corroboration_raises_and_a_conflict_lowers(root):
 ])
 def test_name_tiers_say_why(root, name, method):
     assert method in top(screen(root, name=name))["matched_on"][0]["method"]
+
+
+@pytest.mark.parametrize("name, found", [
+    ("Dresdorf", True), ("KELLAN", True), ("Дрездорф", True),
+    ("Dres", False), ("Dresdorfer", False),              # whole words only
+    ("Dresdorf Plumbing", False), ("Mary Dresdorf", False),  # a longer name still needs every word
+])
+def test_one_word_finds_longer_names(root, name, found):
+    r = screen(root, "dfat", name=name)["dfat"]
+    assert r["status"] == ("potential_match" if found else "no_match")
+    if found:
+        assert r["matches"][0]["confidence"] == "low" and "one word" in r["matches"][0]["matched_on"][0]["method"]
+
+
+def test_one_word_is_not_enough_the_other_way_round():
+    listed = make_name("1", "name", "BULL")
+    assert Query("David Bull").compare(listed) is None
+    assert Query("Bull").compare(listed)[0] == TIER_EXACT
+    assert Query("Ltd").compare(make_name("2", "name", "Orlov Maritime Holdings Ltd")) is None
+
+
+def test_one_word_also_searches_the_abf_register(root):
+    assert top(screen(root, "abf", name="Quillfeather"), "abf")["confidence"] == "low"
+
+
+def test_one_word_matches_are_listed_after_fuller_ones(root):
+    fuller, one_word = ({"record_id": i, "confidence": "low", "record": {"name": n}} for i, n in (("1", "Zed"), ("2", "Abe")))
+    out = Screener(root)._finish("no_match", [one_word, fuller], [], {"2"})
+    assert [m["record_id"] for m in out["matches"]] == ["1", "2"]
 
 
 def test_an_alias_is_screened_as_a_name(root):

@@ -19,7 +19,7 @@ LEGAL_FORM = frozenset("pty ltd limited proprietary inc incorporated llc plc co 
 FUZZY_THRESHOLD = 0.9
 FUZZY_MIN_LENGTH = 6
 
-TIER_EXACT, TIER_WORDS, TIER_SIMILAR = 3, 2, 1
+TIER_EXACT, TIER_WORDS, TIER_SIMILAR, TIER_ONE_WORD = 4, 3, 2, 1
 
 
 def norm(text: str) -> str:
@@ -78,6 +78,10 @@ class Query:
         small, large = sorted((self.tokens, c.tokens), key=len)
         if len(small) >= 2 and small <= large:
             return TIER_WORDS, "every word of the shorter name appears in the longer name"
+        # One way only. Someone searching one word has nothing more to give, but a longer name must not match every
+        # listing that happens to have a one-word alias ("David Bull" and the vessel BULL).
+        if " " not in self.norm and self.tokens <= c.tokens:
+            return TIER_ONE_WORD, "the one word searched for appears in the longer name"
         if min(len(self.ordered), len(c.ordered)) >= FUZZY_MIN_LENGTH:
             sm = self._sm
             sm.set_seq1(c.ordered)

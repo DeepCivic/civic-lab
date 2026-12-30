@@ -105,6 +105,11 @@ weights, no probability. Every match says why it was returned.
 | exact | Same name ignoring case, accents and punctuation; or ignoring company-type words (Pty, Ltd, Inc, ...); or the same words in a different order |
 | words | Every word of the shorter name appears in the longer one (at least two words) |
 | similar | Similar spelling (at least 90% of characters agree) |
+| one word | A search for a single word finds every listed name containing it ("Putin", "Wagner") |
+
+The one-word rule runs one way: a longer name doesn't match a listing just because that listing has a one-word name.
+A common word can match many records ("Ali" matches over a hundred on the DFAT list). A response shows the first 10, with
+the full count in `total_matches` and `truncated: true`; add the rest of the name, a birth date or a country to narrow it.
 
 **Confidence** is `high`, `medium` or `low`: a summary of how many independent checks agree, not a probability.
 A name alone never reaches `high`. A matching identifier (IMO, passport number, ABN) does. Date-of-birth year, country

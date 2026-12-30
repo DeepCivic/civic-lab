@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **One-word names find longer listed names.** A search for "Putin" or "Wagner" returned `no_match`, because a match
+  on words needed at least two. A one-word search now returns every listed name containing that word, on DFAT and the
+  ABF register, at `low` confidence unless something else agrees. Searches for longer names are unchanged.
+
 ## 0.3.1 (2026-12-29)
 
 - Published to PyPI as `sanctions-au`, as well as the Docker image, so an MCP client can run it with `uvx` and no Docker.
