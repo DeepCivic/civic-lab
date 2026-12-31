@@ -1,0 +1,346 @@
+{
+ "dataset": "privacy-au",
+ "version": "2026-12-24",
+ "schema_version": "privacy-review-au/kb@1",
+ "generated_at_utc": "2026-12-31T10:00:08Z",
+ "pipeline_run": "local",
+ "file": "kb.json",
+ "sha256": "43c38e09d2dcbd9b10f17374deacb97a9c43a6c26e3779e8d4e0c0c22241b439",
+ "bytes": 324576,
+ "counts": {
+  "sources": 54,
+  "rules": 22,
+  "heuristics": 18,
+  "apps": 13,
+  "oaic_register": 101,
+  "applicability": 21
+ },
+ "sources": [
+  {
+   "id": "privacy-act-1988",
+   "register_id": "C2026C00555",
+   "in_force_from": "2026-12-10",
+   "retrieved": "2026-12-18T22:14:27.240482+00:00"
+  },
+  {
+   "id": "pola-2024",
+   "register_id": "C2024A00128",
+   "in_force_from": "2024-12-10",
+   "retrieved": "2026-11-07T11:15:21.457945+11:00"
+  },
+  {
+   "id": "privacy-regs-2025",
+   "register_id": "F2025L01377",
+   "in_force_from": "2025-11-14",
+   "retrieved": "2026-11-07T11:15:21.681516+11:00"
+  },
+  {
+   "id": "agencies-app-code-2017",
+   "register_id": "F2017L01396",
+   "in_force_from": "2017-10-27",
+   "retrieved": "2026-11-07T11:15:21.924086+11:00"
+  },
+  {
+   "id": "tfn-rule-2015",
+   "register_id": "F2015L00249",
+   "in_force_from": "2015-03-04",
+   "retrieved": "2026-11-07T11:26:04.850641+11:00"
+  },
+  {
+   "id": "aicmr-2021-54",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:23:05.765813+11:00"
+  },
+  {
+   "id": "aicmr-2021-50",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:23:07.986655+11:00"
+  },
+  {
+   "id": "aicmr-2026-24",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:23:09.655881+11:00"
+  },
+  {
+   "id": "aicmr-2026-22",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:23:11.332997+11:00"
+  },
+  {
+   "id": "aicmr-2021-34",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": null
+  },
+  {
+   "id": "aicmr-2020-57",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": null
+  },
+  {
+   "id": "aicmr-2024-230",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": null
+  },
+  {
+   "id": "arta-2026-130",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": null
+  },
+  {
+   "id": "aicmr-2025-155",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": null
+  },
+  {
+   "id": "aicmr-2026-40",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": null
+  },
+  {
+   "id": "aicmr-2026-41",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": null
+  },
+  {
+   "id": "aicmr-2025-175",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": null
+  },
+  {
+   "id": "aicmr-2021-74",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": null
+  },
+  {
+   "id": "fca-2025-1224",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": null
+  },
+  {
+   "id": "fcafc-2017-4",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2024-09-14T14:51:39.269678+10:00"
+  },
+  {
+   "id": "fcafc-2022-9",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2024-09-14T04:50:12.947120+10:00"
+  },
+  {
+   "id": "fca-2021-367",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2024-09-14T15:46:40.676933+10:00"
+  },
+  {
+   "id": "fca-2022-1476",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2024-09-14T02:02:25.960571+10:00"
+  },
+  {
+   "id": "fcafc-2024-58",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2024-09-13T22:47:59.449128+10:00"
+  },
+  {
+   "id": "hca-2001-63",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2024-09-15T23:37:33.230255+10:00"
+  },
+  {
+   "id": "medibank-concise",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:23:12.989391+11:00"
+  },
+  {
+   "id": "oaic-mr-uber",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:22:28.021880+11:00"
+  },
+  {
+   "id": "oaic-mr-flightcentre",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:22:30.978112+11:00"
+  },
+  {
+   "id": "oaic-mr-bunnings",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:22:32.744919+11:00"
+  },
+  {
+   "id": "oaic-mr-bunnings-art",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:22:34.473503+11:00"
+  },
+  {
+   "id": "oaic-mr-kmart",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:22:38.556194+11:00"
+  },
+  {
+   "id": "oaic-mr-pixels",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:22:42.384640+11:00"
+  },
+  {
+   "id": "oaic-mr-vinomofo",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:22:44.461557+11:00"
+  },
+  {
+   "id": "oaic-mr-acl",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:22:46.433127+11:00"
+  },
+  {
+   "id": "oaic-mr-afp",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:22:21.661981+11:00"
+  },
+  {
+   "id": "oaic-mr-7eleven-2024",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:22:25.865035+11:00"
+  },
+  {
+   "id": "oaic-mr-meta",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:22:50.393778+11:00"
+  },
+  {
+   "id": "oaic-mr-scraping",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:22:52.415456+11:00"
+  },
+  {
+   "id": "oaic-statement-clearview",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:28:26.052119+11:00"
+  },
+  {
+   "id": "oaic-app-guidelines-ch3",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:28:27.826550+11:00"
+  },
+  {
+   "id": "oaic-guide-pixels",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-24T21:56:07.010996+00:00"
+  },
+  {
+   "id": "oaic-mr-7eleven",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:22:23.716652+11:00"
+  },
+  {
+   "id": "oaic-mr-clearview",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-11-07T11:22:19.279511+11:00"
+  },
+  {
+   "id": "nswcatad-2021-246",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2024-09-14T14:44:16.757734+10:00"
+  },
+  {
+   "id": "nswcatad-2022-45",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2024-09-14T13:00:55.097457+10:00"
+  },
+  {
+   "id": "nswcatad-2024-174",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2024-09-14T17:41:36.502020+10:00"
+  },
+  {
+   "id": "nswcatad-2023-114",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2024-09-14T14:15:20.487452+10:00"
+  },
+  {
+   "id": "nswcatap-2024-43",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2024-09-14T09:57:28.401909+10:00"
+  },
+  {
+   "id": "nswcatad-2023-166",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2024-09-14T12:22:57.294281+10:00"
+  },
+  {
+   "id": "nsw-ppipa-1998",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2025-03-10T14:45:48.703781+11:00"
+  },
+  {
+   "id": "digital-id-act-2024",
+   "register_id": "C2025C00160",
+   "in_force_from": "2025-02-21",
+   "retrieved": "2026-11-07T20:12:18.920222+11:00"
+  },
+  {
+   "id": "soci-act-2018",
+   "register_id": "C2026C00213",
+   "in_force_from": "2026-06-04",
+   "retrieved": "2026-11-07T20:12:17.395277+11:00"
+  },
+  {
+   "id": "tia-act-1979",
+   "register_id": "C2026C00549",
+   "in_force_from": "2026-12-06",
+   "retrieved": "2026-12-18T22:14:29.834959+00:00"
+  },
+  {
+   "id": "cyber-security-act-2024",
+   "register_id": "C2024A00098",
+   "in_force_from": "2024-11-29",
+   "retrieved": "2026-11-07T20:12:17.729275+11:00"
+  }
+ ],
+ "licence": "CC BY 4.0 (Commonwealth legislation from the Federal Register of Legislation; OAIC determinations, releases and guidance; the Open Australian Legal Corpus); Federal Court judgments reproduced in unaltered form with acknowledgement; NSW and High Court material quoted only, not redistributed; Apache-2.0 (authored text)",
+ "update_frequency": "monthly"
+}

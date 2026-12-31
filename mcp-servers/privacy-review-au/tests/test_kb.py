@@ -1,5 +1,6 @@
 """The shipped knowledge base is internally consistent and every quote was verified at build."""
 
+import re
 from pathlib import Path
 
 import pytest
@@ -57,9 +58,22 @@ def test_source_statuses_flag_contested_authorities():
     assert "ALLEGATIONS" in KB.source("medibank-concise")["status"]
 
 
-def test_apps_present_and_future_text_dated():
+def test_apps_present_and_clauses_in_force_not_marked_future():
     assert all(KB.app(n) for n in range(1, 14))
-    assert KB.app(1)["future"]["commences"] == "2026-12-10"
+    # APP 1.7 to 1.9 commenced on 10 December 2026: they are part of the principle, not something still to come.
+    assert all(re.search(rf"\n\s*{c}\s", KB.app(1)["text"]) for c in (r"1\.7", r"1\.8", r"1\.9"))
+    assert not any("future" in KB.app(n) for n in range(1, 14))
+
+
+def test_a_note_names_the_compilation_shipped():
+    named = 0
+    for s in KB.sources():
+        base = s.get("anchor_base") or {}
+        for number, register_id in re.findall(r"Compilation No\. (\d+) \((\w+)\)", s.get("notes") or ""):
+            named += 1
+            assert (number, register_id) == (base["compilation_number"], base["register_id"]), s["id"]
+    assert named >= 1
+
     assert "technical and organisational measures" in KB.app(11)["text"]
 
 

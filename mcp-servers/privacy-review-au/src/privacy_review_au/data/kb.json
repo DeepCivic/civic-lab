@@ -1,6 +1,6 @@
 {
  "schema": "privacy-review-au/kb@1",
- "built": "2026-11-07",
+ "built": "2026-12-24",
  "sources": [
   {
    "id": "privacy-act-1988",
@@ -8,16 +8,16 @@
    "citation": "Privacy Act 1988 (Cth)",
    "short": "Privacy Act",
    "licence": "CC BY 4.0",
-   "notes": "Compilation No. 104 (C2026C00227), in force 4 June 2026 to 9 December 2026. Amendments commencing 10 December 2026 (APP 1.7-1.9) are cited from the amending Act (pola-2024).",
+   "notes": "Compilation No. 105 (C2026C00555), in force from 10 December 2026 to 1 January 2027. Includes APP 1.7-1.9 (automated decisions), in force since 10 December 2026; the rule on them quotes the amending Act (pola-2024).",
    "anchor_base": {
-    "record_id": "federal_register_of_legislation:C2026C00227",
-    "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
+    "record_id": "federal_register_of_legislation:C2026C00555",
+    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
     "url": "https://www.legislation.gov.au/C2004A03712/latest/text",
-    "retrieved": "2026-11-07T11:15:21.148668+11:00",
-    "register_id": "C2026C00227",
-    "compilation_number": "104",
-    "in_force_from": "2026-06-04",
-    "in_force_to": "2026-12-10",
+    "retrieved": "2026-12-18T22:14:27.240482+00:00",
+    "register_id": "C2026C00555",
+    "compilation_number": "105",
+    "in_force_from": "2026-12-10",
+    "in_force_to": "2027-01-01",
     "redistributable": true
    }
   },
@@ -27,7 +27,7 @@
    "citation": "Privacy and Other Legislation Amendment Act 2024 (Cth)",
    "short": "POLA Act 2024",
    "licence": "CC BY 4.0",
-   "notes": "As made. Schedule 1 Part 15 (automated decisions in APP privacy policies) commences 10 December 2026.",
+   "notes": "As made. Schedule 1 Part 15 (automated decisions in APP privacy policies) commenced on 10 December 2026.",
    "anchor_base": {
     "record_id": "federal_register_of_legislation:C2024A00128",
     "source_hash": "ec024d94ae22196c1f58214f47c9f3021307bc6fd50662297dfa2e795a2bfcab",
@@ -179,7 +179,8 @@
    "short": "Uber",
    "quote_source": "oaic-mr-uber",
    "register": "[2021] AICmr 34",
-   "status": "Final."
+   "status": "Final.",
+   "licence": "Not reproduced: cited by name; its quotations come from its quote source"
   },
   {
    "id": "aicmr-2020-57",
@@ -188,7 +189,8 @@
    "short": "Flight Centre",
    "quote_source": "oaic-mr-flightcentre",
    "register": "[2020] AICmr 57",
-   "status": "Final."
+   "status": "Final.",
+   "licence": "Not reproduced: cited by name; its quotations come from its quote source"
   },
   {
    "id": "aicmr-2024-230",
@@ -198,7 +200,8 @@
    "quote_source": "oaic-mr-bunnings",
    "register": "[2024] AICmr 230",
    "status": "Varied on review: the ART set aside the APP 3.3 finding (permitted general situation available) but affirmed the APP 1 and APP 5 contraventions. See arta-2026-130.",
-   "status_source": "oaic-mr-bunnings-art"
+   "status_source": "oaic-mr-bunnings-art",
+   "licence": "Not reproduced: cited by name; its quotations come from its quote source"
   },
   {
    "id": "arta-2026-130",
@@ -207,7 +210,8 @@
    "short": "Bunnings (ART)",
    "quote_source": "oaic-mr-bunnings-art",
    "status": "Final at tribunal level. Full text not retrieved (Cloudflare-blocked); quotes are from the OAIC statement on the decision.",
-   "manual_drop": "arta-2026-130"
+   "manual_drop": "arta-2026-130",
+   "licence": "Not reproduced: cited by name; its quotations come from its quote source"
   },
   {
    "id": "aicmr-2025-155",
@@ -216,7 +220,8 @@
    "short": "Kmart",
    "quote_source": "oaic-mr-kmart",
    "register": "[2025] AICmr 155",
-   "status": "Reported in secondary sources as under ART review; not confirmed from a primary source in this knowledge base."
+   "status": "Reported in secondary sources as under ART review; not confirmed from a primary source in this knowledge base.",
+   "licence": "Not reproduced: cited by name; its quotations come from its quote source"
   },
   {
    "id": "aicmr-2026-40",
@@ -225,7 +230,8 @@
    "short": "Monash IVF (tracking pixels)",
    "quote_source": "oaic-mr-pixels",
    "register": "[2026] AICmr 40",
-   "status": "Final."
+   "status": "Final.",
+   "licence": "Not reproduced: cited by name; its quotations come from its quote source"
   },
   {
    "id": "aicmr-2026-41",
@@ -234,7 +240,8 @@
    "short": "Medmate (tracking pixels)",
    "quote_source": "oaic-mr-pixels",
    "register": "[2026] AICmr 41",
-   "status": "Final."
+   "status": "Final.",
+   "licence": "Not reproduced: cited by name; its quotations come from its quote source"
   },
   {
    "id": "aicmr-2025-175",
@@ -243,7 +250,8 @@
    "short": "Vinomofo",
    "quote_source": "oaic-mr-vinomofo",
    "register": "[2025] AICmr 175",
-   "status": "Final."
+   "status": "Final.",
+   "licence": "Not reproduced: cited by name; its quotations come from its quote source"
   },
   {
    "id": "aicmr-2021-74",
@@ -252,7 +260,8 @@
    "short": "AFP (Clearview use)",
    "quote_source": "oaic-mr-afp",
    "register": "[2021] AICmr 74",
-   "status": "Final."
+   "status": "Final.",
+   "licence": "Not reproduced: cited by name; its quotations come from its quote source"
   },
   {
    "id": "fca-2025-1224",
@@ -261,7 +270,8 @@
    "short": "ACL (penalty)",
    "quote_source": "oaic-mr-acl",
    "status": "Final. First civil penalties under the Privacy Act ($5.8m). Full text not retrieved (Cloudflare-blocked); quotes are from the OAIC media release.",
-   "manual_drop": "fca-2025-1224"
+   "manual_drop": "fca-2025-1224",
+   "licence": "Not reproduced: cited by name; its quotations come from its quote source"
   },
   {
    "id": "fcafc-2017-4",
@@ -642,9 +652,9 @@
    "licence": "CC BY 4.0",
    "anchor_base": {
     "record_id": "oaic:oaic-guide-pixels",
-    "source_hash": "1a112aaac4b3adfa1341047a9a59bb5ba76b4c47900d52bb04ae741bebf4ba21",
+    "source_hash": "a3b0c39a325c5ea303a85bbe48f9f36508541dd3b667491ce0dda0ef63fae609",
     "url": "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/tracking-pixels-and-privacy-obligations",
-    "retrieved": "2026-11-07T11:22:56.182374+11:00",
+    "retrieved": "2026-12-24T21:56:07.010996+00:00",
     "register_id": null,
     "compilation_number": null,
     "in_force_from": null,
@@ -882,15 +892,15 @@
    "citation": "Telecommunications (Interception and Access) Act 1979 (Cth)",
    "short": "TIA Act",
    "licence": "CC BY 4.0",
-   "notes": "Compilation No. 134 (C2026C00372), in force from 27 August 2026. Cited for s 187LA (retained data is personal information).",
+   "notes": "Compilation No. 135 (C2026C00549), in force from 6 December 2026. Cited for s 187LA (retained data is personal information).",
    "anchor_base": {
-    "record_id": "federal_register_of_legislation:C2026C00372",
-    "source_hash": "00475afcf88cde4b18c3b79c3f29630a7d80b55e27ad577fa7935bcef743193c",
+    "record_id": "federal_register_of_legislation:C2026C00549",
+    "source_hash": "826f34b2ef7d00170abeea69ffc16382a7d856071eb582791fada96be7717c5d",
     "url": "https://www.legislation.gov.au/C2004A02124/latest/text",
-    "retrieved": "2026-11-07T20:12:19.324630+11:00",
-    "register_id": "C2026C00372",
-    "compilation_number": "134",
-    "in_force_from": "2026-08-27",
+    "retrieved": "2026-12-18T22:14:29.834959+00:00",
+    "register_id": "C2026C00549",
+    "compilation_number": "135",
+    "in_force_from": "2026-12-06",
     "in_force_to": null,
     "redistributable": true
    }
@@ -953,9 +963,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 533368,
-      "end": 533518
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 533445,
+      "end": 533595
      },
      "secondary": false
     },
@@ -967,9 +977,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 155460,
-      "end": 155534
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 155443,
+      "end": 155517
      },
      "secondary": false
     },
@@ -995,9 +1005,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 82654,
-      "end": 82827
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 82637,
+      "end": 82810
      },
      "secondary": false
     }
@@ -1041,9 +1051,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 533556,
-      "end": 533869
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 533633,
+      "end": 533946
      },
      "secondary": false
     },
@@ -1055,9 +1065,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 534217,
-      "end": 534306
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 534294,
+      "end": 534383
      },
      "secondary": false
     },
@@ -1069,9 +1079,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 155541,
-      "end": 155607
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 155524,
+      "end": 155590
      },
      "secondary": false
     }
@@ -1110,7 +1120,7 @@
     "Applies only to decisions that could reasonably be expected to significantly affect rights or interests (APP 1.7(b)); a beneficial effect also counts (APP 1.9(c))"
    ],
    "remediation": "Inventory automated decisions, then add an APP 1.8 statement covering the kinds of personal information used, the decisions made solely by programs, and the decisions substantially assisted by programs.",
-   "enforcement": "Infringement notice or compliance notice under s 13K once commenced. Applies to decisions made after 10 December 2026, even if the arrangement predates it (POLA Act 2024 Sch 1 item 89).",
+   "enforcement": "Infringement notice or compliance notice under s 13K. Applies to decisions made after 10 December 2026, even if the arrangement predates it (POLA Act 2024 Sch 1 item 89).",
    "citations": [
     {
      "source": "pola-2024",
@@ -1209,9 +1219,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 535129,
-      "end": 535285
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 537030,
+      "end": 537186
      },
      "secondary": false
     },
@@ -1223,9 +1233,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 155615,
-      "end": 155725
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 155692,
+      "end": 155802
      },
      "secondary": false
     }
@@ -1274,9 +1284,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 536332,
-      "end": 536483
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 538233,
+      "end": 538384
      },
      "secondary": false
     },
@@ -1288,9 +1298,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 65497,
-      "end": 65760
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 65480,
+      "end": 65743
      },
      "secondary": false
     },
@@ -1381,9 +1391,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 546813,
-      "end": 546970
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 548714,
+      "end": 548871
      },
      "secondary": false
     },
@@ -1395,9 +1405,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 155819,
-      "end": 155942
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 155896,
+      "end": 156019
      },
      "secondary": false
     }
@@ -1442,9 +1452,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 554047,
-      "end": 554312
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 555948,
+      "end": 556213
      },
      "secondary": false
     },
@@ -1571,9 +1581,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 557048,
-      "end": 557295
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 558949,
+      "end": 559196
      },
      "secondary": false
     },
@@ -1585,9 +1595,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 557872,
-      "end": 558045
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 559773,
+      "end": 559946
      },
      "secondary": false
     },
@@ -1664,9 +1674,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 557048,
-      "end": 557295
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 558949,
+      "end": 559196
      },
      "secondary": false
     },
@@ -1744,9 +1754,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 557872,
-      "end": 558045
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 559773,
+      "end": 559946
      },
      "secondary": false
     },
@@ -1809,9 +1819,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 540144,
-      "end": 540373
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 542045,
+      "end": 542274
      },
      "secondary": false
     },
@@ -1884,9 +1894,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 542758,
-      "end": 542992
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 544659,
+      "end": 544893
      },
      "secondary": false
     }
@@ -1931,9 +1941,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 556520,
-      "end": 556705
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 558421,
+      "end": 558606
      },
      "secondary": false
     }
@@ -1976,9 +1986,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 558185,
-      "end": 558343
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 560086,
+      "end": 560244
      },
      "secondary": false
     }
@@ -2022,9 +2032,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 562995,
-      "end": 563249
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 564896,
+      "end": 565150
      },
      "secondary": false
     }
@@ -2069,9 +2079,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 311026,
-      "end": 311338
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 311103,
+      "end": 311415
      },
      "secondary": false
     },
@@ -2083,9 +2093,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 322543,
-      "end": 322666
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 322620,
+      "end": 322743
      },
      "secondary": false
     }
@@ -2581,9 +2591,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 65635,
-      "end": 65760
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 65618,
+      "end": 65743
      },
      "secondary": false
     }
@@ -3114,9 +3124,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 557716,
-      "end": 557865
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 559617,
+      "end": 559766
      },
      "secondary": false
     },
@@ -3370,9 +3380,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 318982,
-      "end": 319260
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 319059,
+      "end": 319337
      },
      "secondary": false
     },
@@ -3510,9 +3520,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 550850,
-      "end": 550978
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 552751,
+      "end": 552879
      },
      "secondary": false
     },
@@ -3636,9 +3646,9 @@
      "quote_source": "tia-act-1979",
      "verified": true,
      "anchor": {
-      "source_hash": "00475afcf88cde4b18c3b79c3f29630a7d80b55e27ad577fa7935bcef743193c",
-      "start": 698748,
-      "end": 698977
+      "source_hash": "826f34b2ef7d00170abeea69ffc16382a7d856071eb582791fada96be7717c5d",
+      "start": 711139,
+      "end": 711368
      },
      "secondary": false
     }
@@ -3811,9 +3821,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 573782,
-      "end": 573975
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 575683,
+      "end": 575876
      },
      "secondary": false
     },
@@ -3825,9 +3835,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 574323,
-      "end": 574385
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 576224,
+      "end": 576286
      },
      "secondary": false
     },
@@ -4093,9 +4103,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-      "start": 133187,
-      "end": 133598
+      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+      "start": 133170,
+      "end": 133581
      },
      "secondary": false
     },
@@ -4278,14 +4288,8 @@
   "1": {
    "number": 1,
    "title": "open and transparent management of personal information",
-   "text": "1  Australian Privacy Principle 1—open and transparent management of personal information\n 1.1 The object of this principle is to ensure that APP entities manage personal information in an open and transparent way.\nCompliance with the Australian Privacy Principles etc.\n 1.2 An APP entity must take such steps as are reasonable in the circumstances to implement practices, procedures and systems relating to the entity’s functions or activities that:\n (a) will ensure that the entity complies with the Australian Privacy Principles and a registered APP code (if any) that binds the entity; and\n (b) will enable the entity to deal with inquiries or complaints from individuals about the entity’s compliance with the Australian Privacy Principles or such a code.\nAPP Privacy policy\n 1.3 An APP entity must have a clearly expressed and up‑to‑date policy (the APP privacy policy) about the management of personal information by the entity.\n 1.4 Without limiting subclause 1.3, the APP privacy policy of the APP entity must contain the following information:\n (a) the kinds of personal information that the entity collects and holds;\n (b) how the entity collects and holds personal information;\n (c) the purposes for which the entity collects, holds, uses and discloses personal information;\n (d) how an individual may access personal information about the individual that is held by the entity and seek the correction of such information;\n (e) how an individual may complain about a breach of the Australian Privacy Principles, or a registered APP code (if any) that binds the entity, and how the entity will deal with such a complaint;\n (f) whether the entity is likely to disclose personal information to overseas recipients;\n (g) if the entity is likely to disclose personal information to overseas recipients—the countries in which such recipients are likely to be located if it is practicable to specify those countries in the policy.\nAvailability of APP privacy policy etc.\n 1.5 An APP entity must take such steps as are reasonable in the circumstances to make its APP privacy policy available:\n (a) free of charge; and\n (b) in such form as is appropriate.\nNote: An APP entity will usually make its APP privacy policy available on the entity’s website.\n 1.6 If a person or body requests a copy of the APP privacy policy of an APP entity in a particular form, the entity must take such steps as are reasonable in the circumstances to give the person or body a copy in that form.",
-   "source": "privacy-act-1988",
-   "future": {
-    "commences": "2026-12-10",
-    "source": "pola-2024",
-    "pinpoint": "Sch 1 item 88",
-    "text": "Automated decisions\n 1.7 Without limiting subclause 1.3, the APP privacy policy of an APP entity must contain the information covered by subclause 1.8 if:\n (a) the entity has arranged for a computer program to make, or do a thing that is substantially and directly related to making, a decision; and\n (b) the decision could reasonably be expected to significantly affect the rights or interests of an individual; and\n (c) personal information about the individual is used in the operation of the computer program to make the decision or do the thing that is substantially and directly related to making the decision.\n 1.8 The information covered by this subclause is:\n (a) the kinds of personal information used in the operation of such computer programs; and\n (b) the kinds of such decisions made solely by the operation of such computer programs; and\n (c) the kinds of such decisions for which a thing, that is substantially and directly related to making the decision, is done by the operation of such computer programs.\n 1.9 For the purposes of subclauses 1.7 and 1.8:\n (a) making a decision includes refusing or failing to make a decision; and\n (b) doing a thing includes refusing or failing to do a thing; and\n (c) a decision may affect the rights or interests of an individual, whether the rights or interests of the individual are adversely or beneficially affected; and\n (d) the following are examples of the kinds of decisions that may affect the rights or interests of an individual:\n (i) a decision made under a provision of an Act or a legislative instrument to grant, or to refuse to grant, a benefit to the individual;\n (ii) a decision that affects the individual’s rights under a contract, agreement or arrangement;\n (iii) a decision that affects the individual’s access to a significant service or support."
-   }
+   "text": "1  Australian Privacy Principle 1—open and transparent management of personal information\n 1.1 The object of this principle is to ensure that APP entities manage personal information in an open and transparent way.\nCompliance with the Australian Privacy Principles etc.\n 1.2 An APP entity must take such steps as are reasonable in the circumstances to implement practices, procedures and systems relating to the entity’s functions or activities that:\n (a) will ensure that the entity complies with the Australian Privacy Principles and a registered APP code (if any) that binds the entity; and\n (b) will enable the entity to deal with inquiries or complaints from individuals about the entity’s compliance with the Australian Privacy Principles or such a code.\nAPP Privacy policy\n 1.3 An APP entity must have a clearly expressed and up‑to‑date policy (the APP privacy policy) about the management of personal information by the entity.\n 1.4 Without limiting subclause 1.3, the APP privacy policy of the APP entity must contain the following information:\n (a) the kinds of personal information that the entity collects and holds;\n (b) how the entity collects and holds personal information;\n (c) the purposes for which the entity collects, holds, uses and discloses personal information;\n (d) how an individual may access personal information about the individual that is held by the entity and seek the correction of such information;\n (e) how an individual may complain about a breach of the Australian Privacy Principles, or a registered APP code (if any) that binds the entity, and how the entity will deal with such a complaint;\n (f) whether the entity is likely to disclose personal information to overseas recipients;\n (g) if the entity is likely to disclose personal information to overseas recipients—the countries in which such recipients are likely to be located if it is practicable to specify those countries in the policy.\nAvailability of APP privacy policy etc.\n 1.5 An APP entity must take such steps as are reasonable in the circumstances to make its APP privacy policy available:\n (a) free of charge; and\n (b) in such form as is appropriate.\nNote: An APP entity will usually make its APP privacy policy available on the entity’s website.\n 1.6 If a person or body requests a copy of the APP privacy policy of an APP entity in a particular form, the entity must take such steps as are reasonable in the circumstances to give the person or body a copy in that form.\nAutomated decisions\n 1.7 Without limiting subclause 1.3, the APP privacy policy of an APP entity must contain the information covered by subclause 1.8 if:\n (a) the entity has arranged for a computer program to make, or do a thing that is substantially and directly related to making, a decision; and\n (b) the decision could reasonably be expected to significantly affect the rights or interests of an individual; and\n (c) personal information about the individual is used in the operation of the computer program to make the decision or do the thing that is substantially and directly related to making the decision.\n 1.8 The information covered by this subclause is:\n (a) the kinds of personal information used in the operation of such computer programs; and\n (b) the kinds of such decisions made solely by the operation of such computer programs; and\n (c) the kinds of such decisions for which a thing, that is substantially and directly related to making the decision, is done by the operation of such computer programs.\n 1.9 For the purposes of subclauses 1.7 and 1.8:\n (a) making a decision includes refusing or failing to make a decision; and\n (b) doing a thing includes refusing or failing to do a thing; and\n (c) a decision may affect the rights or interests of an individual, whether the rights or interests of the individual are adversely or beneficially affected; and\n (d) the following are examples of the kinds of decisions that may affect the rights or interests of an individual:\n (i) a decision made under a provision of an Act or a legislative instrument to grant, or to refuse to grant, a benefit to the individual;\n (ii) a decision that affects the individual’s rights under a contract, agreement or arrangement;\n (iii) a decision that affects the individual’s access to a significant service or support.",
+   "source": "privacy-act-1988"
   },
   "2": {
    "number": 2,
@@ -5380,9 +5384,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-    "start": 82654,
-    "end": 82827
+    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+    "start": 82637,
+    "end": 82810
    },
    "secondary": false
   },
@@ -5393,9 +5397,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-    "start": 83538,
-    "end": 83636
+    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+    "start": 83521,
+    "end": 83619
    },
    "secondary": false
   },
@@ -5406,9 +5410,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-    "start": 83792,
-    "end": 83906
+    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+    "start": 83775,
+    "end": 83889
    },
    "secondary": false
   },
@@ -5419,9 +5423,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-    "start": 83911,
-    "end": 84022
+    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+    "start": 83894,
+    "end": 84005
    },
    "secondary": false
   },
@@ -5432,9 +5436,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-    "start": 84027,
-    "end": 84146
+    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+    "start": 84010,
+    "end": 84129
    },
    "secondary": false
   },
@@ -5445,9 +5449,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-    "start": 84151,
-    "end": 84257
+    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+    "start": 84134,
+    "end": 84240
    },
    "secondary": false
   },
@@ -5458,9 +5462,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-    "start": 84262,
-    "end": 84293
+    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+    "start": 84245,
+    "end": 84276
    },
    "secondary": false
   },
@@ -5471,9 +5475,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-    "start": 157426,
-    "end": 157531
+    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+    "start": 157503,
+    "end": 157608
    },
    "secondary": false
   },
@@ -5498,9 +5502,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-    "start": 573678,
-    "end": 573780
+    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+    "start": 575579,
+    "end": 575681
    },
    "secondary": false
   },
@@ -5524,9 +5528,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-    "start": 127986,
-    "end": 128182
+    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+    "start": 127969,
+    "end": 128165
    },
    "secondary": false
   },
@@ -5537,9 +5541,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-    "start": 133187,
-    "end": 133598
+    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+    "start": 133170,
+    "end": 133581
    },
    "secondary": false
   },
@@ -5563,9 +5567,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "f144642140ff94ab759655cb33dc2533b1a9674299d3969eda10766c89557346",
-    "start": 375997,
-    "end": 376267
+    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+    "start": 376074,
+    "end": 376344
    },
    "secondary": false
   },

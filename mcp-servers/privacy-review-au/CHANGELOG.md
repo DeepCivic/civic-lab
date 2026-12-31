@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.2 (2026-12-31)
+
+- **The Privacy Act text is now Compilation No. 105**, in force from 10 December 2026. APP 1.7–1.9 (automated decisions) are
+  in the text of APP 1. `get_app` no longer returns them separately under `future`. The Act changes again on 1 January
+  2027 (s 33C and APP 7, direct marketing), and that text is not included yet.
+- The Telecommunications (Interception and Access) Act 1979 is now Compilation No. 135. The quotation from it is unchanged.
+- Each source's note names the compilation its text comes from, taken from the Federal Register of Legislation's record.
+- `data/manifest.json` is new: the data file's checksum, and the version and retrieval date of each source.
+- No change to the rules' requirements, the scanner or how findings are ranked.
+
 ## 0.2.1 (2026-12-31)
 
 - Published to PyPI as `privacy-review-au`, as well as the Docker image, so an MCP client can run it with `uvx` and no Docker.

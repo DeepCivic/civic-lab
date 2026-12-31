@@ -140,7 +140,7 @@ The server can read nothing else.
 docker run --rm -v "$PWD":/work:ro ghcr.io/deepcivic/privacy-review-au review /work --fail-on high
 ```
 
-These use the latest release. To stay on one version, add its number: `ghcr.io/deepcivic/privacy-review-au:0.2.1`.
+These use the latest release. To stay on one version, add its number: `ghcr.io/deepcivic/privacy-review-au:0.2.2`.
 
 ## Configuration
 
@@ -185,11 +185,11 @@ material where the answer would show up.
 - **Understand documents.** It matches phrases to point at passages. Facts come from observations that a
   person or assistant records.
 - **Read PDFs or Office files.** It lists them so they are not silently missed.
-- **Know the latest law.** Legislation is as at 7 November 2026, so the Privacy Act text is the compilation
-  before the one of 10 December 2026. It includes APP 1.7–1.9 (automated decisions), which commenced that
-  day. Court and tribunal decisions come from the Open Australian Legal Corpus (to March 2025) plus OAIC
-  publications to November 2026. Some authorities are on review, varied, or allegations only, and the
-  output says so.
+- **Know the latest law.** The Privacy Act text is the compilation in force from 10 December 2026, which
+  includes APP 1.7–1.9 (automated decisions). It doesn't have the changes to APP 7 (direct marketing) that
+  start on 1 January 2027. Court and tribunal decisions come from the Open Australian Legal Corpus (to
+  March 2025) plus OAIC publications to November 2026. Some authorities are on review, varied, or
+  allegations only, and the output says so.
 
 The knowledge base, its sources and its known gaps are described in
 [docs/sources-and-limits.md](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/privacy-review-au/docs/sources-and-limits.md).

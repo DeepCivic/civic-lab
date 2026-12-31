@@ -69,8 +69,8 @@ How to use it well:
 - threshold_assessment produces the draft threshold assessment record from the same evidence when the team
   is ready to fill one in. assess_applicability says whether the APPs are likely to bind the entity.
 - If the project uses the Australian Government Digital ID System, pass digital_id_role.
-- Entries marked not_yet_in_force (for example APP 1.7 automated decisions, from 10 December 2026) are
-  enacted but not yet commenced. probe_deployment makes network requests and is off unless enabled.
+- Entries marked not_yet_in_force are enacted but had not commenced on the review's date.
+- probe_deployment makes network requests and is off unless enabled.
 - This is decision support for the team and its privacy officer, not legal advice.
 """
 
@@ -336,8 +336,8 @@ def get_entry(entry_id: Annotated[str, Field(description="Rule or heuristic id, 
 @mcp.tool()
 @anticipated
 def get_app(number: Annotated[int, Field(ge=1, le=13, description="APP number 1-13")]) -> dict[str, Any]:
-    """Verbatim text of an Australian Privacy Principle from the current compilation, including
-    enacted amendments not yet in force (marked with their commencement date)."""
+    """Verbatim text of an Australian Privacy Principle, with the compilation of the Privacy Act it comes
+    from and the dates that compilation is in force."""
     kb = _kb.load()
     a = kb.app(number)
     if not a:

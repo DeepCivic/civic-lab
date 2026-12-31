@@ -6,7 +6,7 @@ This server makes legal claims, so you should be able to see where each one come
 - how to check a quotation yourself;
 - which parts are judgement rather than source text.
 
-`src/privacy_review_au/data/kb.json` was built on 7 November 2026 and is read-only. The server fetches nothing at run
+`src/privacy_review_au/data/kb.json` was built on 24 December 2026 and is read-only. The server fetches nothing at run
 time, except the opt-in live probe (`probe_deployment`). The build that produces the file is not part of this repository;
 [NOTICE](NOTICE) acknowledges the tools it used.
 
@@ -18,7 +18,7 @@ time, except the opt-in live probe (`probe_deployment`). The build that produces
 | Heuristics | 18 | A concern drawn from decided cases, with reasoning, signals, questions to settle first, confidence and citations. Two are marked `confidence: low`; one of them also records an `evidence_gap` |
 | Citations | 131 | Source, pinpoint, the proposition, the exact quotation and its anchor. 23 are marked `secondary` (see below) |
 | Sources | 54 | Legislation, OAIC determinations, court and tribunal decisions, OAIC media releases and guidance, and one pleading, each with its citation, licence and, where it matters, its status (final, varied, under review, allegations only) |
-| APP text | APPs 1 to 13 | Verbatim from Privacy Act Compilation No. 104, plus APP 1.7 to 1.9 from the 2024 amending Act, which commenced on 10 December 2026 |
+| APP text | APPs 1 to 13 | Verbatim from Privacy Act Compilation No. 105, including APP 1.7 to 1.9, in force since 10 December 2026 |
 | OAIC determinations register | 101 | Title, provisions, catchwords and link, for searching |
 | Applicability | | Citations for whether the APPs bind an entity: the small business exemption, the s 6D(4) exceptions, agencies, the Digital ID Act |
 
@@ -26,11 +26,11 @@ time, except the opt-in live probe (`probe_deployment`). The build that produces
 
 ## Sources and their currency
 
-As at 7 November 2026.
+As at 24 December 2026.
 
 | Source | Version | Obtained from | Licence |
 | --- | --- | --- | --- |
-| Privacy Act 1988 (Cth) | Compilation No. 104 (C2026C00227), in force 4 June to 10 December 2026 | Federal Register of Legislation | CC BY 4.0 |
+| Privacy Act 1988 (Cth) | Compilation No. 105 (C2026C00555), in force 10 December 2026 to 1 January 2027 | Federal Register of Legislation | CC BY 4.0 |
 | Privacy and Other Legislation Amendment Act 2024 | As made | Federal Register of Legislation | CC BY 4.0 |
 | Privacy Regulations 2025; Agencies APP Code 2017; TFN Rule 2015 | Current | Federal Register of Legislation | CC BY 4.0 |
 | Digital ID Act 2024; SOCI Act 2018; TIA Act 1979; Cyber Security Act 2024 | Current compilations | Federal Register of Legislation | CC BY 4.0 |
