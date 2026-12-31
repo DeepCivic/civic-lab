@@ -18,7 +18,7 @@ time, except the opt-in live probe (`probe_deployment`). The build that produces
 | Heuristics | 18 | A concern drawn from decided cases, with reasoning, signals, questions to settle first, confidence and citations. Two are marked `confidence: low`; one of them also records an `evidence_gap` |
 | Citations | 131 | Source, pinpoint, the proposition, the exact quotation and its anchor. 23 are marked `secondary` (see below) |
 | Sources | 54 | Legislation, OAIC determinations, court and tribunal decisions, OAIC media releases and guidance, and one pleading, each with its citation, licence and, where it matters, its status (final, varied, under review, allegations only) |
-| APP text | APPs 1 to 13 | Verbatim from Privacy Act Compilation No. 104, including APP 1.7 to 1.9, which commence on 10 December 2026 |
+| APP text | APPs 1 to 13 | Verbatim from Privacy Act Compilation No. 104, plus APP 1.7 to 1.9 from the 2024 amending Act, which commenced on 10 December 2026 |
 | OAIC determinations register | 101 | Title, provisions, catchwords and link, for searching |
 | Applicability | | Citations for whether the APPs bind an entity: the small business exemption, the s 6D(4) exceptions, agencies, the Digital ID Act |
 

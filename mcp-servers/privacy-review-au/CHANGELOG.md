@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 (2026-12-31)
 
+- Published to PyPI as `privacy-review-au`, as well as the Docker image, so an MCP client can run it with `uvx` and no Docker.
+- `server.json` description reworded to use the words people search for.
 - **Links can't lead out of the allowed directories.** With `PRIVACY_REVIEW_AU_ROOTS` set, a symbolic link inside an allowed
   directory was followed wherever it pointed. One that leads outside is now skipped, and listed in
   `coverage.links_outside_allowed_directories` and in the open questions. With no directories set, links are followed as before.
@@ -10,11 +12,8 @@
   carry that file.
 - **`serve --http` starts again.** It crashed at startup on MCP SDK 2.x, which a fresh install now gets. On SDK 1.x it
   started, but with `HOST` set to anything other than loopback it answered 421 to clients using the real hostname.
-
-## 0.2.1 (2026-12-29)
-
-- Published to PyPI as `privacy-review-au`, as well as the Docker image, so an MCP client can run it with `uvx` and no Docker.
-- `server.json` description reworded to use the words people search for. No change to what the server does.
+- README and docs: install from PyPI with `uvx`, and say that APP 1.7–1.9 have commenced. The bundled Privacy Act text is
+  unchanged.
 
 ## 0.2.0 (2026-12-14)
 

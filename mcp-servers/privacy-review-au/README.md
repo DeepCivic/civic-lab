@@ -59,7 +59,8 @@ against its source.
 
 ## Quick start
 
-You need [uv](https://docs.astral.sh/uv/). `uvx` fetches and runs the server; there is no install step.
+You need [uv](https://docs.astral.sh/uv/). `uvx` fetches the server from
+[PyPI](https://pypi.org/project/privacy-review-au/) and runs it; there is no install step.
 
 **Claude Desktop / Claude Code** (`mcpServers`):
 
@@ -68,8 +69,7 @@ You need [uv](https://docs.astral.sh/uv/). `uvx` fetches and runs the server; th
   "mcpServers": {
     "privacy": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/DeepCivic/civic-lab#subdirectory=mcp-servers/privacy-review-au",
-               "privacy-review-au"]
+      "args": ["privacy-review-au"]
     }
   }
 }
@@ -140,8 +140,7 @@ The server can read nothing else.
 docker run --rm -v "$PWD":/work:ro ghcr.io/deepcivic/privacy-review-au review /work --fail-on high
 ```
 
-The image is published when a release is tagged. Until then, build it locally with
-`docker build -t privacy-review-au .`.
+These use the latest release. To stay on one version, add its number: `ghcr.io/deepcivic/privacy-review-au:0.2.1`.
 
 ## Configuration
 
@@ -154,6 +153,8 @@ The server is isolated by default. It reads only the paths you give it and makes
 | `serve --http [--host H --port P]` | Streamable HTTP at `/mcp`. Refuses to start without roots, because it reads files for remote clients. |
 
 ## Command line and CI
+
+With `uvx`, put `uvx` in front of each command.
 
 ```bash
 privacy-review-au review path/to/repo --doc path/to/docs --out review.md
@@ -184,9 +185,11 @@ material where the answer would show up.
 - **Understand documents.** It matches phrases to point at passages. Facts come from observations that a
   person or assistant records.
 - **Read PDFs or Office files.** It lists them so they are not silently missed.
-- **Know the latest law.** Legislation is as at 7 November 2026. Court and tribunal decisions come from
-  the Open Australian Legal Corpus (to March 2025) plus OAIC publications to November 2026. Some
-  authorities are on review, varied, or allegations only, and the output says so.
+- **Know the latest law.** Legislation is as at 7 November 2026, so the Privacy Act text is the compilation
+  before the one of 10 December 2026. It includes APP 1.7–1.9 (automated decisions), which commenced that
+  day. Court and tribunal decisions come from the Open Australian Legal Corpus (to March 2025) plus OAIC
+  publications to November 2026. Some authorities are on review, varied, or allegations only, and the
+  output says so.
 
 The knowledge base, its sources and its known gaps are described in
 [docs/sources-and-limits.md](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/privacy-review-au/docs/sources-and-limits.md).

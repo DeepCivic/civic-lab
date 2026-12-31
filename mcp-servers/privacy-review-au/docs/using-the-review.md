@@ -130,7 +130,7 @@ what to look for.
 
 "(no finding)" kinds answer a threshold question but are not issues in themselves. A "critical" kind is
 critical only while the decisions behind its pattern remain final. Some findings bear on APP 1.7, which
-commences on 10 December 2026; until then they are reported at caution.
+commenced on 10 December 2026.
 
 ## Interrogate
 

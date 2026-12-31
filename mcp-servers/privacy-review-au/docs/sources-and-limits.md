@@ -13,12 +13,12 @@ The server ships a compiled, read-only knowledge base built on 7 November 2026. 
   decisions, 15 OAIC media releases, 2 OAIC guidance documents and 1 pleading.
 - **The OAIC determinations register:** metadata for 101 privacy determinations, searchable with
   `search_kb`.
-- **The APP text** from the current compilation, including APP 1.7–1.9 (automated decisions), which
-  commence on 10 December 2026.
+- **The APP text** from Compilation No. 104, plus APP 1.7–1.9 (automated decisions), which commenced on
+  10 December 2026.
 
 | Source | Version | Notes |
 | --- | --- | --- |
-| Privacy Act 1988 (Cth) | Compilation No. 104 (C2026C00227), in force 4 June to 10 December 2026 | A new compilation takes effect on 10 December 2026, when APP 1.7–1.9 commence. The shipped text is current until then. |
+| Privacy Act 1988 (Cth) | Compilation No. 104 (C2026C00227), in force 4 June to 10 December 2026 | A new compilation took effect on 10 December 2026, when APP 1.7–1.9 commenced. This version ships the earlier one, with APP 1.7–1.9 from the amending Act. |
 | Privacy and Other Legislation Amendment Act 2024 | As made | Source of APP 1.7–1.9 and the Schedule 2 statutory tort. |
 | Privacy Regulations 2025; Agencies APP Code 2017; TFN Rule 2015 | Current at 7 November 2026 | |
 | Digital ID Act 2024; SOCI Act 2018; TIA Act 1979; Cyber Security Act 2024 | Current at 7 November 2026 | Cited for specific points only (see below). |
