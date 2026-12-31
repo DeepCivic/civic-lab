@@ -30,8 +30,8 @@ reliable access to **Australian Business Register** (ABN Lookup) data.
    isn't an API.) No GUID yet? The validation tools work without one, and the
    [optional index](#your-own-index-optional) needs none.
 2. Add the server to your MCP client. It needs [uv](https://docs.astral.sh/uv/);
-   `uvx` fetches it from this repository and runs it, with no separate install
-   step. Or use the [Docker image](#docker).
+   `uvx` fetches it from PyPI and runs it, with no separate install step. Or use
+   the [Docker image](#docker).
 
 **Claude Desktop / Claude Code** (`mcpServers`):
 
@@ -40,7 +40,7 @@ reliable access to **Australian Business Register** (ABN Lookup) data.
   "mcpServers": {
     "abr": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/DeepCivic/civic-lab#subdirectory=mcp-servers/abr-au", "abr-au"],
+      "args": ["abr-au"],
       "env": { "ABR_GUID": "your-guid" }
     }
   }
@@ -54,7 +54,7 @@ reliable access to **Australian Business Register** (ABN Lookup) data.
   "servers": {
     "abr": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/DeepCivic/civic-lab#subdirectory=mcp-servers/abr-au", "abr-au"],
+      "args": ["abr-au"],
       "env": { "ABR_GUID": "${input:abr_guid}" }
     }
   },
@@ -93,7 +93,7 @@ shows its progress.
 **From the command line:**
 
 ```bash
-ABR="uvx --from git+https://github.com/DeepCivic/civic-lab#subdirectory=mcp-servers/abr-au abr-au"
+ABR="uvx abr-au"
 $ABR estimate --active-only --state VIC          # size before you commit
 $ABR update-index --active-only --state VIC      # download, build, delete the download
 $ABR status
