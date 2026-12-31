@@ -38,7 +38,7 @@ def check_spelling(text: str) -> dict[str, Any]:
 def check_grammar(text: str) -> dict[str, Any]:
     """Check text for grammar, punctuation and usage errors.
 
-    Deterministic checks: 400+ curated phrase corrections (idioms, eggcorns,
+    Deterministic checks: 500+ curated phrase corrections (idioms, eggcorns,
     usage errors), dialect-aware a/an agreement, repeated words, spacing,
     punctuation, capitalisation and 'could of' -> 'could have'. Each issue has a
     'rule', an 'offset'/'length' span, and a 'suggestion'.

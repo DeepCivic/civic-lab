@@ -115,15 +115,6 @@ Each package has its own environment so that a release can upload only to its ow
 wouldn't work for first releases: PyPI refuses two pending publishers with the same repository, workflow
 and environment. It also allows a user three pending publishers at a time.
 
-### Still to do before each first PyPI release
-
-If you have a change in progress on one of these servers, include its row in that change and delete the row.
-"Fold" means moving the "Unreleased" entries into the version named, which has never been tagged.
-
-| Server | Version | Changelog | README |
-| --- | --- | --- | --- |
-| `writing-au` | 0.1.1 | Fold 5 entries | Installs only from source, so add `uvx writing-au`; the Docker examples name 0.1.0 |
-
 ## Licence
 
 civic-lab is licensed under [Apache 2.0](LICENSE). Contributions are accepted under the same licence

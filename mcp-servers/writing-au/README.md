@@ -29,7 +29,7 @@ textstat would otherwise download on first use).
   `misspelling`. Both come with suggestions. Words that are correct in Australia
   for one meaning (`license`, `practice`, `meter`, `tire`) are flagged only where
   the words before them show the American use; `check`, `draft` and `curb` never are.
-- **Grammar** — three layers: (1) 400+ curated phrase corrections (idioms,
+- **Grammar** — three layers: (1) 500+ curated phrase corrections (idioms,
   eggcorns, usage errors) and (2) dialect-aware `a`/`an` detection, both ported
   from [Harper](https://github.com/Automattic/harper) (Apache-2.0; see
   [NOTICE](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/writing-au/NOTICE)), plus (3) high-precision mechanical rules for repeated words,
@@ -42,19 +42,29 @@ textstat would otherwise download on first use).
 
 ## Install
 
-```bash
-cd mcp-servers/writing-au
-uv venv && source .venv/bin/activate
-uv pip install -e .
+With [uv](https://docs.astral.sh/uv/) installed, add the server to your MCP client. `uvx` fetches it from
+PyPI and runs it, with no separate install step.
+
+**Claude Desktop / Claude Code** (`mcpServers`):
+
+```json
+{
+  "mcpServers": {
+    "writing-au": {
+      "command": "uvx",
+      "args": ["writing-au"]
+    }
+  }
+}
 ```
 
-(Or `pip install -e .`.)
+Or use the [Docker image](#docker). The first run downloads the package; after that the checks need no network.
 
 ## Run
 
 ```bash
-python -m writing_au.server          # stdio (local client spawns it)
-python -m writing_au.server --http   # streamable-HTTP on 0.0.0.0:8000/mcp
+uvx writing-au          # stdio (what MCP clients launch)
+uvx writing-au --http   # streamable-HTTP on 0.0.0.0:8000/mcp
 ```
 
 The `--http` mode (also enabled by `MCP_TRANSPORT=http`) serves stateless
@@ -68,27 +78,12 @@ Each release publishes `ghcr.io/deepcivic/writing-au:<version>` for
 linux/amd64 and linux/arm64. It needs no network and no volume.
 
 ```bash
-docker run -i --rm ghcr.io/deepcivic/writing-au:0.1.0                 # stdio
-docker run --rm -p 8000:8000 ghcr.io/deepcivic/writing-au:0.1.0 --http  # HTTP on /mcp
+docker run -i --rm ghcr.io/deepcivic/writing-au:0.1.1                 # stdio
+docker run --rm -p 8000:8000 ghcr.io/deepcivic/writing-au:0.1.1 --http  # HTTP on /mcp
 ```
 
 For a host that starts the image without arguments or environment, build it
 with HTTP as the default: `--build-arg MCP_TRANSPORT=http`.
-
-### Register with Claude Code / Claude Desktop
-
-```json
-{
-  "mcpServers": {
-    "writing-au": {
-      "command": "python",
-      "args": ["-m", "writing_au.server"],
-      "cwd": "/path/to/civic-lab/mcp-servers/writing-au",
-      "env": { "PYTHONPATH": "src" }
-    }
-  }
-}
-```
 
 ## Example output
 
@@ -116,17 +111,19 @@ with HTTP as the default: `--build-arg MCP_TRANSPORT=http`.
 {
   "australian_year_level": "Foundation (Prep/Kindergarten)",
   "reading_age_years": 5,
-  "flesch_kincaid_grade": -1.4,
-  "flesch_reading_ease": 116.1,
-  "metrics": { "sentences": 2, "words": 9, "syllables": 9 }
+  "flesch_kincaid_grade": -2.0,
+  "flesch_reading_ease": 117.7,
+  "metrics": { "sentences": 2, "words": 9, "syllables": 9 },
+  "note": "Flesch-Kincaid grade is a US grade level; Australian year levels align approximately 1:1. Reading age is grade + 5 years."
 }
 ```
 
 ## Tests
 
 ```bash
-pip install -e ".[dev]"
-pytest
+cd mcp-servers/writing-au
+uv venv && uv pip install -e ".[dev]"
+uv run --no-sync python -m pytest -q
 ```
 
 ## Licensing

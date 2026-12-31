@@ -2,7 +2,7 @@
 
 Three layers, all deterministic:
 
-  * Phrase corrections - 400+ curated non-standard phrases (idioms, eggcorns,
+  * Phrase corrections - 500+ curated non-standard phrases (idioms, eggcorns,
     usage errors) ported from Harper's ``phrase_set_corrections`` rule set.
   * Indefinite article - dialect-aware "a"/"an" detection ported from Harper
     (handles initialisms, acronyms, and Australian pronunciation).
