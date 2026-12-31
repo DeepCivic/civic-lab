@@ -43,20 +43,20 @@ stderr, and offers no tools.
 
 ## Quick start
 
-1. Install [uv](https://docs.astral.sh/uv/). DFAT screening works straight away, from the snapshot the package
-   ships (see [The bundled DFAT snapshot](#the-bundled-dfat-snapshot)). For the ABF register, and for a DFAT list
-   newer than the package's, fetch the data (this is the only step that uses the network):
+1. Install [uv](https://docs.astral.sh/uv/). `uvx` fetches the server from
+   [PyPI](https://pypi.org/project/sanctions-au/) and runs it; there is no install step. DFAT screening works
+   straight away, from the snapshot the package ships (see [The bundled DFAT snapshot](#the-bundled-dfat-snapshot)).
+   For the ABF register, and for a DFAT list newer than the package's, fetch the data (this is the only step that
+   uses the network):
 
    ```bash
-   SANCTIONS="uvx --from git+https://github.com/DeepCivic/civic-lab#subdirectory=mcp-servers/sanctions-au sanctions-au"
-   $SANCTIONS refresh
+   uvx sanctions-au refresh
    ```
 
 2. Add the server to your MCP client (`mcpServers` in Claude Desktop / Claude Code):
 
    ```json
-   { "mcpServers": { "sanctions": { "command": "uvx", "args": ["--from",
-     "git+https://github.com/DeepCivic/civic-lab#subdirectory=mcp-servers/sanctions-au", "sanctions-au"] } } }
+   { "mcpServers": { "sanctions": { "command": "uvx", "args": ["sanctions-au"] } } }
    ```
 
 Screening makes **no network call**. Nothing about a subject leaves the machine, so it can run air-gapped:
@@ -110,6 +110,13 @@ weights, no probability. Every match says why it was returned.
 The one-word rule runs one way: a longer name doesn't match a listing just because that listing has a one-word name.
 A common word can match many records ("Ali" matches over a hundred on the DFAT list). A response shows the first 10, with
 the full count in `total_matches` and `truncated: true`; add the rest of the name, a birth date or a country to narrow it.
+
+**Names it can miss.** Two gaps give `no_match` for something that is listed, so search again before relying on one:
+
+- **Another spelling of a short name.** "Sergey Lavrov" doesn't find the listed "Sergei Viktorovich LAVROV", but "Lavrov"
+  and "Sergei Lavrov" do. Search the surname alone, and other spellings from the original script.
+- **A vessel's former name.** DFAT gives these as a note ("Previous names include ..."), which is not compared with the
+  name you search. Search by IMO number, which doesn't change.
 
 **Confidence** is `high`, `medium` or `low`: a summary of how many independent checks agree, not a probability.
 A name alone never reaches `high`. A matching identifier (IMO, passport number, ABN) does. Date-of-birth year, country

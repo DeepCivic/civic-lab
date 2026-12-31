@@ -1,12 +1,12 @@
 {
  "dataset": "sanctions-au",
- "version": "dfat:20261215T223710Z-7fc120833a",
+ "version": "dfat:20261231T101948Z-a0545af017",
  "schema_version": "sanctions-au/dfat@1",
- "generated_at_utc": "2026-12-15T22:47:30Z",
+ "generated_at_utc": "2026-12-31T10:19:50Z",
  "pipeline_run": "local",
  "file": "dfat.json",
- "sha256": "df317ea35e37d67c453506c58c9ce21bd4857c94d2ddf36f19be27b5b9e24edd",
- "bytes": 4167759,
+ "sha256": "bd9f92a988acf74355cc592329ad3a589d1fa46e7c45813c056f782fc36d5ad6",
+ "bytes": 4163369,
  "counts": {
   "listings": 4024
  },
@@ -15,7 +15,7 @@
    "id": "dfat-consolidated-list",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-15T22:37:10+00:00"
+   "retrieved": "2026-12-31T10:19:48+00:00"
   }
  ],
  "licence": "CC BY 4.0 (DFAT Consolidated List; attributed as: Department of Foreign Affairs and Trade website – www.dfat.gov.au)",

@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.3.1 (2026-12-31)
 
+- Published to PyPI as `sanctions-au`, as well as the Docker image, so an MCP client can run it with `uvx` and no Docker.
+- `server.json` description reworded to use the words people search for.
+- **The bundled DFAT list is the one published at 31 December 2026.** It still has 4,024 listings. DFAT amended 78 of them
+  since the 0.3.0 copy, including one primary name.
 - **Input that was not compared is now reported.** An identifier under six characters, an IMO number that isn't seven
   digits, a name or alias under three letters, and (on the ABF register) an ABN or ACN of the wrong length were skipped
   without a word. They are now listed in `not_used`.
@@ -12,11 +16,7 @@
 - **One-word names find longer listed names.** A search for "Putin" or "Wagner" returned `no_match`, because a match
   on words needed at least two. A one-word search now returns every listed name containing that word, on DFAT and the
   ABF register, at `low` confidence unless something else agrees. Searches for longer names are unchanged.
-
-## 0.3.1 (2026-12-29)
-
-- Published to PyPI as `sanctions-au`, as well as the Docker image, so an MCP client can run it with `uvx` and no Docker.
-- `server.json` description reworded to use the words people search for. No change to what the server does.
+- README: install from PyPI with `uvx`, and the kinds of name a search can miss.
 
 ## 0.3.0 (2026-12-17)
 
