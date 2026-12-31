@@ -1,14 +1,12 @@
 # Changelog
 
-## Unreleased
-
-- **`serve --http` starts again.** It crashed at startup on MCP SDK 2.x, which a fresh install now gets. On SDK 1.x it
-  started, but with `HOST` set to anything other than loopback it answered 421 to clients using the real hostname.
-
-## 0.1.2 (2026-12-29)
+## 0.1.2 (2026-12-31)
 
 - Published to PyPI as `procurement-grants-au`, as well as the Docker image, so an MCP client can run it with `uvx` and no Docker.
-- `server.json` description reworded to use the words people search for. No change to what the server does.
+- `server.json` description reworded to use the words people search for.
+- **`serve --http` starts again.** It crashed at startup on MCP SDK 2.x, which a fresh install now gets. On SDK 1.x it
+  started, but with `HOST` set to anything other than loopback it answered 421 to clients using the real hostname.
+- README: install from PyPI with `uvx`, and the Docker examples name this version instead of 0.1.0.
 
 ## 0.1.1 (2026-12-16)
 

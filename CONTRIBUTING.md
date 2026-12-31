@@ -95,6 +95,39 @@ wrote.
 
 Maintainers handle versions and releases.
 
+## Releasing a server
+
+Pushing a `<package>-v<version>` tag publishes that server, and no other, to PyPI, ghcr.io and the MCP
+Registry ([mcp-release.yml](.github/workflows/mcp-release.yml)). A version on PyPI can never be replaced,
+and its README there is fixed for that version. Before tagging, on `main`:
+
+1. `pyproject.toml`, `server.json` (the top-level version, the PyPI version and the image tag) and, where it
+   has one, `__version__` agree.
+2. The changelog, where there is one, has nothing under "Unreleased": the entries are under the version being
+   released, with its date.
+3. The README's install commands and Docker tags work for the version being released.
+4. For a first PyPI release, a maintainer has:
+   - created the GitHub environment `pypi-<package>`;
+   - added a pending publisher on PyPI: owner `DeepCivic`, repository `civic-lab`, workflow
+     `mcp-release.yml`, environment `pypi-<package>`.
+
+Each package has its own environment so that a release can upload only to its own PyPI project. A shared one
+wouldn't work for first releases: PyPI refuses two pending publishers with the same repository, workflow
+and environment. It also allows a user three pending publishers at a time.
+
+### Still to do before each first PyPI release
+
+If you have a change in progress on one of these servers, include its row in that change and delete the row.
+"Fold" means moving the "Unreleased" entries into the version named, which has never been tagged.
+
+| Server | Version | Changelog | README |
+| --- | --- | --- | --- |
+| `abr-au` | 0.1.1 | None kept | Three `uvx --from git+https://…` commands become `uvx abr-au` |
+| `ism-requirements-au` | 0.1.2 | Fold 7 entries | `uvx --from git+https://…` becomes `uvx ism-requirements-au`; "The image is published when a release is tagged" is out of date |
+| `privacy-review-au` | 0.2.1 | Fold 3 entries | `uvx --from git+https://…` becomes `uvx privacy-review-au`; "The image is published when a release is tagged" is out of date |
+| `sanctions-au` | 0.3.1 | Fold 4 entries | Two `uvx --from git+https://…` commands become `uvx sanctions-au` |
+| `writing-au` | 0.1.1 | Fold 5 entries | Installs only from source, so add `uvx writing-au`; the Docker examples name 0.1.0 |
+
 ## Licence
 
 civic-lab is licensed under [Apache 2.0](LICENSE). Contributions are accepted under the same licence

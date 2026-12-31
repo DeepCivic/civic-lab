@@ -65,9 +65,19 @@ A prompt, `procurement_question`, walks an assistant through answering from the 
 
 ## Install and run
 
+From [PyPI](https://pypi.org/project/procurement-grants-au/), with [uv](https://docs.astral.sh/uv/). `uvx` fetches and
+runs the server; there is no install step:
+
 ```bash
-docker run -i --rm ghcr.io/deepcivic/procurement-grants-au:0.1.0          # stdio, for an MCP client
-docker run --rm -p 8000:8000 ghcr.io/deepcivic/procurement-grants-au:0.1.0 serve --http
+uvx procurement-grants-au                               # stdio, for an MCP client
+uvx procurement-grants-au find open tender minimum time
+```
+
+With Docker:
+
+```bash
+docker run -i --rm ghcr.io/deepcivic/procurement-grants-au:0.1.2          # stdio, for an MCP client
+docker run --rm -p 8000:8000 ghcr.io/deepcivic/procurement-grants-au:0.1.2 serve --http
 ```
 
 From source:
@@ -81,10 +91,16 @@ uv run --no-sync procurement-grants-au find open tender minimum time
 uv run --no-sync procurement-grants-au status
 ```
 
-An MCP client configuration:
+An MCP client configuration, with `uvx`:
 
 ```json
-{"mcpServers": {"procurement-grants-au": {"command": "docker", "args": ["run", "-i", "--rm", "ghcr.io/deepcivic/procurement-grants-au:0.1.0"]}}}
+{"mcpServers": {"procurement-grants-au": {"command": "uvx", "args": ["procurement-grants-au"]}}}
+```
+
+or with Docker:
+
+```json
+{"mcpServers": {"procurement-grants-au": {"command": "docker", "args": ["run", "-i", "--rm", "ghcr.io/deepcivic/procurement-grants-au:0.1.2"]}}}
 ```
 
 `PROCUREMENT_GRANTS_AU_KB` points the server at another knowledge base file of the same schema.
