@@ -21,6 +21,14 @@ FUZZY_MIN_LENGTH = 6
 
 TIER_EXACT, TIER_WORDS, TIER_SIMILAR, TIER_ONE_WORD = 4, 3, 2, 1
 
+# Spellings that differ only in how a name was put into Latin letters: Sergey and Sergei, Yevgeniy and Evgeny,
+# Khaled and Haled. Applied in this order. Vowels are not merged beyond these (o/u, e/i), because that makes different
+# names equal: "Green" and "Grin".
+ROMANISED = tuple((re.compile(a), b) for a, b in (
+    (r"^[yj]e", "e"), (r"(?:iy|yy|ij|ey|ei|ii|yi)$", "i"), (r"y", "i"), (r"ck", "k"), (r"ph", "f"), (r"ks", "x"),
+    (r"kh", "h"), (r"q", "k"), (r"ou", "u"), (r"dzh|dj", "j"), (r"w", "v"), (r"ie", "e"), (r"(.)\1+", r"\1")))
+ROMANISED_MIN_LENGTH = 4
+
 
 def norm(text: str) -> str:
     """Fold case, accents, punctuation and '&', so only the words remain."""
@@ -34,6 +42,17 @@ def _core(n: str) -> str:
     return " ".join(kept) if kept else n
 
 
+def romanised(word: str) -> str:
+    """A key that the common romanised spellings of one word share. Short words are left alone, before and after: they
+    have too few letters to lose any, and "Khan" must not become "Han"."""
+    if len(word) < ROMANISED_MIN_LENGTH or not (word.isascii() and word.isalpha()):
+        return word
+    key = word
+    for pattern, replacement in ROMANISED:
+        key = pattern.sub(replacement, key)
+    return key if len(key) >= ROMANISED_MIN_LENGTH else word
+
+
 @dataclass(frozen=True, slots=True)
 class Name:
     record_id: str
@@ -43,6 +62,7 @@ class Name:
     core: str
     tokens: frozenset[str]
     ordered: str  # core words sorted, for order-insensitive comparison
+    keys: frozenset[str]  # romanised() of each core word
 
 
 def make_name(record_id: str, field: str, display: str) -> Name | None:
@@ -51,7 +71,7 @@ def make_name(record_id: str, field: str, display: str) -> Name | None:
         return None
     c = _core(n)
     toks = frozenset(c.split())
-    return Name(record_id, field, display, n, c, toks, " ".join(sorted(toks)))
+    return Name(record_id, field, display, n, c, toks, " ".join(sorted(toks)), frozenset(map(romanised, toks)))
 
 
 class Query:
@@ -61,6 +81,7 @@ class Query:
         self.norm, self.core = n, _core(n)
         self.tokens = frozenset(self.core.split())
         self.ordered = " ".join(sorted(self.tokens))
+        self.keys = frozenset(map(romanised, self.tokens))
         self._sm = difflib.SequenceMatcher(None, autojunk=False)
         self._sm.set_seq2(self.ordered)
 
@@ -88,6 +109,11 @@ class Query:
             if (sm.real_quick_ratio() >= FUZZY_THRESHOLD and sm.quick_ratio() >= FUZZY_THRESHOLD
                     and sm.ratio() >= FUZZY_THRESHOLD):
                 return TIER_SIMILAR, f"similar spelling ({sm.ratio():.0%} of characters agree)"
+        # Last, so it only adds matches. The ratio above is of the whole name, so a missing middle name uses up all the
+        # difference it allows and "Sergey Lavrov" would not find "Sergei Viktorovich LAVROV".
+        small, large = sorted((self.keys, c.keys), key=len)
+        if len(small) >= 2 and small <= large:
+            return TIER_SIMILAR, "every word of the shorter name appears in the longer name, in this or another romanised spelling"
         return None
 
 

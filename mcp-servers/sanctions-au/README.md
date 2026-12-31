@@ -104,7 +104,7 @@ weights, no probability. Every match says why it was returned.
 | --- | --- |
 | exact | Same name ignoring case, accents and punctuation; or ignoring company-type words (Pty, Ltd, Inc, ...); or the same words in a different order |
 | words | Every word of the shorter name appears in the longer one (at least two words) |
-| similar | Similar spelling (at least 90% of characters agree) |
+| similar | Similar spelling (at least 90% of characters agree); or every word of the shorter name appears in the longer one in this or another romanised spelling (at least two words) |
 | one word | A search for a single word finds every listed name containing it ("Putin", "Wagner") |
 
 The one-word rule runs one way: a longer name doesn't match a listing just because that listing has a one-word name.
@@ -113,8 +113,10 @@ the full count in `total_matches` and `truncated: true`; add the rest of the nam
 
 **Names it can miss.** Two gaps give `no_match` for something that is listed, so search again before relying on one:
 
-- **Another spelling of a short name.** "Sergey Lavrov" doesn't find the listed "Sergei Viktorovich LAVROV", but "Lavrov"
-  and "Sergei Lavrov" do. Search the surname alone, and other spellings from the original script.
+- **Some other spellings.** The romanised spellings compared are common ones, such as "Sergey" and "Sergei", "Yevgeniy"
+  and "Evgeny", or "Khaled" and "Haled", in names of two words or more. Other spellings, words joined or split, and one
+  word spelt differently can still be missed: "Gazprom Bank" doesn't find the listed "Gazprombank", and "Kadirov" alone
+  doesn't find "Kadyrov", though "Ramzan Kadirov" does. Search the full name, the surname alone, and other spellings.
 - **A vessel's former name.** DFAT gives these as a note ("Previous names include ..."), which is not compared with the
   name you search. Search by IMO number, which doesn't change.
 

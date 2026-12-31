@@ -5,7 +5,7 @@ import socket
 import pytest
 
 from sanctions_au import store
-from sanctions_au.match import TIER_EXACT, Query, make_name
+from sanctions_au.match import TIER_EXACT, TIER_SIMILAR, Query, make_name, romanised
 from sanctions_au.service import MAX_BATCH, Screener, Subject
 
 
@@ -61,6 +61,42 @@ def test_one_word_is_not_enough_the_other_way_round():
     assert Query("David Bull").compare(listed) is None
     assert Query("Bull").compare(listed)[0] == TIER_EXACT
     assert Query("Ltd").compare(make_name("2", "name", "Orlov Maritime Holdings Ltd")) is None
+
+
+@pytest.mark.parametrize("name, listed", [
+    ("Sergey Dresdorf", "Sergei Viktorovich DRESDORF"), ("Dresdorf, Sergey", "Sergei Viktorovich DRESDORF"),
+    ("Evgeny Vennov", "Yevgeniy Pavlovich VENNOV"), ("Dmitri Vennov", "Dmitry Pavlovich VENNOV"),
+    ("Ramzan Vennyrov", "Ramzan Pavlovich VENNIROV"), ("Haled Quillani", "Khaled Omar AL-QUILANI"),
+    ("Sergei Pavlovich Vennov", "Sergey VENNOV"),   # the listed name is the shorter one
+])
+def test_another_romanised_spelling_is_found_without_the_middle_name(name, listed):
+    tier, method = Query(name).compare(make_name("1", "name", listed))
+    assert tier == TIER_SIMILAR and "romanised spelling" in method
+
+
+@pytest.mark.parametrize("name, listed", [
+    ("Sergei Vennikov", "Sergei Viktorovich VENNOV"), ("Dmitry Vennovkin", "Dmitri Pavlovich VENNOV"),  # a longer surname
+    ("Sergey Plumtree", "Sergei Viktorovich VENNOV"),     # one word in common
+    ("Imran Khan", "Imran Quill HAN"),                    # too short to lose a letter
+    ("Viktor Green", "Viktor Pavlovich GRIN"),            # vowels are not merged
+    ("Sergei Sergey", "Sergei Viktorovich VENNOV"),       # one word spelt twice is still one word
+])
+def test_a_different_name_that_looks_alike_is_not_a_romanised_spelling(name, listed):
+    assert Query(name).compare(make_name("1", "name", listed)) is None
+
+
+def test_romanised_leaves_short_and_non_latin_words_alone():
+    assert [romanised(w) for w in ("khan", "lee", "sky", "сергей", "ab12")] == ["khan", "lee", "sky", "сергей", "ab12"]
+    assert romanised("sergey") == romanised("sergei")
+
+
+def test_a_romanised_spelling_stays_low_on_the_name_alone(root, tmp_path):
+    from conftest import DFAT_ROWS, dfat_row, make_xlsx
+    from sanctions_au import dfat
+    x = make_xlsx(tmp_path / "rom.xlsx", [*DFAT_ROWS, dfat_row(9, "Sergei Viktorovich VENNOV", **{"Date of Birth": "1950"})])
+    store.commit("dfat", x, dfat.parse(x)[0], {}, root=root, at=store.now() + dt.timedelta(seconds=5))
+    assert top(screen(root, "dfat", name="Sergey Vennov"))["confidence"] == "low"
+    assert top(screen(root, "dfat", name="Sergey Vennov", date_of_birth="1950"))["confidence"] == "medium"
 
 
 def test_one_word_also_searches_the_abf_register(root):

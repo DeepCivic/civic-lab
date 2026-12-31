@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.2 (2027-01-01)
+
+- **Another romanised spelling is found when a middle name is missing.** "Sergey Lavrov" returned `no_match` although
+  "Sergei Viktorovich LAVROV" is listed. Names are now also compared word by word, treating common romanised spellings
+  as the same ("Sergey" and "Sergei", "Yevgeniy" and "Evgeny", "Khaled" and "Haled"). At least two words must agree,
+  and the match is `low` confidence unless something else agrees. It applies to DFAT and the ABF register. This only
+  adds matches: every match 0.3.1 returned is still returned.
+- README: the spellings a search can still miss.
+
 ## 0.3.1 (2026-12-31)
 
 - Published to PyPI as `sanctions-au`, as well as the Docker image, so an MCP client can run it with `uvx` and no Docker.
