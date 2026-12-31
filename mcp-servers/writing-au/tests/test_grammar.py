@@ -98,6 +98,26 @@ def test_phrase_word_boundary():
     assert "phrase" not in _rules(check_grammar("The stdinx variable is unrelated."))
 
 
+@pytest.mark.parametrize("text,suggestion", [
+    ("For all intensive purposes, it is done.", "all intents and purposes"), ("This is a case and point.", "a case in point"),
+    ("They are one in the same.", "one and the same"), ("A deep-seeded fear.", "deep-seated"), ("We must tow the line.", "toe the line"),
+    ("She towed the line.", "toed the line"), ("It peaked my interest.", "piqued my interest"),
+    ("We wait with baited breath.", "bated breath"), ("Baited breath.", "Bated breath"),
+    ("They rose the question.", "raised the question"), ("The holy grale.", "holy grail"), ("Now a days it rains.", "Nowadays"),
+])
+def test_common_wrong_phrases_are_flagged(text, suggestion):
+    assert [i["suggestion"] for i in _by_rule(check_grammar(text), "phrase")] == [suggestion]
+
+
+@pytest.mark.parametrize("text", [
+    "To all intents and purposes, it is done.", "Take this case and point out the error.", "They live one in the same street.",
+    "Her fear is deep-seated.", "We toe the line.", "They tow the boat.", "Interest peaked in May.", "The hook was baited.",
+    "It is now a day late.", "They raised the question.",
+])
+def test_phrases_that_only_look_wrong_are_not_flagged(text):
+    assert "phrase" not in _rules(check_grammar(text)), check_grammar(text)["issues"]
+
+
 @pytest.mark.parametrize("text", [
     "A unanimous vote.", "It passed by a unanimously agreed motion.", "Sign an MOU today.", "They signed an MOU and a contract.",
     "She is an SES officer.", "He runs an HIV clinic.", "Lodge an FOI request.", "Drive an SUV.", "Read a FAQ or an FAQ.",

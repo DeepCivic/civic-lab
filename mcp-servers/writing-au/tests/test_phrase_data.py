@@ -21,6 +21,16 @@ MOD_RS = """
     });
     add_many_to_many_mappings!(group, {
         "Tangent" => (&["a side tangent"], &["a tangent", "an aside"]),
+        "Grail" => (
+            &[
+                (
+                    &["holy grale",
+                      "holly grail"],
+                    &["holy grail"]
+                ),
+                // (&["left out"], &["on purpose"]),
+                (&["to fine a point"], &["too fine a point"], ),
+            ],
     });
 """
 COMMIT = "0" * 39 + "1"
@@ -35,7 +45,8 @@ def test_generator_extracts_orders_and_records_its_source(tmp_path):
     assert doc["schema"] == "writing-au/phrases@1" and doc["source"]["commit"] == COMMIT
     # single-spaced, lower-case keys, sorted; a phrase that only corrects to itself is dropped
     assert doc["phrases"] == {"a bridge to far": ["a bridge too far"], "a lot worst": ["a lot worse"],
-                              "a side tangent": ["a tangent", "an aside"]}
+                              "a side tangent": ["a tangent", "an aside"], "holly grail": ["holy grail"],
+                              "holy grale": ["holy grail"], "to fine a point": ["too fine a point"]}
     first = out.read_bytes()
     G.main([str(src), "--commit", COMMIT, "--out", str(out)])
     assert out.read_bytes() == first

@@ -21,8 +21,16 @@ A copy of the Apache License 2.0 is available at:
 
 ----
 
-This project also bundles the en_AU Hunspell dictionary; see
-src/writing_au/dictionaries/en_AU/LICENSE for its terms.
+This project also bundles two releases of the en_AU Hunspell dictionary, derived
+from SCOWL (https://wordlist.aspell.net), unmodified apart from their file names:
+
+  * src/writing_au/dictionaries/en_AU/ (release 2020.12.07)
+  * src/writing_au/dictionaries/en_AU-2026/ (release 2026.02.25, from
+    https://github.com/en-wl/wordlist/releases/tag/rel-2026.02.25,
+    hunspell-en_AU-2026.02.25.zip, sha256
+    f85471593b9744f64298c02d07fb62d58926bf81fb5e4552e2bac645bfa401e0)
+
+See the LICENSE file in each directory for its terms.
 
 ----
 

@@ -1,6 +1,6 @@
 [project]
 name = "writing-au"
-version = "0.1.1"
+version = "0.1.2"
 description = "MCP server providing deterministic Australian English writing checks: spelling, grammar, and reading level."
 readme = "README.md"
 license = "Apache-2.0"

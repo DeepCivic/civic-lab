@@ -1,0 +1,41 @@
+# Correct words that neither en_AU dictionary has. Kept by hand; one or more words to a line.
+# A lower-case word is accepted in any case. A word with a capital is accepted only with it, so "yass" is still flagged.
+# Leave out abbreviations in capitals and names like AusTender: spelling.py recognises those by their shape.
+
+# Government, law and business
+wellbeing onboarding offboarding timeframe timeframes lifecycle lifecycles webpage webpages recordkeeping
+procurements tenderers approver approvers untrusted assessable disallowance disallowable
+subclause subclauses subparagraphs judgment judgments acknowledgment acknowledgments
+cryptographic cryptographically mitigations chatbot chatbots fintech fintechs medtech agritech telehealth
+upskill upskills upskilled upskilling reskill reskilling prefill prefills prefilled prefilling
+geospatial biosecurity microgrid microgrids electrolyser electrolysers decarbonise decarbonised decarbonising decarbonisation
+stocktake stocktakes traineeship traineeships taskforce taskforces microcredential microcredentials
+accreditations accountabilities corrigendum novate novated novation subrogation underperformance multifunction
+unencrypted agentic Wi-Fi
+Pty Cth Subdiv Hansard Monash
+
+# -ise spellings of words the 2026 dictionary has only with -ize
+customisable delegitimise infantilise racialised reenergise strategise weaponisation
+
+# Agencies and companies
+Centrelink Comcare Comcover Austrade AUSTRAC Austrac Ausgrid Medibank Bupa
+Telstra Optus Westpac Macquarie Woolworths Coles Aldi Bunnings
+
+# Places
+Armadale Ayr Bamaga Bankstown Barossa Bega Belconnen Blacktown Bondi Bourke Caboolture Campbelltown Cessnock
+Charleville Cloncurry Coburg Cooktown Coolangatta Cooma Cronulla Dandenong Footscray Frankston Fremantle Fyshwick
+Gambier Gippsland Gladesville Gosford Gungahlin Hedland Hervey Hornsby Hurstville Illawarra Indooroopilly Ingham
+Innisfail Isa Jindabyne Joondalup Kakadu Katoomba Kosciuszko Kununurra Longreach Mallee Mandurah Maroochydore Moree
+Mosman Murrumbateman Nhulunbuy Noosa Parramatta Penrith Pilbara Riverina Rockingham Ryde Tennant Thredbo Toorak
+Toowong Tuggeranong Tully Uluru Weipa Wimmera Winton Woden Woolloomooloo Woolloongabba Wyong Yarra Yass
+
+# First Nations peoples, places and words
+Arrernte Boorloo Bundjalung Darug Dharawal Dharug Gadigal Gamilaroi Kamilaroi Kaurna Koori Koorie Mabo Makarrata
+Meanjin Murri Naarm Ngambri Ngunnawal Nipaluna Noongar Nyoongar Palawa Pitjantjatjara Wiradjuri Wurundjeri
+Yankunytjatjara Yolngu Yorta
+coolamon coolamons
+
+# Everyday words, plants and animals
+daggy kindy tradie tradies firie firies
+bandicoot bandicoots bilby bilbies goanna goannas jarrah karri macropod macropods numbat numbats potoroo potoroos
+quokka quokkas saltbush spinifex taipan taipans

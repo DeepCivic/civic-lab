@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.1.2 (2027-01-01)
+
+- **Far fewer correct words are flagged as misspellings.** On 293,000 words sampled at random from Australian court decisions and
+  legislation, flagged words fell from 7,672 to 4,374, and most of those left are names of people. On 345,000 words of government
+  guidance and legislation, some of which the new word list was drawn from, they fell from 8,154 to 960.
+  - A word is right if either of two en_AU releases has it. The February 2026 release is added beside the December 2020 one.
+    It brings about 1,000 newer words, such as "lockdown" and "endnote". It doesn't replace the older one because it drops
+    about 200, including "among", "enquiry" and "percent".
+  - A new list, `australian_words.txt`, holds words both lack, such as "wellbeing", "onboarding", "Centrelink", "Parramatta"
+    and "Gadigal".
+  - Abbreviations ("GST", "SMEs"), names with a capital inside ("AusTender"), web and email addresses and file names are
+    skipped, and "pre-approved" is right because "approved" is. The cost is that a short misspelling in capitals, such as
+    "TEH", is caught only in a line that is all capitals.
+- **More American spellings are named as such**, with the Australian one suggested: "customizable", "strategize",
+  "sanitization" and others were only called misspellings.
+- **Suggestions include the new list's words**, so "welbeing" suggests "wellbeing".
+- **More wrong phrases are caught.** 26 of Harper's were skipped because of how its source lays them out, such as "holy grale"
+  and "rose the question"; `phrases.json` now has 597, from Harper at commit `3465f30403d03c0a9d03c0e9182ba64edeae654d`.
+  Seven common ones it lacks are added: "all intensive purposes", "a case and point", "one in the same", "deep-seeded", "tow the
+  line", "peaked my interest" and "baited breath". Harper's "now a day" is not used, because "it is now a day late" is correct.
+- **Long documents are faster.** Suggestions for a word are worked out once, not each time it appears. A run of more than
+  40 letters gets none.
+
 ## 0.1.1 (2027-01-01)
 
 - **Correct Australian words are no longer called American.** `check`, `draft` and `curb` are never flagged. `license`,

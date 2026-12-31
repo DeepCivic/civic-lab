@@ -26,16 +26,17 @@ def _norm(s: str) -> str:
 
 
 def extract(src: str) -> dict[str, list[str]]:
+    src = re.sub(r"^\s*//.*$", "", src, flags=re.M)  # a comment may quote phrases left out on purpose
     one_start = src.index("add_1_to_1_mappings!(group")
     many_start = src.index("add_many_to_many_mappings!(group")
     phrases: dict[str, list[str]] = {}
 
-    for bad, good in re.findall(r'\(\s*"([^"]+)",\s*"([^"]+)"\s*\)', src[one_start:many_start]):
+    for bad, good in re.findall(r'\(\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,?\s*\)', src[one_start:many_start]):
         phrases.setdefault(_norm(bad), [])
         if good not in phrases[_norm(bad)]:
             phrases[_norm(bad)].append(good)
 
-    for badg, goodg in re.findall(r'\(&\[([^\]]*)\],\s*&\[([^\]]*)\]\)', src[many_start:], re.S):
+    for badg, goodg in re.findall(r'\(\s*&\[([^\]]*)\]\s*,\s*&\[([^\]]*)\]\s*,?\s*\)', src[many_start:], re.S):
         bads = re.findall(r'"([^"]+)"', badg)
         goods = re.findall(r'"([^"]+)"', goodg)
         for b in bads:

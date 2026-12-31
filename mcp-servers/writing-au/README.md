@@ -12,7 +12,7 @@ checks for Australian English writing:
 
 All checks are deterministic and run fully offline — the same input always
 produces the same output, with no network calls or LLM inference. Everything
-they read ships in the package: the en_AU dictionary, the phrase corrections
+they read ships in the package: the en_AU dictionaries, the phrase corrections
 (`src/writing_au/data/phrases.json`) and the CMU Pronouncing Dictionary that the
 reading level counts syllables with (`src/writing_au/data/nltk_data/`, which
 textstat would otherwise download on first use).
@@ -21,18 +21,25 @@ textstat would otherwise download on first use).
 
 ## How it works
 
-- **Spelling** — the bundled [en_AU Hunspell dictionary](https://github.com/DeepCivic/civic-lab/tree/main/mcp-servers/writing-au/src/writing_au/dictionaries/en_AU)
-  (~50k entries) is the source of truth, read with the pure-Python
-  [`spylls`](https://github.com/zverok/spylls) engine. American spellings are
+- **Spelling** — a word is right if either of two bundled releases of the
+  [en_AU Hunspell dictionary](https://github.com/DeepCivic/civic-lab/tree/main/mcp-servers/writing-au/src/writing_au/dictionaries)
+  has it (2020 and 2026, ~50k entries each), read with the pure-Python
+  [`spylls`](https://github.com/zverok/spylls) engine, or if it is in a short
+  [list of Australian words and names](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/writing-au/src/writing_au/australian_words.txt)
+  they lack, such as `wellbeing` and `Centrelink`. American spellings are
   labelled `americanism` (via a curated map + `-ize`/`-yze` suffix rules, each
   verified against the dictionary); other unknown words are labelled
   `misspelling`. Both come with suggestions. Words that are correct in Australia
   for one meaning (`license`, `practice`, `meter`, `tire`) are flagged only where
   the words before them show the American use; `check`, `draft` and `curb` never are.
+  Skipped by their shape: abbreviations of two to six capitals (`GST`, `SMEs`),
+  names with a capital inside (`AusTender`), web and email addresses, and file names.
+  So a short misspelling in capitals, such as `TEH`, is caught only in a line that is
+  all capitals. Names of people and less common places are still flagged.
 - **Grammar** — three layers: (1) 500+ curated phrase corrections (idioms,
   eggcorns, usage errors) and (2) dialect-aware `a`/`an` detection, both ported
   from [Harper](https://github.com/Automattic/harper) (Apache-2.0; see
-  [NOTICE](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/writing-au/NOTICE)), plus (3) high-precision mechanical rules for repeated words,
+  [NOTICE](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/writing-au/NOTICE)) with a few common phrases it lacks, plus (3) high-precision mechanical rules for repeated words,
   spacing, punctuation, capitalisation and `could of` → `could have`. It is
   rule/data-driven, not a statistical parser.
 - **Reading level** — [`textstat`](https://github.com/textstat/textstat)
@@ -78,8 +85,8 @@ Each release publishes `ghcr.io/deepcivic/writing-au:<version>` for
 linux/amd64 and linux/arm64. It needs no network and no volume.
 
 ```bash
-docker run -i --rm ghcr.io/deepcivic/writing-au:0.1.1                 # stdio
-docker run --rm -p 8000:8000 ghcr.io/deepcivic/writing-au:0.1.1 --http  # HTTP on /mcp
+docker run -i --rm ghcr.io/deepcivic/writing-au:0.1.2                 # stdio
+docker run --rm -p 8000:8000 ghcr.io/deepcivic/writing-au:0.1.2 --http  # HTTP on /mcp
 ```
 
 For a host that starts the image without arguments or environment, build it
@@ -131,7 +138,7 @@ uv run --no-sync python -m pytest -q
 This MCP server is part of [civic-lab](https://github.com/DeepCivic/civic-lab) and is licensed under the
 [Apache License 2.0](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/writing-au/LICENSE). It bundles and ports third-party work under permissive
 terms — see [NOTICE](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/writing-au/NOTICE) for the Harper attribution. The bundled en_AU
-dictionary is distributed under its original SCOWL-derived permissive terms;
-see [LICENSE](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/writing-au/src/writing_au/dictionaries/en_AU/LICENSE).
+dictionaries are distributed under their original SCOWL-derived permissive terms;
+see the LICENSE beside [each of them](https://github.com/DeepCivic/civic-lab/tree/main/mcp-servers/writing-au/src/writing_au/dictionaries).
 
 <!-- The MCP Registry reads this line on PyPI to check who owns the package. mcp-name: io.github.DeepCivic/writing-au -->

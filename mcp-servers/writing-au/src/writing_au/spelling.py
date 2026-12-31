@@ -6,22 +6,29 @@ Two kinds of issue are reported:
     equivalent (color -> colour, organize -> organise). These are detected with
     a curated map plus reliable suffix rules, each verified against the en_AU
     Hunspell dictionary so we never suggest a non-word.
-  * ``misspelling`` - a word not found in the en_AU dictionary. Suggestions come
-    from Hunspell.
+  * ``misspelling`` - a word in neither en_AU dictionary nor
+    ``australian_words.txt``. Suggestions come from Hunspell and that list.
 
-The en_AU Hunspell dictionary (bundled under ``dictionaries/en_AU``) is the
-source of truth, so spelling decisions are deterministic and offline.
+Two releases of the en_AU Hunspell dictionary are bundled, and a word is right if
+either has it. The 2026 release adds about 1,000 newer words (lockdown, endnote)
+but drops about 200 good ones (among, enquiry, percent), so neither will do alone.
+Spelling decisions are deterministic and offline.
 """
 
 from __future__ import annotations
 
 import re
+from difflib import get_close_matches
 from functools import lru_cache
 from pathlib import Path
 
 from spylls.hunspell import Dictionary
 
-_DICT_PATH = Path(__file__).parent / "dictionaries" / "en_AU" / "index"
+from .grammar import _JOINED_RE
+
+_HERE = Path(__file__).parent
+# The 2020 release first: suggestions come from it.
+_DICT_PATHS = (_HERE / "dictionaries" / "en_AU" / "index", _HERE / "dictionaries" / "en_AU-2026" / "index")
 
 # Common American spellings with no simple suffix rule -> Australian form.
 _AMERICANISMS = {
@@ -73,15 +80,62 @@ _IN_CONTEXT = {word: (re.compile(before + r"\s+$", re.IGNORECASE if ignore_case 
 
 _WORD_RE = re.compile(r"[A-Za-z]+(?:['’-][A-Za-z]+)*")
 
+# GST, NSW, SMEs. Longer runs of capitals are still looked up, since they are more often a word in capitals.
+_ABBREVIATION_RE = re.compile(r"[A-Z]{2,6}s?")
+# AusTender, macOS, eInvoicing: a capital after a small letter is a coined name.
+_COINED_NAME_RE = re.compile(r"[a-z][A-Z]")
+# Right before a hyphen, though not words alone: "pre-approved", "de-identify".
+_PREFIXES = {"anti", "bi", "co", "de", "inter", "intra", "micro", "mid", "multi", "non", "post", "pre", "re", "semi", "sub"}
+
 
 @lru_cache(maxsize=1)
-def _dictionary() -> Dictionary:
-    return Dictionary.from_files(str(_DICT_PATH))
+def _dictionaries() -> tuple[Dictionary, ...]:
+    return tuple(Dictionary.from_files(str(p)) for p in _DICT_PATHS)
+
+
+@lru_cache(maxsize=1)
+def _australian_words() -> frozenset[str]:
+    lines = (_HERE / "australian_words.txt").read_text(encoding="utf-8").splitlines()
+    return frozenset(w for line in lines if not line.startswith("#") for w in line.split())
 
 
 def _in_dict(word: str) -> bool:
-    d = _dictionary()
-    return bool(d.lookup(word) or d.lookup(word.lower()) or d.lookup(word.capitalize()))
+    forms = (word, word.lower(), word.capitalize())
+    if any(d.lookup(f) for d in _dictionaries() for f in forms):
+        return True
+    # Not capitalize(): a name in this list is right only with its capital.
+    return any(f in _australian_words() for f in (word, word.lower())) or (word.isupper() and word.capitalize() in _australian_words())
+
+
+@lru_cache(maxsize=4096)
+def _suggestions(word: str) -> tuple[str, ...]:
+    """Slow, so kept for a word that comes up again, and not tried for a run of letters longer than any real word."""
+    if len(word) > 40:
+        return ()
+    # Hunspell doesn't know the list's words, so "welbeing" would get only "welling". Sorted, so ties always fall the same way.
+    close = get_close_matches(word, sorted(_australian_words()), n=2, cutoff=0.88)
+    return tuple(dict.fromkeys([*close, *_dictionaries()[0].suggest(word)]))[:5]
+
+
+def _heading_words(text: str) -> set[int]:
+    """The offset of each word in a line of three or more words all in capitals, where GST and TEH look alike."""
+    offsets: set[int] = set()
+    for line in re.finditer(r"[^\n]+", text):
+        if line.group().isupper():
+            words = [m.start() for m in _WORD_RE.finditer(text, line.start(), line.end())]
+            offsets.update(words if len(words) >= 3 else ())
+    return offsets
+
+
+def _is_right(word: str, heading: bool) -> bool:
+    if _in_dict(word):
+        return True
+    if len(word) > 2 and word[-2] in "'’" and word[-1] in "sS":  # Centrelink's
+        return _is_right(word[:-2], heading)
+    if "-" in word:
+        *first, last = word.split("-")
+        return all(p.lower() in _PREFIXES or _is_right(p, heading) for p in first) and _is_right(last, heading)
+    return bool(_COINED_NAME_RE.search(word) or (not heading and _ABBREVIATION_RE.fullmatch(word)))
 
 
 def _americanism_suggestion(word: str, before: str = "") -> str | None:
@@ -100,7 +154,7 @@ def _americanism_suggestion(word: str, before: str = "") -> str | None:
 
     # Suffix rules: organize->organise, analyze->analyse, and inflections.
     suffix_rules = (
-        ("ization", "isation"), ("izations", "isations"),
+        ("ization", "isation"), ("izations", "isations"), ("izable", "isable"),
         ("ize", "ise"), ("izes", "ises"), ("ized", "ised"),
         ("izing", "ising"), ("izer", "iser"), ("izers", "isers"),
         ("yze", "yse"), ("yzes", "yses"), ("yzed", "ysed"), ("yzing", "ysing"),
@@ -129,10 +183,11 @@ def check_spelling(text: str) -> dict:
     """
     text = text or ""
     issues = []
-    for match in _WORD_RE.finditer(text):
+    # Web addresses, email addresses and file names are not words. Blanked, so every offset stays the same.
+    words_only = _JOINED_RE.sub(lambda m: " " * len(m.group()), text)
+    headings = _heading_words(text)
+    for match in _WORD_RE.finditer(words_only):
         word = match.group()
-        if any(ch.isdigit() for ch in word):
-            continue
         # Checked here because the dictionary lacks "Labor" and "prized", so they would come back as misspellings.
         if word in _NAMES or word.lower() in _NOT_IZE_VERBS:
             continue
@@ -148,15 +203,14 @@ def check_spelling(text: str) -> dict:
             })
             continue
 
-        if _in_dict(word):
+        if _is_right(word, match.start() in headings):
             continue
 
-        suggestions = list(_dictionary().suggest(word))[:5]
         issues.append({
             "word": word,
             "offset": match.start(),
             "category": "misspelling",
-            "suggestions": suggestions,
+            "suggestions": list(_suggestions(word)),
             "message": f"'{word}' is not in the Australian English dictionary.",
         })
 

@@ -28,8 +28,9 @@ def check_spelling(text: str) -> dict[str, Any]:
     """Check text against Australian English spelling.
 
     Flags American spellings (e.g. color -> colour) as 'americanism' and words
-    absent from the Australian English dictionary as 'misspelling', with
-    suggested corrections for each.
+    absent from the Australian English dictionaries as 'misspelling', with
+    suggested corrections for each. Abbreviations (GST), coined names (AusTender)
+    and web addresses are skipped.
     """
     return _check_spelling(text)
 

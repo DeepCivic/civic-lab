@@ -4,7 +4,7 @@
  "source": {
   "repo": "https://github.com/Automattic/harper",
   "path": "harper-core/src/linting/phrase_set_corrections/mod.rs",
-  "commit": "9ddf6b5b6d3306399bec26c6e2e4beedb6563998",
+  "commit": "3465f30403d03c0a9d03c0e9182ba64edeae654d",
   "licence": "Apache-2.0"
  },
  "phrases": {
@@ -66,11 +66,20 @@
   "arise the question": [
    "raise the question"
   ],
+  "arised the question": [
+   "raised the question"
+  ],
+  "arisen the question": [
+   "raised the question"
+  ],
   "arises the question": [
    "raises the question"
   ],
   "arising the question": [
    "raising the question"
+  ],
+  "arose the question": [
+   "raised the question"
   ],
   "assume responsibility of": [
    "assume responsibility for"
@@ -897,17 +906,41 @@
   "hitting the nail in the head": [
    "hitting the nail on the head"
   ],
+  "holey grail": [
+   "holy grail"
+  ],
+  "holey grails": [
+   "holy grails"
+  ],
   "holey war": [
    "holy war"
   ],
   "holey wars": [
    "holy wars"
   ],
+  "holly grail": [
+   "holy grail"
+  ],
+  "holly grails": [
+   "holy grails"
+  ],
+  "holly grale": [
+   "holy grail"
+  ],
+  "holly grales": [
+   "holy grails"
+  ],
   "holly war": [
    "holy war"
   ],
   "holly wars": [
    "holy wars"
+  ],
+  "holy grale": [
+   "holy grail"
+  ],
+  "holy grales": [
+   "holy grails"
   ],
   "hone in on": [
    "home in on"
@@ -1280,6 +1313,39 @@
   "notifs": [
    "notifications"
   ],
+  "now a day": [
+   "nowadays"
+  ],
+  "now a day's": [
+   "nowadays"
+  ],
+  "now a days": [
+   "nowadays"
+  ],
+  "now aday": [
+   "nowadays"
+  ],
+  "now aday's": [
+   "nowadays"
+  ],
+  "now adays": [
+   "nowadays"
+  ],
+  "now-a-day": [
+   "nowadays"
+  ],
+  "now-a-days": [
+   "nowadays"
+  ],
+  "now-adays": [
+   "nowadays"
+  ],
+  "nowa days": [
+   "nowadays"
+  ],
+  "nowaday": [
+   "nowadays"
+  ],
   "objective pronoun": [
    "object pronoun"
   ],
@@ -1386,6 +1452,9 @@
   "ptrs": [
    "pointers"
   ],
+  "put to fine a point": [
+   "put too fine a point"
+  ],
   "reversed engineer": [
    "reverse engineered",
    "reverse engineer"
@@ -1415,11 +1484,20 @@
   "rise the question": [
    "raise the question"
   ],
+  "rised the question": [
+   "raised the question"
+  ],
+  "risen the question": [
+   "raised the question"
+  ],
   "rises the question": [
    "raises the question"
   ],
   "rising the question": [
    "raising the question"
+  ],
+  "rose the question": [
+   "raised the question"
   ],
   "seam to be": [
    "seem to be"

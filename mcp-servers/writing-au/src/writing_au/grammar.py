@@ -3,7 +3,8 @@
 Three layers, all deterministic:
 
   * Phrase corrections - 500+ curated non-standard phrases (idioms, eggcorns,
-    usage errors) ported from Harper's ``phrase_set_corrections`` rule set.
+    usage errors) ported from Harper's ``phrase_set_corrections`` rule set,
+    and a few common ones it lacks.
   * Indefinite article - dialect-aware "a"/"an" detection ported from Harper
     (handles initialisms, acronyms, and Australian pronunciation).
   * Mechanical rules - high-precision regex checks for repeated words, spacing,
@@ -29,13 +30,27 @@ _DIALECT = "australian"
 
 # One alternation over all bad phrases, longest first so the most specific
 # phrase wins at any given position.
-_PHRASE_KEYS = sorted(PHRASE_CORRECTIONS, key=len, reverse=True)
+# "Now a day" is left out: "it is now a day late" is correct.
+_PHRASE_KEYS = sorted(PHRASE_CORRECTIONS.keys() - {"now a day"}, key=lambda k: (-len(k), k))
 _PHRASE_RE = re.compile(
     r"(?<![A-Za-z])(?:"
     + "|".join(r"\s+".join(re.escape(tok) for tok in key.split(" ")) for key in _PHRASE_KEYS)
     + r")(?![A-Za-z])",
     flags=re.IGNORECASE,
 )
+
+# Common mistakes Harper's set lacks. Each pattern takes in enough of the words around it to leave correct uses alone:
+# "in this case and point out", "one in the same street", "interest peaked in May".
+_POSSESSIVE = r"(?:my|your|our|their|his|her|its|\w+['’]s)"
+_MORE_PHRASES = [(re.compile(rf"(?<![A-Za-z])(?:{pattern})(?![A-Za-z])", re.IGNORECASE), right) for pattern, right in (
+    (r"all\s+intensive\s+purposes", "all intents and purposes"),
+    (r"a\s+case\s+and\s+point", "a case in point"),
+    (r"one\s+in\s+the\s+same(?=\s*(?:[.,;:!?)]|$))", "one and the same"),
+    (r"deep[\s-]seeded", "deep-seated"),
+    (r"tow(?P<end>s|ed|ing)?\s+the\s+line", r"toe\g<end> the line"),
+    (rf"peaked\s+(?P<whose>{_POSSESSIVE})\s+(?P<what>interest|curiosity)", r"piqued \g<whose> \g<what>"),
+    (r"baited\s+breath", "bated breath"),
+)]
 
 
 # Text where punctuation joins the parts and takes no space: "www.abs.gov.au", "a.b@c.gov.au", "report.pdf", "e.g.",
@@ -94,6 +109,14 @@ def _phrase_corrections(issues, text):
         _add(issues, text, "phrase",
              f"Consider '{primary}' instead of '{matched}'.{alts}",
              m.start(), m.end(), suggestion=primary)
+
+
+def _more_phrases(issues, text):
+    for pattern, right in _MORE_PHRASES:
+        for m in pattern.finditer(text):
+            fixed = m.expand(right).replace("toeed", "toed")
+            fixed = _match_case(m.group(), fixed)
+            _add(issues, text, "phrase", f"Consider '{fixed}' instead of '{m.group()}'.", m.start(), m.end(), suggestion=fixed)
 
 
 def _joined_spans(text: str) -> list[tuple[int, int]]:
@@ -173,6 +196,7 @@ def check_grammar(text: str) -> dict:
     text = text or ""
     issues = []
     _phrase_corrections(issues, text)
+    _more_phrases(issues, text)
     joined = _joined_spans(text)
     _indefinite_article(issues, text, joined)
     _mechanical(issues, text, joined)

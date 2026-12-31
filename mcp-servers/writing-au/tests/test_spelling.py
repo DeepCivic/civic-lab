@@ -66,3 +66,52 @@ def test_words_that_are_right_in_australia_are_not_flagged(text):
 ])
 def test_american_uses_are_still_flagged(text, word, australian):
     assert _words(check_spelling(text))[word]["suggestions"] == [australian]
+
+
+@pytest.mark.parametrize("text", [
+    # abbreviations and coined names, by their shape
+    "The GST applies in NSW.", "Two SMEs and the ATO's advice.", "GST", "Search AusTender and GrantConnect on macOS.",
+    # words from each dictionary release alone, and from neither
+    "It is among the enquiries.", "A lockdown and an endnote.", "Staff wellbeing and onboarding.", "The Centrelink office in Parramatta.",
+    "Centrelink's timeframe.", "The CENTRELINK office.", "The tenderers read the subclause.", "Gadigal and Wurundjeri Country.",
+    # a prefix or a known part on each side of a hyphen
+    "A pre-approved, de-identified and ASD-approved list.",
+    "See https://www.abs.gov.au/xyzzy or email jqx@agency.gov.au about plugh.pdf now.",
+])
+def test_correct_words_the_dictionary_lacks_are_not_flagged(text):
+    assert check_spelling(text)["ok"], check_spelling(text)["issues"]
+
+
+@pytest.mark.parametrize("text,word", [
+    ("Staff welbeing matters.", "welbeing"), ("The Centerlink office.", "Centerlink"), ("Within this timefame.", "timefame"),
+    ("Please re-cieve it.", "re-cieve"), ("A pre-aproved list.", "pre-aproved"), ("The ofice's door.", "ofice's"),
+    # a name is right only with its capital, and capitals excuse neither a long word nor one in a heading
+    ("The yass went by.", "yass"), ("Do not RECIEVE it.", "RECIEVE"), ("READ TEH RULES", "TEH"), ("Teh rules.", "Teh"),
+    ("See www.abs.gov.au to recieve it.", "recieve"),
+])
+def test_misspellings_like_them_are_still_flagged(text, word):
+    assert [(i["word"], i["offset"]) for i in check_spelling(text)["issues"]] == [(word, text.index(word))]
+
+
+@pytest.mark.parametrize("word,australian", [
+    ("strategize", "strategise"), ("customizable", "customisable"), ("weaponization", "weaponisation"), ("infantilize", "infantilise"),
+])
+def test_an_ize_word_only_the_newer_dictionary_has_is_still_american(word, australian):
+    assert _words(check_spelling(f"We {word} it."))[word]["suggestions"] == [australian]
+
+
+def test_the_word_list_holds_only_words_the_dictionaries_lack():
+    from writing_au import spelling as S
+    words = [w for line in (S._HERE / "australian_words.txt").read_text(encoding="utf-8").splitlines() if not line.startswith("#")
+             for w in line.split()]
+    assert len(words) == len(set(words))
+    assert [w for w in words if any(d.lookup(w) for d in S._dictionaries())] == []
+
+
+@pytest.mark.parametrize("wrong,right", [("welbeing", "wellbeing"), ("Centerlink", "Centrelink"), ("Paramatta", "Parramatta"), ("timefame", "timeframe")])
+def test_the_word_list_is_suggested_from(wrong, right):
+    assert _words(check_spelling(f"The {wrong} here."))[wrong]["suggestions"][0] == right
+
+
+def test_a_dictionary_suggestion_is_not_displaced():
+    assert _words(check_spelling("I recieve mail."))["recieve"]["suggestions"][0] == "receive"
