@@ -10,20 +10,25 @@ taken from the following, used under their terms:
 
 * Australian Government Information Security Manual (December 2026), as the OSCAL catalog and baseline profiles
   v2026.12.18 published by the Australian Signals Directorate (https://github.com/AustralianCyberSecurityCentre/ism-oscal):
-  control statements, revisions, update months, classification applicability and Essential Eight maturity-level tags,
-  reproduced verbatim. (c) Commonwealth of Australia (Australian Signals Directorate), Creative Commons Attribution 4.0
+  control statements, revisions, update months, classification applicability and, from v2026.09.4, Essential Eight
+  maturity-level tags, reproduced verbatim. (c) Commonwealth of Australia (Australian Signals Directorate), Creative Commons Attribution 4.0
   International.
 
 * ASD Essentials (enterprise IT) actions, principles and domains, and the action-to-control cross-references derived
   from ASD's assessment workbook, from which short anchored quotations are also taken; and short anchored quotations
-  from three ASD publications: Engaging with artificial intelligence (January 2024), Implementing multi-factor
-  authentication (November 2023) and Hardening Microsoft Windows 10 workstations (September 2025). (c) Commonwealth of
-  Australia (Australian Signals Directorate), Creative Commons Attribution 4.0 International.
+  from four ASD publications: Engaging with artificial intelligence (January 2024), Careful adoption of agentic AI
+  services (May 2026), Hardening Microsoft Windows 10 workstations (September 2025) and Hardening Microsoft Windows 11
+  workstations (September 2025). (c) Commonwealth of Australia (Australian Signals Directorate), Creative Commons
+  Attribution 4.0 International.
+
+* 2026 Minimum Elements for a Software Bill of Materials (SBOM), by the United States Cybersecurity and Infrastructure
+  Security Agency (CISA) with partner agencies including the Australian Signals Directorate: two short quotations, taken
+  from the copy published on cyber.gov.au.
 
 * Protective Security Policy Framework Release 2026 and Direction 002-2026 (Department of Home Affairs): obligations are
   paraphrased, with a small number of short verbatim quotations. Creative Commons Attribution 3.0 Australia.
 
-* NIST SP 800-161 Rev. 1 Update 1 and SP 800-45 Version 2: short quotations. Works of the United States Government, not
+* NIST SP 800-45 Version 2: a short quotation. A work of the United States Government, not
   subject to copyright in the United States.
 
 * OWASP (ASVS, Top 10, Proactive Controls, GenAI Security Project): identified by name and link only. OWASP material is

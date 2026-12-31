@@ -369,6 +369,15 @@ def track_ci() -> dict:
 
 
 # ---- status ------------------------------------------------------------------------------------------------------------------
+def _e8_limit(k: Any) -> list[str]:
+    """Said only while it is true: ASD can publish a release with no Essential Eight mapping, and the levels bundled are
+    then an earlier release's. Without this, a new control with no level reads as outside the Essential Eight."""
+    use = next(s["use"] for s in k.sources() if s["id"] == "e8")
+    if "published none" not in use:
+        return []
+    return [f"Essential Eight levels: {use}. A control added since carries none, whether or not it bears on a strategy."]
+
+
 @mcp.tool()
 @anticipated
 def kb_status() -> dict:
@@ -379,7 +388,8 @@ def kb_status() -> dict:
                        "heuristics": len(k.heuristics), "preconditions": len(k.preconditions), "obligations": len(k.obligations), "essentials_actions": len(k.essentials),
                        "guidance_quotations": sum(len(e.get("guidance", [])) for e in k.rules + k.heuristics)},
             "baseline_check": k.data["baseline_check"], "levels": _rv.LEVEL_MEANING, "phases": k.phases, "sources": k.sources(),
-            "limits": ["Static analysis of one directory; absence findings are not proof of absence.",
+            "limits": [*_e8_limit(k),
+                       "Static analysis of one directory; absence findings are not proof of absence.",
                        "PSPF requirement numbers are given only where the source states them unambiguously (0098); other obligations cite the section.",
                        "Guidance quotations are selected by relevance and checked for anchoring; they are not curated control by control.",
                        "Essential Eight strategy names are carried on rules where authored; the OSCAL data gives maturity level, not strategy.",

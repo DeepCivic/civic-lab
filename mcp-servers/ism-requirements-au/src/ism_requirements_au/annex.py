@@ -10,9 +10,9 @@ from . import track as T
 from .kb import KB, classification_tag, manifest_e8_target
 
 TEMPLATE = {
-    "name": "System security plan annex template", "version": "September 2026",
-    "url": "https://www.cyber.gov.au/sites/default/files/2026-08/System%20security%20plan%20annex%20template%20%28September%202026%29.xlsx",
-    "controls_sheet_columns": ["Guideline", "Section", "Topic", "Identifier", "Revision", "Updated", "NC", "OS", "P", "S", "TS", "ML1", "ML2", "ML3",
+    "name": "System security plan annex template", "version": "December 2026",
+    "url": "https://www.cyber.gov.au/sites/default/files/2026-11/System%20security%20plan%20annex%20template%20%28December%202026%29.xlsx",
+    "controls_sheet_columns": ["Guideline", "Section", "Topic", "Identifier", "Revision", "Updated", "NC", "OS", "P", "S", "TS",
                                "Description", "Responsibility", "Implementation Status", "Implementation Source", "Assessment Outcome", "Assessment Comments"],
     "principles_sheet_columns": ["Function", "Identifier", "Topic", "Description", "Responsibility", "Implementation Status", "Implementation Source",
                                  "Assessment Outcome", "Assessment Comments"],

@@ -97,7 +97,7 @@ def test_gaps_and_impact():
 
 def test_annex_schema_and_draft():
     s = A.schema()
-    assert len(s["controls_sheet_columns"]) == 20 and "Not Assessed" in s["value_lists"]["Assessment Outcome"]
+    assert len(s["controls_sheet_columns"]) == 17 and "Not Assessed" in s["value_lists"]["Assessment Outcome"]
     m = {"scope": {"classification": "PROTECTED", "e8_target": "ML2"}, "controls": [
         good_entry("ISM-2154", responsibility="System Owner", source="Self-Implemented"),
         good_entry("ISM-0400", status="partial", note="staging not yet separate"),

@@ -10,7 +10,7 @@ advice: only an assessor sets an assessment outcome, and this server never propo
 
 - **Offline and read-only.** The knowledge base ships in the package. No network, no model calls, no writes: the agent
   writes any file from the tool output.
-- **Verbatim.** Control text is copied from ASD's OSCAL catalog (v2026.09.4). Every quotation is anchored to its source
+- **Verbatim.** Control text is copied from ASD's OSCAL catalog (v2026.12.18). Every quotation is anchored to its source
   passage by hash and offsets, and the build fails if one does not match.
 - **Honest about evidence.** Each finding carries a mapping *fidelity*. Only `direct` mappings are described as enforced
   by a mechanism. Absence findings say "not found here", not "not done".
@@ -43,7 +43,7 @@ Abridged output for the deliberately bad project the tests build (`tests/conftes
 Commonwealth entity at PROTECTED in the implement step:
 
 ```text
-ISM 2026.09 review of /work (PROTECTED, phase implement)
+ISM 2026.12 review of /work (PROTECTED, phase implement)
 levels: blocker=4, gap=32, plan=7, info=1
 [BLOCKER] PRE-IRP                (repository)
     Cyber security incident response plan not found: ... it may be held elsewhere.
@@ -69,7 +69,8 @@ control, the evidence, guidance and what would settle it.
 
 ## Quick start
 
-You need [uv](https://docs.astral.sh/uv/). `uvx` fetches and runs the server; there is no install step.
+You need [uv](https://docs.astral.sh/uv/). `uvx` fetches the server from
+[PyPI](https://pypi.org/project/ism-requirements-au/) and runs it; there is no install step.
 
 **Claude Desktop / Claude Code** (`mcpServers`):
 
@@ -78,8 +79,7 @@ You need [uv](https://docs.astral.sh/uv/). `uvx` fetches and runs the server; th
   "mcpServers": {
     "ism": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/DeepCivic/civic-lab#subdirectory=mcp-servers/ism-requirements-au",
-               "ism-requirements-au"]
+      "args": ["ism-requirements-au"]
     }
   }
 }
@@ -116,8 +116,7 @@ docker run --rm -v "$PWD":/work:ro ghcr.io/deepcivic/ism-requirements-au \
 docker run --rm -v "$PWD":/work:ro ghcr.io/deepcivic/ism-requirements-au verify /work
 ```
 
-The image is published when a release is tagged. Until then, build it locally with
-`docker build -t ism-requirements-au .`.
+Each release also has its own image tag. To build the image yourself, run `docker build -t ism-requirements-au .`.
 
 ## Configuration
 
@@ -129,6 +128,8 @@ The server is isolated by default. It reads only the paths you give it, makes no
 | `serve --http [--host H --port P]` | Streamable HTTP at `/mcp`. `HOST` and `PORT` set the defaults. Refuses to start without roots, because it reads files for remote clients. |
 
 ## Command line and CI
+
+With `uvx`, put `uvx` in front of each command.
 
 ```sh
 ism-requirements-au review path/to/repo --entity-type non_corporate_commonwealth --classification PROTECTED
@@ -170,7 +171,7 @@ When a team wants deterministic evidence, the agent writes a manifest from `trac
 
 ```yaml
 # .ism/controls.yaml
-ism_release: "2026.09"
+ism_release: "2026.12"
 scope: {classification: PROTECTED, e8_target: ML2, essentials_domains: [Identity services], essentials_domains_source: user}
 controls:
   - id: ISM-2154            # Software artefact dependencies are pinned to approved versions in source code.
@@ -180,7 +181,7 @@ controls:
     fidelity: direct        # direct | partial | supporting
     mechanism: {kind: ci, ref: .github/workflows/deps.yml}
     evidence: [requirements.lock, .github/workflows/deps.yml]
-    reviewed_against: "2026.09"
+    reviewed_against: "2026.12"
 ```
 
 `ism-requirements-au verify` checks it offline, with no model and the same exit code for the same inputs: ids exist in the
@@ -217,7 +218,11 @@ behind it, and says how firmly the repository evidences it (`fidelity` and `conf
   so your assistant can read them.
 - **Cover every control.** Of the controls that apply, it has rules for the ones a repository can evidence. Physical,
   personnel and organisation-level controls are counted by `scope_system`, not reviewed.
-- **Know a later ISM release.** It carries ISM v2026.09.4 only; `track_impact` flags manifest entries whose control has
+- **Give Essential Eight levels for the new patching controls.** ASD published no Essential Eight mapping with the
+  December 2026 ISM. Controls that carried a level in the September release keep it. The vulnerability response and
+  scanning controls that replaced the old patching ones have none, so an Essential Eight target doesn't list them. They
+  still apply through the classification baseline.
+- **Know a later ISM release.** It carries ISM v2026.12.18 only; `track_impact` flags manifest entries whose control has
   since changed.
 
 Where the knowledge base comes from, its licences and its known gaps are in [PROVENANCE.md](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/ism-requirements-au/PROVENANCE.md).

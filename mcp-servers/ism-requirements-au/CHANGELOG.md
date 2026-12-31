@@ -1,7 +1,17 @@
 # Changelog
 
-## Unreleased
+## 0.1.2 (2027-01-01)
 
+- Published to PyPI as `ism-requirements-au`, as well as the Docker image, so an MCP client can run it with `uvx` and no Docker.
+- `server.json` description reworded to use the words people search for.
+- **The bundled ISM is the December 2026 release (OSCAL v2026.12.18):** 1,179 controls and 49 principles. ASD withdrew 30
+  controls and added 66, mostly replacing the patching and vulnerability scanning controls with vulnerability response
+  ones. `R-PATCH-AUTOMATION`, `H-PATCH-EVIDENCE` and `H-VULN-SCANNING` now cite the new controls and their timeframes.
+  A manifest that names a withdrawn control fails `verify`.
+- **The new controls have no Essential Eight levels**, because ASD published none with this release. Controls that carried
+  one in September keep it. `kb_status` says so in `limits`.
+- **The SSP annex uses ASD's December 2026 template**, which has no maturity level columns.
+- `NOTICE` and `PROVENANCE.md` list the publications this knowledge base quotes, which have changed.
 - **Code and lookalike names no longer count as authorisation documents.** `validators.py` counted as an authorisation to
   operate (ATO), `classpath.py` as a system security plan (SSP) and `incident_response.py` as the plan itself, which
   removed real blockers. Names are now matched as whole words, and only in file types that can hold a document. JSON, YAML
@@ -22,11 +32,6 @@
 - **A malformed manifest is an error, not a crash.** `mechanism` that is not a mapping, `evidence` that is not a list, and
   an `id` or `classification` that is not text are now reported by `verify`, `track_gaps`, `track_impact` and
   `draft_ssp_annex`. `evidence` given as plain text was read one character at a time.
-
-## 0.1.2 (2026-12-29)
-
-- Published to PyPI as `ism-requirements-au`, as well as the Docker image, so an MCP client can run it with `uvx` and no Docker.
-- `server.json` description reworded to use the words people search for. No change to what the server does.
 
 ## 0.1.1 (2026-12-14)
 

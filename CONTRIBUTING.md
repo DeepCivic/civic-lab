@@ -123,7 +123,6 @@ If you have a change in progress on one of these servers, include its row in tha
 | Server | Version | Changelog | README |
 | --- | --- | --- | --- |
 | `abr-au` | 0.1.1 | None kept | Three `uvx --from git+https://…` commands become `uvx abr-au` |
-| `ism-requirements-au` | 0.1.2 | Fold 7 entries | `uvx --from git+https://…` becomes `uvx ism-requirements-au`; "The image is published when a release is tagged" is out of date |
 | `writing-au` | 0.1.1 | Fold 5 entries | Installs only from source, so add `uvx writing-au`; the Docker examples name 0.1.0 |
 
 ## Licence

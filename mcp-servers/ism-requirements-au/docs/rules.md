@@ -1,6 +1,6 @@
 # Rules, heuristics and preconditions
 
-Generated from the knowledge base (release 2026.09). Each rule names the ISM controls it bears on, how directly the repository signal evidences them (**fidelity**), the lifecycle step at which it first matters (**phase**), and what a non-conforming repository looks like. Control text is never restated here: use `get_control`.
+Generated from the knowledge base (release 2026.12). Each rule names the ISM controls it bears on, how directly the repository signal evidences them (**fidelity**), the lifecycle step at which it first matters (**phase**), and what a non-conforming repository looks like. Control text is never restated here: use `get_control`.
 
 Fidelity: **direct** (the signal is the control's mechanism, so 'enforced by' is accurate), **partial** (evidences part of the control), **supporting** (helps an assessor, does not settle it).
 
@@ -36,7 +36,7 @@ Fidelity: **direct** (the signal is the control's mechanism, so 'enforced by' is
 | `R-TLS-CIPHERS` TLS uses approved cipher and key-establishment settings | ISM-1369, ISM-1373, ISM-1553 | partial | implement | Configuration allows RC4, 3DES, CBC, NULL, EXPORT or anonymous suites, or enables TLS compression. |
 | `R-INGRESS` Network traffic is limited to what the business requires | ISM-1182, ISM-1416 | partial | implement | Security groups, firewall rules or storage policies admit the whole internet to administrative, database or storage endpoints. |
 | `R-LOG-CENTRAL` Event logs go to a centralised facility and are retained | ISM-1405, ISM-1983, ISM-1988 | supporting | implement | No log forwarding, central logging or retention configuration was found for a system that runs services. |
-| `R-PATCH-AUTOMATION` Updates for vulnerabilities are applied promptly | ISM-1690, ISM-1876 | supporting | monitor | No dependency or image update automation was found. |
+| `R-PATCH-AUTOMATION` Updates for vulnerabilities are applied promptly | ISM-2185, ISM-2187, ISM-2189 | supporting | monitor | No dependency or image update automation was found. |
 
 ## Heuristics (common assessment gaps)
 
@@ -45,8 +45,8 @@ Raised as questions when their context applies; they cannot be settled from a re
 | Heuristic | Controls | Phase | The concern |
 | --- | --- | --- | --- |
 | `H-IRP-EXERCISED` Incident response plan exists and has been exercised | ISM-0043, ISM-0140 | implement | An assessor asks for the plan and evidence that it has been exercised, and that reporting to ASD is understood. |
-| `H-PATCH-EVIDENCE` A patching plan with evidence of operation | ISM-1143, ISM-1690, ISM-1876, ISM-1691 | implement | Patch timeframes in the ISM are specific; assessors look for the procedure and for records showing they were met. |
-| `H-VULN-SCANNING` Vulnerability scanning with reviewed results | ISM-1702, ISM-2118 | assess | Scanning that nobody reads is not a control. Assessors ask for scan cadence and for what was done with results. |
+| `H-PATCH-EVIDENCE` A patching plan with evidence of operation | ISM-1143, ISM-2172, ISM-2185, ISM-2189, ISM-2190 | implement | Vulnerability response timeframes in the ISM are specific; assessors look for the procedure and for records showing they were met. |
+| `H-VULN-SCANNING` Vulnerability scanning with reviewed results | ISM-2202, ISM-2203, ISM-2118 | assess | Scanning that nobody reads is not a control. Assessors ask for scan cadence and for what was done with results. |
 | `H-MFA-REMOTE-ADMIN` MFA on remote and administrative access | ISM-1504, ISM-1173, ISM-0974 | implement | Absent or partial MFA on remote and privileged access is the first thing an assessor tests. |
 | `H-ALERTS-WATCHED` Alerts from security tooling are actually watched | ISM-1228, ISM-1986, ISM-1987 | monitor | Tooling that generates alerts no one reads is a recurring assessment finding. |
 | `H-FIREWALL-DEFAULT` Firewall and egress rules restrict by default | ISM-1182, ISM-1416 | implement | Rules that allow any-any, or no egress control, are read as no boundary control. |

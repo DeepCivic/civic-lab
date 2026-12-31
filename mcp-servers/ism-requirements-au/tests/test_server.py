@@ -85,3 +85,17 @@ def test_ids_are_case_insensitive():
     assert server.interrogate("pspf-14-strategy")["requirement_ref"] == "0098"
     ea = next(i for i, a in server._load().essentials.items() if a["ism"])
     assert server.interrogate(ea.lower())["id"] == ea and server.get_essentials_action(ea.lower())["id"] == ea
+
+
+def test_status_says_when_essential_eight_levels_are_from_an_earlier_release():
+    class Release:
+        def __init__(self, use):
+            self.use = use
+
+        def sources(self):
+            return [{"id": "ism", "use": "controls"}, {"id": "e8", "use": self.use}]
+
+    said = server._e8_limit(Release("maturity-level tags (ASD published none with v1)"))
+    assert len(said) == 1 and "ASD published none with v1" in said[0]
+    assert server._e8_limit(Release("maturity-level tags")) == []
+    assert "limits" in server.kb_status()
