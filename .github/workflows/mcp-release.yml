@@ -15,9 +15,9 @@
 #     (GitHub > Packages > <package> > Package settings). The MCP Registry
 #     must be able to pull it to verify the io.modelcontextprotocol.server.name label.
 #   * PyPI, only for servers that opt in: add a trusted publisher for this repo,
-#     workflow `mcp-release.yml`, environment `pypi`
-#     (https://docs.pypi.org/trusted-publishers/), and create the `pypi`
-#     environment in repo settings (add required reviewers to gate releases).
+#     workflow `mcp-release.yml`, environment `pypi-<package>`, e.g. `pypi-abr-au`
+#     (https://docs.pypi.org/trusted-publishers/), and create that environment in
+#     repo settings (add required reviewers to gate releases).
 name: MCP server release
 
 on:
@@ -66,7 +66,9 @@ jobs:
     needs: meta
     if: needs.meta.outputs.pypi == 'true'
     runs-on: ubuntu-latest
-    environment: pypi
+    # One environment per package, so a release can upload only to its own PyPI project.
+    # PyPI also refuses two pending publishers with the same repo, workflow and environment.
+    environment: pypi-${{ needs.meta.outputs.package }}
     permissions:
       id-token: write
     steps:
