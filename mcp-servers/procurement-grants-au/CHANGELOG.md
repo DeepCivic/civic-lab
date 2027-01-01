@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.3 (2027-01-01)
+
+- **25 more corporate Commonwealth entities are covered from 1 January 2027**, when they join PGPA Rule section 30, among them the
+  National Disability Insurance Agency, Airservices Australia and Screen Australia. `rules_in_force` lists 25 entities up to
+  31 December 2026 and 50 from the next day. Earlier versions list 25 for any date. With no date given it still answers as at the
+  data's own date, 24 December 2026, and lists the 25 as changes after it.
+- **Sources refreshed to 24 December 2026.** There are 63, one more than before (the rules that make that change). The PGPA
+  Rule is the compilation in force from 1 December 2026, and 35 sources have new text or a new address on Finance's rebuilt site.
+- **18,922 passages, from 18,972, and 305 glossary terms, from 322.** 448 contents-page lines, page numbers and button labels are
+  gone. Finance cut RMG 417 to a short landing page (143 passages to 50), and eight glossary terms went with it.
+- **Known gap: supplier payment times.** RMG 417 sets 10 business days from 1 January 2027, on sub-pages not held here. Some
+  passages from other guides still give the earlier 20 days, or 5 for e-invoices. The README's limits say where.
+
 ## 0.1.2 (2026-12-31)
 
 - Published to PyPI as `procurement-grants-au`, as well as the Docker image, so an MCP client can run it with `uvx` and no Docker.

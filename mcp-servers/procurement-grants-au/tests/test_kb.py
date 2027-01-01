@@ -54,3 +54,17 @@ def test_an_unknown_passage_or_source_is_a_clear_error(k):
         k.get("nope")
     with pytest.raises(KeyError, match="no source"):
         k.source("nope")
+
+
+def test_the_bundled_file_adds_the_section_30_entities_of_1_january_2027_by_date():
+    import json
+    from pathlib import Path
+
+    import procurement_grants_au
+    from procurement_grants_au import compute as C
+    from procurement_grants_au import kb as _kb
+    bundled = _kb.KB(json.loads((Path(procurement_grants_au.__file__).parent / "data" / "kb.json").read_text(encoding="utf-8")))
+    names = lambda d: {e["name"] for e in C.rules_in_force(bundled, d)["prescribed_corporate"]["entities"]}
+    before, after = names("2026-12-31"), names("2027-01-01")
+    assert (len(before), len(after)) == (25, 50) and before < after
+    assert "National Disability Insurance Agency" in after - before

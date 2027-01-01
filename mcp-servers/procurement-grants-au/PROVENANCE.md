@@ -9,20 +9,20 @@ covers:
 - which parts are judgement rather than source text.
 
 `src/procurement_grants_au/data/kb.json` (schema `procurement-grants-au/kb@2`) is generated, never edited by hand, and is
-read-only. Its `as_at` date is 10 December 2026, the latest retrieval among its sources. The server fetches nothing at
+read-only. Its `as_at` date is 24 December 2026, the latest retrieval among its sources. The server fetches nothing at
 run time and calls no model. The build that produces the file is not part of this repository.
 
 ## What it holds
 
 | Part | Count | What each holds |
 | --- | --- | --- |
-| Sources | 62 | Title, publisher, URL, retrieval date, licence and the basis for it, hashes of the text used, and for legislation the register id and in-force dates |
-| Passages | 18,972 | Verbatim text, its SHA-256, its citation, where it sits in its source, labels with the rule behind each, figures, defined terms and reading level |
+| Sources | 63 | Title, publisher, URL, retrieval date, licence and the basis for it, hashes of the text used, and for legislation the register id and in-force dates |
+| Passages | 18,922 | Verbatim text, its SHA-256, its citation, where it sits in its source, labels with the rule behind each, figures, defined terms and reading level |
 | Question-and-answer pairs | 20 | A question and the passages that answer it; the answer is the passages, never prose. Each was reviewed by a person |
 | Parameters | 24 | Thresholds and time limits for each issue of the rules, each tied to the passage that states it |
-| Glossary | 322 | Defined terms, each with the passage that defines it |
+| Glossary | 305 | Defined terms, each with the passage that defines it |
 | Entities | | PGPA Rule section 30 and Schedule 1 |
-| Attribution | 62 | The wording each source asks for |
+| Attribution | 63 | The wording each source asks for |
 
 `dataset_status` lists every source; `attribution` returns each one's wording.
 
@@ -30,21 +30,23 @@ run time and calls no model. The build that produces the file is not part of thi
 
 | Publisher | Documents | Passages | Retrieved | Licence |
 | --- | --- | --- | --- | --- |
-| Commonwealth of Australia, from the Federal Register of Legislation: the CPRs (17 November 2025 issue, and the 1 July 2024 issue for earlier contracts), the CGRPs 2024, the PGPA Act and Rule and two amending rules not yet in a compilation, the GPJR Act | 8 | 6,701 | 4 December 2026; the 2024 CPRs on 15 September 2024 | CC BY 4.0; **the CGRPs are CC BY-NC 4.0** |
-| Department of Finance: Resource Management Guides, the Contract Management Guide, the Supplier Code of Conduct, the grant agreements and their guides, the grant opportunity guidelines templates, model accountable authority instructions, model clauses and related pages | 48 | 11,165 | 4, 5 and 10 December 2026 | CC BY 4.0 |
-| Department of the Treasury: the Shadow Economy procurement connected policy and its model clauses | 2 | 386 | 5 December 2026 | CC BY 4.0 |
-| Department of Employment and Workplace Relations: the Australian Skills Guarantee procurement connected policy | 2 | 673 | 5 December 2026 | CC BY 4.0 |
-| Department of Climate Change, Energy, the Environment and Water: the Environmentally Sustainable Procurement Policy and its application guide | 2 | 47 | 10 December 2026 | CC BY 4.0 |
+| Commonwealth of Australia, from the Federal Register of Legislation: the CPRs (17 November 2025 issue, and the 1 July 2024 issue for earlier contracts), the CGRPs 2024, the PGPA Act and Rule and three amending rules, the GPJR Act | 9 | 6,761 | 4, 16 and 18 December 2026; the 2024 CPRs on 15 September 2024 | CC BY 4.0; **the CGRPs are CC BY-NC 4.0** |
+| Department of Finance: Resource Management Guides, the Contract Management Guide, the Supplier Code of Conduct, the grant agreements and their guides, the grant opportunity guidelines templates, model accountable authority instructions, model clauses and related pages | 48 | 11,103 | 4, 5, 10, 18 and 24 December 2026 | CC BY 4.0 |
+| Department of the Treasury: the Shadow Economy procurement connected policy and its model clauses | 2 | 371 | 5 December 2026 | CC BY 4.0 |
+| Department of Employment and Workplace Relations: the Australian Skills Guarantee procurement connected policy | 2 | 638 | 5 December 2026 | CC BY 4.0 |
+| Department of Climate Change, Energy, the Environment and Water: the Environmentally Sustainable Procurement Policy and its application guide | 2 | 49 | 10 and 24 December 2026 | CC BY 4.0 |
 
 Each source's `retrieved` date is the exact one; the table rounds it to the publisher. Text is only as current as that
-date. The PGPA Rule compilation held is recorded by the Federal Register as in force until 1 December 2026, and
-`rules_in_force` says so for later dates.
+date. The PGPA Rule compilation held is recorded by the Federal Register as in force until 1 January 2027. The rules
+that add 25 corporate Commonwealth entities to section 30 from that day are held as their own source, and `rules_in_force`
+applies them by date. Finance's new supplier payment times, from the same day, are on sub-pages of RMG 417 that are not held; see
+the README's limits.
 
 **Where a licence comes from.** Six documents state their own licence (both issues of the CPRs, the CGRPs, the Contract
-Management Guide and the Shadow Economy and Skills Guarantee policies). For the other 56, the licence is the publisher's
+Management Guide and the Shadow Economy and Skills Guarantee policies). For the other 57, the licence is the publisher's
 site notice, because the document states none. Each source records which (`licence_basis`).
 
-**Attribution.** The Federal Register's own wording is used for the 8 legislative texts, and the publisher's for 48
+**Attribution.** The Federal Register's own wording is used for the 9 legislative texts, and the publisher's for 48
 documents. The other 6 use the standard attribution (title, publisher, source, licence), because no wording of the
 publisher's own is recorded for them. [NOTICE](NOTICE) gives the terms in full. The Commonwealth Coat of Arms and agency
 logos are not reproduced.
@@ -72,6 +74,7 @@ A glossary entry whose defining text does not ship is left out.
 - Text read by optical character recognition.
 - Table cells whose words ran together when the document was read.
 - The blank fields of templates and forms. The rules those documents state are included.
+- Contents-page lines, page numbers and website button text.
 - Any passage containing an email address.
 - The Indigenous Procurement Policy, which is not in this release.
 - Any entity's own procurement policy or accountable authority instructions, state and territory rules, and audit
@@ -83,8 +86,8 @@ These parts are reasoned choices. Review them before relying on them:
 
 - **The labels** on each passage (function, modality, domains, stages, process, audience). They come from fixed rules over
   the text, and each names its rule (`label_rules`). None has been reviewed by a person.
-- **The question-and-answer pairs**: each question, and which passages answer it. A person reviewed every pair (all 20
-  on 10 December 2026).
+- **The question-and-answer pairs**: each question, and which passages answer it. A person reviewed every pair (19 on
+  10 December 2026 and one, whose source had changed, on 25 December 2026).
 - **The guided tools' passage sets** (`read_notice`, `grant_requirements`, `procurement_or_grant`, `who_can_commit`,
   `complaint_paths`, `your_obligations`, `after_award`): which passages each shows, and in what order.
 - **The calculations** (`src/procurement_grants_au/compute.py`): `which_rules_apply`, `rules_in_force` and `deadline` do
