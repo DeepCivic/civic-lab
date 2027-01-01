@@ -8,6 +8,7 @@ still unknown. It needs no answers from anyone, so it can run before anyone has 
 | Parameter | What to pass |
 | --- | --- |
 | `path` | The repository. Code, templates, schemas, infrastructure configuration and in-repo docs are scanned. `.gitignore` is honoured. |
+| `files` | The same material as `path`, sent as a list of `path` and `content`, for a server that can't see the project. Include the documents. `.gitignore` is not applied. |
 | `documents` | Design, requirements or architecture documents, as files or folders, inside or outside the repository. Markdown, text and HTML are read. PDFs, Word files and slides are listed as unread. |
 | `observations` | Facts recorded from anything else (see below). |
 | `answers` | Optional `true`/`false` answers to threshold questions by id. Prefer observations, which carry their source. |
@@ -15,7 +16,7 @@ still unknown. It needs no answers from anyone, so it can run before anyone has 
 | `digital_id_role` | `accredited_entity` or `relying_party` if the project is part of the Australian Government Digital ID System. |
 | `min_level` | The lowest finding level to return (default `caution`). The summary always counts every level. |
 
-You can pass any one of `path`, `documents` and `observations`, or any combination.
+You can pass any one of `path`, `documents` and `observations`, or any combination. `files` replaces `path`.
 
 ## Output
 

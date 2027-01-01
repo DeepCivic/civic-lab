@@ -87,8 +87,8 @@ Each release publishes `ghcr.io/deepcivic/writing-au:<version>` for
 linux/amd64 and linux/arm64. It needs no network and no volume.
 
 ```bash
-docker run -i --rm ghcr.io/deepcivic/writing-au:0.1.2                 # stdio
-docker run --rm -p 8000:8000 ghcr.io/deepcivic/writing-au:0.1.2 --http  # HTTP on /mcp
+docker run -i --rm ghcr.io/deepcivic/writing-au:0.1.3                 # stdio
+docker run --rm -p 8000:8000 ghcr.io/deepcivic/writing-au:0.1.3 --http  # HTTP on /mcp
 ```
 
 For a host that starts the image without arguments or environment, build it

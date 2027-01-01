@@ -12,7 +12,7 @@ from .scan import detectors as D
 from .scan.scanner import scan_path
 
 LEVELS = ["info", "plan", "gap", "blocker"]
-NOTHING_READ = "No readable files were found at this path, so nothing was reviewed. Check the path."
+NOTHING_READ = "No readable files were found at this path or in the files sent, so nothing was reviewed. Check what was passed."
 LEVEL_MEANING = {
     "blocker": "Authorisation cannot proceed on current evidence: a precondition is missing, or a rule in a mandatory obligation reads as not met.",
     "gap": "A control in scope reads as unmet or unevidenced; the questions say what would settle it.",
@@ -47,7 +47,7 @@ def _trigger_ok(h: dict, ctx: dict, hosting: str) -> bool:
             or (t == "cloud" and (ctx["cloud"] or hosting in ("cloud_csp", "hybrid"))) or (t == "online" and ctx["web"]))
 
 
-def build(kb: KB, path: Path, *, classification: str, entity_type: str, hosting: str, phase: str, provides_cloud_service: bool = False,
+def build(kb: KB, path: Path | None, *, files: list[tuple[str, str | None]] | None = None, classification: str, entity_type: str, hosting: str, phase: str, provides_cloud_service: bool = False,
           provides_gateway: bool = False, supplies_government: bool = True, apra_regulated: bool = False, critical_infrastructure: bool = False,
           exclude: list[str] | None = None, max_files: int = 20000) -> dict:
     if phase not in kb.phases:
@@ -56,7 +56,7 @@ def build(kb: KB, path: Path, *, classification: str, entity_type: str, hosting:
                                    apra_regulated, critical_infrastructure)
     tag, e8t = appl["classification_tag"], appl["e8_target"]
     cur = kb.phases.index(phase)
-    s = scan_path(path, exclude=exclude, max_files=max_files)
+    s = scan_path(path, files=files, exclude=exclude, max_files=max_files)
     ctx, w = s["context"], s["walk"]
     out: list[dict] = []
 
@@ -151,7 +151,8 @@ def build(kb: KB, path: Path, *, classification: str, entity_type: str, hosting:
 
     by_level = {lv: sum(1 for f in out if f["level"] == lv) for lv in reversed(LEVELS)}
     run_id = hashlib.sha1((kb.release + "|" + "|".join(sorted(f["id"] for f in out))).encode()).hexdigest()[:10]
-    remember(run_id, out)
+    if files is None:
+        remember(run_id, out)  # never for files a client sent: this memory is shared by everyone using the server
     blockers = [f["id"] for f in out if f["level"] == "blocker"]
     readiness = {"ready_to_proceed_to_authorisation": not blockers, "blockers": len(blockers), "preconditions": pre_rows}
     if not w.files:
@@ -172,9 +173,10 @@ def build(kb: KB, path: Path, *, classification: str, entity_type: str, hosting:
         "coverage": {"files_scanned": len(w.files), "files_seen": w.total_seen, "truncated": w.truncated, "gitignore_honoured": w.gitignore_honoured,
                      "skipped_large": w.skipped_large[:20], "skipped_generated": w.skipped_generated, "unread_documents": w.unread_documents[:30],
                      "links_outside_allowed_directories": w.outside_roots[:30],
+                     "names_sent_without_content": w.without_content[:30],
                      "ci_found": ctx["has_ci"], "web": ctx["web"], "ai": ctx["ai"], "agents": ctx["agents"], "cloud_iac": ctx["cloud"],
                      "ism_markers": len(markers), "unknown_ism_markers": unknown_markers[:10]},
-        "caveats": ["Static analysis of one directory. Absence findings (confidence low) mean 'not found here', not 'not done'; policies, tickets and platform settings live elsewhere.",
+        "caveats": ["Static analysis of one directory, or of the files sent. Absence findings (confidence low) mean 'not found here', not 'not done'; policies, tickets and platform settings live elsewhere.",
                     "A finding is a signal for the team and its assessor, not an assessment outcome. Only an IRAP assessor sets the Assessment Outcome.",
                     "Only mappings marked direct are enforced by the named mechanism; partial and supporting mappings help evidence a control but do not settle it."],
         "kb": {"release": kb.release, "built": kb.built},
@@ -234,7 +236,10 @@ def compact(full: dict, *, level: str = "all", limit: int = 5, offset: int = 0, 
         out["coverage"] = {k: full["coverage"][k] for k in ("files_scanned", "truncated", "ci_found", "web", "ai", "agents", "cloud_iac")} | {"unread_documents": len(full["coverage"]["unread_documents"])}
         if full["coverage"]["links_outside_allowed_directories"]:
             out["coverage"]["links_outside_allowed_directories"] = len(full["coverage"]["links_outside_allowed_directories"])
-        out["next"] = "interrogate(<finding id>) for evidence and what settles it; level_meaning and caveats are in kb_status."
+        if full["coverage"]["names_sent_without_content"]:
+            out["coverage"]["names_sent_without_content"] = len(full["coverage"]["names_sent_without_content"])
+        out["next"] = ("interrogate(<finding id>) for evidence and what settles it; level_meaning and caveats are in kb_status." if full["root"] else
+                       "detail=full for the evidence, and interrogate(<rule>) for what settles it. Findings from files you send are not kept, so their ids can't be looked up.")
     if delta:
         out["delta"] = delta
     return out

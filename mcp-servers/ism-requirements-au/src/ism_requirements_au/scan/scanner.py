@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 from . import detectors as D
-from .files import walk
+from .files import from_contents, walk
 
 MAX_LOCATIONS = 20
 
@@ -44,11 +44,16 @@ def group(findings: list[D.Finding]) -> list[dict]:
     return out
 
 
-def scan_path(root: Path, *, max_files: int = 20000, exclude: list[str] | None = None, use_git: bool = True) -> dict:
-    root = Path(root).expanduser()
-    if not root.is_dir():
-        raise ValueError(f"not a directory: {root}")
-    w = walk(root, max_files=max_files, extra_excludes=exclude, use_git=use_git)
+def scan_path(root: Path | None, *, files: list[tuple[str, str | None]] | None = None, max_files: int = 20000,
+              exclude: list[str] | None = None, use_git: bool = True) -> dict:
+    """Scan a folder, or (path, text) pairs when the files are sent instead of read from disk."""
+    if files is not None:
+        root, w = None, from_contents(files, max_files=max_files, extra_excludes=exclude)
+    else:
+        root = Path(root).expanduser()
+        if not root.is_dir():
+            raise ValueError(f"not a directory: {root}")
+        w = walk(root, max_files=max_files, extra_excludes=exclude, use_git=use_git)
     findings: list[D.Finding] = []
     for f in w.files:
         for det in D.PATTERNS:
@@ -61,5 +66,5 @@ def scan_path(root: Path, *, max_files: int = 20000, exclude: list[str] | None =
             m = re.search(r"\bism:\s*((?:ISM-\d{4}\s*,?\s*)+)", ln)
             if m and "ism-review" not in ln:
                 markers.extend({"control": c.upper(), "file": f.rel, "line": i + 1} for c in re.findall(r"ISM-\d{4}", m.group(1), re.I))
-    return {"root": str(root.resolve()), "files": w.files, "all_paths": w.all_paths, "walk": w, "context": ctx,
+    return {"root": str(root.resolve()) if root else None, "files": w.files, "all_paths": w.all_paths, "walk": w, "context": ctx,
             "findings": group(findings), "markers": markers}

@@ -11,6 +11,10 @@
   lacks these details until then.
 - A dataset version now ends in the parser's version (`-p2`), because the same workbook now gives fuller records.
 - [How sanctions-au is maintained](docs/how-it-is-maintained.md), for people deciding whether to rely on it.
+- **Every tool has a title and says what it does to your data**, so a client can tell which tools only read. All of them only
+  read, and the GLEIF tools are marked as contacting an outside service.
+- **`serve --http` answers to a real hostname on MCP SDK 1.x.** With `HOST` set to anything other than loopback it started, but
+  answered 421 to every client using that hostname. On SDK 2.x it already worked.
 
 ## 0.3.2 (2027-01-01)
 

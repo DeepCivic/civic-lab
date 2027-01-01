@@ -107,7 +107,7 @@ The details are in [docs/using-the-review.md](https://github.com/DeepCivic/civic
 
 | Tool | Use it to |
 | --- | --- |
-| `review_project` | **Start here.** Review code, documents and observations: findings by level, open questions, what was examined, threshold readiness. |
+| `review_project` | **Start here.** Review code and documents, from a folder (`path`) or sent as `files`, and observations: findings by level, open questions, what was examined, threshold readiness. |
 | `interrogate` | Dig into one finding, question, observation kind or rule: the evidence for and against, and what would settle it. |
 | `list_observation_kinds` | See what facts can be recorded, and what to look for in documents. |
 | `threshold_assessment` | Draft the privacy threshold assessment record from the same evidence. |
@@ -140,7 +140,7 @@ The server can read nothing else.
 docker run --rm -v "$PWD":/work:ro ghcr.io/deepcivic/privacy-review-au review /work --fail-on high
 ```
 
-These use the latest release. To stay on one version, add its number: `ghcr.io/deepcivic/privacy-review-au:0.2.2`.
+These use the latest release. To stay on one version, add its number: `ghcr.io/deepcivic/privacy-review-au:0.3.0`.
 
 ## Configuration
 
@@ -150,7 +150,20 @@ The server is isolated by default. It reads only the paths you give it and makes
 | --- | --- |
 | `PRIVACY_REVIEW_AU_ROOTS` (path list) or `serve --root DIR` | Only these directories may be read. A link inside them that leads outside is not read, and is listed in `coverage.links_outside_allowed_directories`. Required for HTTP mode. |
 | `PRIVACY_REVIEW_AU_LIVE=1` or `serve --allow-live` | Enables `probe_deployment`, which fetches the page you name and its privacy policy. |
-| `serve --http [--host H --port P]` | Streamable HTTP at `/mcp`. Refuses to start without roots, because it reads files for remote clients. |
+| `serve --http [--host H --port P]` | Streamable HTTP at `/mcp`, stateless, so several copies can share the work. Refuses to start without roots, because it reads files for remote clients. |
+
+### When the server can't see the project
+
+A hosted server can't read a folder on your machine. Your assistant sends the contents as `files` instead, code and documents
+together, with each path relative to the project folder:
+
+```json
+{"files": [{"path": "app/models.py", "content": "..."}, {"path": "docs/design.md", "content": "..."}, {"path": "docs/plan.pdf"}]}
+```
+
+The same files give the same findings either way. A file with no `content` is listed as not read. `.gitignore` isn't applied, so
+leave out dependencies and build output. Nothing sent is written to disk or kept: send the files again with `interrogate` or
+`threshold_assessment`. One request holds about 4 MB. HTTP mode still needs a root: an empty folder will do.
 
 ## Command line and CI
 

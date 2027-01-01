@@ -15,7 +15,8 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Annotated, Any, Literal, TypeVar
 
-from pydantic import Field
+from mcp.types import ToolAnnotations
+from pydantic import BaseModel, Field
 
 try:  # mcp >= 2
     from mcp.server.mcpserver import MCPServer as _Server
@@ -51,7 +52,9 @@ Findings come at four levels:
 
 How to use it well:
 - Start with review_project. Pass the repository path and any design, requirements or architecture
-  documents (Markdown, text, HTML) as documents. It needs no answers from anyone.
+  documents (Markdown, text, HTML) as documents. It needs no answers from anyone. If the server can't see
+  the project (it is hosted, or in a container), pass files instead: the contents of the code, configuration
+  and documents together.
 - Then read what the scanner cannot: PDFs and Word files it lists as unread, Confluence pages, tickets,
   what the user has told you. Record each relevant fact as an observation {kind, fact, source}
   (list_observation_kinds gives the vocabulary and what to look for) and run review_project again.
@@ -75,6 +78,9 @@ How to use it well:
 """
 
 mcp = _Server("privacy-review-au", instructions=INSTRUCTIONS)
+# Every tool here only reads and answers the same way each time. One contacts an outside site, when it is switched on.
+READS = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
+READS_A_SITE = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=True)
 F = TypeVar("F", bound=Callable[..., Any])
 
 
@@ -94,7 +100,7 @@ def check_path(path: str) -> Path:
     p = Path(path).expanduser().resolve()
     roots = allowed_roots()
     if roots and not is_within(p, roots):
-        raise PermissionError(f"{p} is outside the directories this server may read ({ROOTS_ENV})")
+        raise PermissionError(f"{p} is outside the directories this server may read ({ROOTS_ENV}). Where a tool takes files, send the contents instead")
     return p
 
 
@@ -143,18 +149,36 @@ EntityType = Annotated[Literal["organisation", "agency", "unknown"],
                        Field(description="Australian Government agencies must do a PIA for high privacy risk projects")]
 
 
-def _build(path, documents, observations, answers, entity_type, system_kind, sensitive_context, exclude, digital_id_role,
+class ProjectFile(BaseModel):
+    path: str = Field(description="Path relative to the project folder, such as src/app.py")
+    content: str | None = Field(default=None, description="The file's text. Leave it out for a file you are only naming (a PDF, or one too large "
+                                                          "to send): the review then says it was not read")
+
+
+Files = Annotated[list[ProjectFile] | None, Field(
+    description="The project's files, instead of path. Send code, schemas, templates, configuration and documents, and leave out dependencies and "
+                "build output. Nothing sent is stored. A request over HTTP holds about 4 MB")]
+
+
+def _sent(path: str | None, files: list[ProjectFile] | None, needed: bool = False) -> list[tuple[str, str | None]] | None:
+    if path and files is not None or needed and not path and files is None:
+        raise ValueError("pass either path (a folder this server can read) or files (their contents)")
+    return None if files is None else [(f.path, f.content) for f in files]
+
+
+def _build(path, files, documents, observations, answers, entity_type, system_kind, sensitive_context, exclude, digital_id_role,
            project_name=None, project_description=None) -> dict:
-    return _rv.build(_kb.load(), check_path(path) if path else None, documents=[check_path(d) for d in documents or []],
+    return _rv.build(_kb.load(), check_path(path) if path else None, files=_sent(path, files), documents=[check_path(d) for d in documents or []],
                      observations=observations, answers=answers, entity_type=None if entity_type == "unknown" else entity_type,
                      kind=system_kind, sensitive_context=sensitive_context, exclude=exclude, digital_id_role=digital_id_role,
                      project_name=project_name, project_description=project_description)
 
 
-@mcp.tool()
+@mcp.tool(title="Review a project for privacy issues", annotations=READS)
 @anticipated
 def review_project(
-    path: Annotated[str | None, Field(description="Absolute path to the repository. Omit to review documents and observations only")] = None,
+    path: Annotated[str | None, Field(description="Absolute path to the repository. Omit to review documents and observations only, or to send files")] = None,
+    files: Files = None,
     documents: Documents = None,
     observations: Observations = None,
     answers: Answers = None,
@@ -172,7 +196,7 @@ def review_project(
     against the entity) / high (reads as an APP contravention at face value) / caution (not enough information, may be
     an issue), gaps (specific open questions with why they matter and what evidence would settle them), coverage
     (what was and was not examined), threshold readiness, and the personal-information inventory. Needs no answers."""
-    rv = _build(path, documents, observations, answers, entity_type, system_kind, sensitive_context, exclude, digital_id_role,
+    rv = _build(path, files, documents, observations, answers, entity_type, system_kind, sensitive_context, exclude, digital_id_role,
                 project_name)["review"]
     floor = _rv.LEVELS.index(min_level)
     rv["findings"] = [f for f in rv["findings"] if _rv.LEVELS.index(f["level"]) >= floor]
@@ -181,12 +205,13 @@ def review_project(
     return rv
 
 
-@mcp.tool()
+@mcp.tool(title="Explain a finding, question or rule", annotations=READS)
 @anticipated
 def interrogate(
     topic: Annotated[str, Field(description="A finding id from review_project (F003), a threshold question id (large_scale), an "
                                             "observation kind (data_matching) or a KB entry id (H-FRT-PROPORTIONALITY)")],
     path: Annotated[str | None, Field(description="Same as review_project")] = None,
+    files: Files = None,
     documents: Documents = None,
     observations: Observations = None,
     answers: Answers = None,
@@ -195,12 +220,12 @@ def interrogate(
 ) -> dict[str, Any]:
     """Everything known about one topic, from the same evidence as review_project: evidence for and against, document
     passages, related findings, what was examined, the KB guidance, the decided cases it resembles, and what would
-    settle it. Pass the same path, documents and observations as the review (finding ids depend on them)."""
-    bundle = _build(path, documents, observations, answers, entity_type, "auto", None, None, digital_id_role)
+    settle it. Pass the same path or files, documents and observations as the review (finding ids depend on them)."""
+    bundle = _build(path, files, documents, observations, answers, entity_type, "auto", None, None, digital_id_role)
     return _rv.interrogate(_kb.load(), bundle, topic)
 
 
-@mcp.tool()
+@mcp.tool(title="List the facts that can be recorded", annotations=READS)
 @anticipated
 def list_observation_kinds() -> list[dict[str, Any]]:
     """The vocabulary for observations: each kind, what to look for in documents or ask about, the threshold question it
@@ -208,7 +233,7 @@ def list_observation_kinds() -> list[dict[str, Any]]:
     return _obs.kinds()
 
 
-@mcp.tool()
+@mcp.tool(title="Show knowledge base status", annotations=READS)
 @anticipated
 def kb_status() -> dict[str, Any]:
     """What the knowledge base contains: sources (with version, as-at dates and status), rule
@@ -237,7 +262,7 @@ def kb_status() -> dict[str, Any]:
     }
 
 
-@mcp.tool()
+@mcp.tool(title="List the threshold questions", annotations=READS)
 @anticipated
 def list_threshold_questions() -> list[dict[str, Any]]:
     """The threshold questions, each with its weight (gate, high or medium), guidance, whether the code scan can
@@ -249,10 +274,11 @@ def list_threshold_questions() -> list[dict[str, Any]]:
             for q in _th.questions()]
 
 
-@mcp.tool()
+@mcp.tool(title="Draft a privacy threshold assessment", annotations=READS)
 @anticipated
 def threshold_assessment(
-    path: Annotated[str | None, Field(description="Absolute path to the repository. Omit to assess from documents, observations and answers")] = None,
+    path: Annotated[str | None, Field(description="Absolute path to the repository. Omit to assess from documents, observations and answers, or to send files")] = None,
+    files: Files = None,
     documents: Documents = None,
     observations: Observations = None,
     answers: Answers = None,
@@ -269,17 +295,18 @@ def threshold_assessment(
     pia_not_indicated) with reasons, every threshold question with its answer, basis and evidence, the inventory,
     issues for the PIA (critical and high findings), open questions with the evidence that would settle them,
     verified citations, and `report_markdown`."""
-    b = _build(path, documents, observations, answers, entity_type, system_kind, sensitive_context, exclude, digital_id_role,
+    b = _build(path, files, documents, observations, answers, entity_type, system_kind, sensitive_context, exclude, digital_id_role,
                project_name, project_description)
     res, rv = b["threshold"], b["review"]
     res["review_summary"] = {"headline": rv["headline"], "by_level": rv["summary"]["by_level"], "coverage": rv["coverage"]}
     return res
 
 
-@mcp.tool()
+@mcp.tool(title="Scan code for privacy signals", annotations=READS)
 @anticipated
 def scan_repository(
-    path: Annotated[str, Field(description="Absolute path to the repository or deployment directory")],
+    path: Annotated[str | None, Field(description="Absolute path to the repository or deployment directory. Omit to send files")] = None,
+    files: Files = None,
     entity_type: Annotated[Literal["organisation", "agency", "unknown"], Field(description="Agencies have a mandatory PIA duty")] = "unknown",
     include_heuristics: bool = True,
     min_severity: Annotated[Literal["info", "low", "medium", "high", "critical"], Field()] = "low",
@@ -289,16 +316,17 @@ def scan_repository(
     sensitive_context: SensitiveContext = None,
     digital_id_role: DigitalIdRole = "unknown",
 ) -> dict[str, Any]:
-    """Statically scan a directory (code, templates, IaC, config, docs, fixtures) for APP signals.
+    """Statically scan a directory, or the files sent (code, templates, IaC, config, docs, fixtures) for APP signals.
     Offline; honours .gitignore and skips build output. Returns a personal-information inventory and
     findings (grouped by cause) joined to rules/heuristics with key citations, plus a summary."""
-    return scan_path(_kb.load(), check_path(path), max_files=max_files, exclude=exclude,
+    sent = _sent(path, files, needed=True)
+    return scan_path(_kb.load(), check_path(path) if sent is None else None, files=sent, max_files=max_files, exclude=exclude,
                      entity_type=None if entity_type == "unknown" else entity_type,
                      include_heuristics=include_heuristics, min_severity=min_severity, kind=system_kind,
                      sensitive_context=sensitive_context, digital_id_role=_role(digital_id_role))
 
 
-@mcp.tool()
+@mcp.tool(title="List rules and heuristics", annotations=READS)
 @anticipated
 def list_entries(
     kind: Annotated[Literal["all", "rule", "heuristic"], Field(description="Filter by tier")] = "all",
@@ -313,7 +341,7 @@ def list_entries(
     return [_entry_brief(e) for e in items]
 
 
-@mcp.tool()
+@mcp.tool(title="Get a rule or heuristic", annotations=READS)
 @anticipated
 def get_entry(entry_id: Annotated[str, Field(description="Rule or heuristic id, e.g. R-APP11-PUBLIC-STORAGE")]) -> dict[str, Any]:
     """Full rule or heuristic: requirement or concern, signals, exceptions, remediation, and
@@ -333,7 +361,7 @@ def get_entry(entry_id: Annotated[str, Field(description="Rule or heuristic id, 
     return out
 
 
-@mcp.tool()
+@mcp.tool(title="Get an Australian Privacy Principle", annotations=READS)
 @anticipated
 def get_app(number: Annotated[int, Field(ge=1, le=13, description="APP number 1-13")]) -> dict[str, Any]:
     """Verbatim text of an Australian Privacy Principle, with the compilation of the Privacy Act it comes
@@ -346,14 +374,14 @@ def get_app(number: Annotated[int, Field(ge=1, le=13, description="APP number 1-
     return {**a, "compilation": act.get("anchor_base", {}), "licence": "CC BY 4.0. Sourced from the Federal Register of Legislation."}
 
 
-@mcp.tool()
+@mcp.tool(title="Get a legal authority", annotations=READS)
 @anticipated
 def get_authority(source_id: Annotated[str, Field(description="Source id, e.g. aicmr-2021-54 or fcafc-2017-4")]) -> dict[str, Any]:
     """An authority's citation, status (appeals, review, allegations), provenance and which entries rely on it."""
     return _source_view(_kb.load(), source_id.strip())
 
 
-@mcp.tool()
+@mcp.tool(title="Search the knowledge base", annotations=READS)
 @anticipated
 def search_kb(query: Annotated[str, Field(description="Keywords, e.g. 'tracking pixel health' or 'APP 8'")],
               limit: Annotated[int, Field(ge=1, le=50)] = 15) -> list[dict[str, Any]]:
@@ -361,7 +389,7 @@ def search_kb(query: Annotated[str, Field(description="Keywords, e.g. 'tracking 
     return _kb.load().search(query, limit)
 
 
-@mcp.tool()
+@mcp.tool(title="Check whether the APPs apply", annotations=READS)
 @anticipated
 def assess_applicability(
     entity: Annotated[Literal["company", "individual_sole_trader", "partnership", "trust", "unincorporated_association",
@@ -451,7 +479,7 @@ def _applicability(entity, annual_turnover_aud, provides_health_service, disclos
             "caveat": "Related bodies corporate, employee-records and other exemptions are not assessed here. Not legal advice."}
 
 
-@mcp.tool()
+@mcp.tool(title="Check a live site's privacy signals", annotations=READS_A_SITE)
 @anticipated
 def probe_deployment(url: Annotated[str, Field(description="Public URL of the deployed site")]) -> dict[str, Any]:
     """OPT-IN, NETWORK. Fetch a deployed page (no JavaScript) and its privacy policy, and check HTTPS/HSTS,
@@ -464,15 +492,18 @@ def probe_deployment(url: Annotated[str, Field(description="Public URL of the de
     return res
 
 
+NO_PATH = "(no path given: ask for it, or send the contents as files if the server can't see the project)"
+
+
 @mcp.prompt()
 def privacy_review(path: str = "", documents: str = "", entity_description: str = "") -> str:
     """Review a project for privacy issues from its code and documents, and list what is still unknown."""
     return f"""Review this project for privacy issues under the Australian Privacy Principles.
-Repository: {path or '(none given)'}
+Repository: {path or NO_PATH}
 Documents: {documents or '(none given; look for design, requirements or architecture documents and ask where they are kept)'}
 Entity: {entity_description or '(unknown; infer from the material if you can, otherwise say so)'}
 
-1. Call review_project with the path and documents. Do not ask the user anything yet.
+1. Call review_project with the path (or files) and documents. Do not ask the user anything yet.
 2. Read what the scanner could not: files listed in coverage.unread_documents, passages behind each
    document-mention finding, and anything else you can reach. For every relevant fact, add an observation
    {{kind, fact, source}} (list_observation_kinds); use present: false where the material rules something out.
@@ -487,19 +518,19 @@ State that these are signals for the team and its privacy officer, not legal adv
 
 
 @mcp.prompt()
-def privacy_threshold_assessment(path: str, entity_description: str = "") -> str:
+def privacy_threshold_assessment(path: str = "", entity_description: str = "") -> str:
     """Draft a privacy threshold assessment record, answering from the evidence first and asking only what remains."""
-    return f"""Draft a privacy threshold assessment for the system at {path}.
+    return f"""Draft a privacy threshold assessment for the system at {path or NO_PATH}.
 Entity: {entity_description or '(unknown; ask, or assume and say so)'}
 
 1. Call assess_applicability with what you know. State whether the APPs likely apply and why.
    If the entity is a state or territory body, say that state law governs and this server does not assess it.
-2. Call review_project with the path and any documents. Read the unread documents and the passages behind
+2. Call review_project with the path (or files) and any documents. Read the unread documents and the passages behind
    document-mention findings, and record what they establish as observations with their sources.
 3. Look at the gaps of type threshold_question that remain. Ask the user only those, grouped, with the
    evidence that would settle each. If the user does not know, leave them unanswered; do not guess.
    Ask about the Australian Government Digital ID System only if the material suggests it.
-4. Call threshold_assessment with the path, documents, observations, any answers, entity_type ('agency' for
+4. Call threshold_assessment with the path or files, documents, observations, any answers, entity_type ('agency' for
    Australian Government agencies) and digital_id_role if it applies.
 5. Show the personal-information inventory and ask the user to correct it; re-run with corrections.
 6. Present the outcome and reasons, then report_markdown as the draft record. Point out conflicts (⚠),
@@ -508,10 +539,12 @@ State clearly that this is a draft for the team and its privacy officer to revie
 
 
 def _serve_http(host: str, port: int) -> None:
+    # Stateless: no request depends on an earlier one, so a host can run several copies, or restart one, mid-conversation.
     if _MCP_V2:
-        mcp.run("streamable-http", host=host, port=port)
+        mcp.run("streamable-http", host=host, port=port, stateless_http=True)
         return
     mcp.settings.host, mcp.settings.port = host, port
+    mcp.settings.stateless_http = True
     if host not in ("127.0.0.1", "localhost", "::1"):
         # 1.x chose its localhost-only Host check when the server object was built, before the host was known. Left on,
         # it answers 421 to every client that uses the real hostname. 2.x makes this choice itself, from the host.

@@ -76,8 +76,8 @@ uvx procurement-grants-au find open tender minimum time
 With Docker:
 
 ```bash
-docker run -i --rm ghcr.io/deepcivic/procurement-grants-au:0.1.5          # stdio, for an MCP client
-docker run --rm -p 8000:8000 ghcr.io/deepcivic/procurement-grants-au:0.1.5 serve --http
+docker run -i --rm ghcr.io/deepcivic/procurement-grants-au:0.1.6          # stdio, for an MCP client
+docker run --rm -p 8000:8000 ghcr.io/deepcivic/procurement-grants-au:0.1.6 serve --http  # stateless HTTP on /mcp
 ```
 
 From source:
@@ -100,7 +100,7 @@ An MCP client configuration, with `uvx`:
 or with Docker:
 
 ```json
-{"mcpServers": {"procurement-grants-au": {"command": "docker", "args": ["run", "-i", "--rm", "ghcr.io/deepcivic/procurement-grants-au:0.1.5"]}}}
+{"mcpServers": {"procurement-grants-au": {"command": "docker", "args": ["run", "-i", "--rm", "ghcr.io/deepcivic/procurement-grants-au:0.1.6"]}}}
 ```
 
 `PROCUREMENT_GRANTS_AU_KB` points the server at another knowledge base file of the same schema.

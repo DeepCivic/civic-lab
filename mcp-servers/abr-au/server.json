@@ -3,7 +3,7 @@
   "name": "io.github.DeepCivic/abr-au",
   "title": "ABN Lookup (unofficial client)",
   "description": "Unofficial. Check and look up ABNs and ACNs on the Australian Business Register. Key optional.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "repository": {
     "url": "https://github.com/DeepCivic/civic-lab",
     "source": "github",
@@ -13,7 +13,7 @@
     {
       "registryType": "pypi",
       "identifier": "abr-au",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
@@ -30,7 +30,7 @@
     },
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/deepcivic/abr-au:0.1.1",
+      "identifier": "ghcr.io/deepcivic/abr-au:0.1.2",
       "transport": {
         "type": "stdio"
       },

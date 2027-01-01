@@ -1,6 +1,6 @@
 [project]
 name = "abr-au"
-version = "0.1.1"
+version = "0.1.2"
 description = "MCP server for Australian Business Register (ABN Lookup) data: offline ABN/ACN validation, a local bulk-extract index, and optional live ABR web services."
 readme = "README.md"
 license = "Apache-2.0"

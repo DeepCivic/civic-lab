@@ -3,7 +3,7 @@
   "name": "io.github.DeepCivic/ism-requirements-au",
   "title": "Australian ISM requirements and authorisation readiness",
   "description": "ISM, Essential Eight and PSPF cyber security controls for Australian Government systems. Not IRAP.",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "repository": {
     "url": "https://github.com/DeepCivic/civic-lab",
     "source": "github",
@@ -13,7 +13,7 @@
     {
       "registryType": "pypi",
       "identifier": "ism-requirements-au",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
@@ -21,7 +21,7 @@
     },
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/deepcivic/ism-requirements-au:0.1.2",
+      "identifier": "ghcr.io/deepcivic/ism-requirements-au:0.2.0",
       "runtimeHint": "docker",
       "runtimeArguments": [
         {

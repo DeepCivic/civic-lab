@@ -14,6 +14,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Annotated, Any, Literal, TypeVar
 
+from mcp.types import ToolAnnotations
 from pydantic import Field
 
 try:  # mcp >= 2
@@ -58,6 +59,11 @@ present results as official ABR statements.
 """
 
 mcp = _Server("abr", instructions=INSTRUCTIONS)
+READS = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
+# These can ask the live ABN Lookup service, when a GUID is set.
+READS_ABR = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=True)
+# Downloads the public extract, and a finished build replaces the index already there.
+BUILDS = ToolAnnotations(readOnlyHint=False, destructiveHint=True, idempotentHint=False, openWorldHint=True)
 _service: AbrService | None = None
 _builds = _jobs.Builds()
 _HTTP = False
@@ -97,7 +103,7 @@ SOURCE_HELP = (
 )
 
 
-@mcp.tool()
+@mcp.tool(title="Check an ABN's digits", annotations=READS)
 @anticipated
 def validate_abn(
     abn: Annotated[str, Field(description="ABN in any format, e.g. '51 824 753 556' or 'ABN: 51-824-753-556'.")],
@@ -113,7 +119,7 @@ def validate_abn(
     return _validate_abn(abn)
 
 
-@mcp.tool()
+@mcp.tool(title="Check an ACN's digits", annotations=READS)
 @anticipated
 def validate_acn(
     acn: Annotated[str, Field(description="ACN or ARBN in any format, e.g. '004 085 616'.")],
@@ -127,7 +133,7 @@ def validate_acn(
     return _validate_acn(acn)
 
 
-@mcp.tool()
+@mcp.tool(title="Look up an ABN", annotations=READS_ABR)
 @anticipated
 def lookup_abn(
     abn: Annotated[str, Field(description="ABN in any format.")],
@@ -144,7 +150,7 @@ def lookup_abn(
     return service().lookup_abn(abn, source)
 
 
-@mcp.tool()
+@mcp.tool(title="Look up many ABNs", annotations=READS_ABR)
 @anticipated
 def lookup_abns(
     abns: Annotated[list[str], Field(description="ABNs in any format (up to 1000 local, 25 web).")],
@@ -159,7 +165,7 @@ def lookup_abns(
     return service().lookup_abns(abns, source)
 
 
-@mcp.tool()
+@mcp.tool(title="Look up an ACN", annotations=READS_ABR)
 @anticipated
 def lookup_acn(
     acn: Annotated[str, Field(description="ACN in any format.")],
@@ -169,7 +175,7 @@ def lookup_acn(
     return service().lookup_acn(acn, source)
 
 
-@mcp.tool()
+@mcp.tool(title="Search business names", annotations=READS_ABR)
 @anticipated
 def search_names(
     name: Annotated[str, Field(description="Entity, business or trading name to search for.")],
@@ -201,7 +207,7 @@ def search_names(
                                   limit=limit, source=source)
 
 
-@mcp.tool()
+@mcp.tool(title="Show which registers are available", annotations=READS)
 @anticipated
 def register_status() -> dict[str, Any]:
     """Report which ABR backends are available, the extract date and age,
@@ -215,7 +221,7 @@ def register_status() -> dict[str, Any]:
     return out
 
 
-@mcp.tool()
+@mcp.tool(title="Build a local ABN index", annotations=BUILDS)
 @anticipated
 def build_index(
     start: Annotated[bool, Field(description="false: return the plan (download, estimated size, free disk). "
@@ -250,7 +256,7 @@ def build_index(
     return {"started": True, "index_build": job, "next": "Check register_status for progress."}
 
 
-@mcp.tool()
+@mcp.tool(title="Explain ABR codes", annotations=READS)
 @anticipated
 def explain_codes() -> dict[str, Any]:
     """Code tables: ABN status, GST status, name types, states, and the entity
@@ -275,6 +281,10 @@ def main() -> None:
     else:
         mcp.settings.host, mcp.settings.port = host, port
         mcp.settings.stateless_http = True
+        if host not in ("127.0.0.1", "localhost", "::1"):
+            # 1.x chose its localhost-only Host check when the server object was built, before the host was known. Left on,
+            # it answers 421 to every client that uses the real hostname. 2.x makes this choice itself, from the host.
+            mcp.settings.transport_security = None
         mcp.run(transport="streamable-http")
 
 

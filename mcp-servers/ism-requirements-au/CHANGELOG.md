@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0 (unreleased)
+
+- **A project can be sent instead of read from disk.** `review_project` and `authorisation_readiness` take `files`, a list of
+  paths and contents, in place of `path`, for a server that can't see the project because it is hosted. The same files give the
+  same findings either way. Nothing sent is written to disk or kept, so `since` and finding ids in `interrogate` work only
+  for reviews by path. A file named without its contents is reported in `coverage.names_sent_without_content`.
+- **`serve --http` is stateless.** Every request stands on its own, so a host can run several copies or restart one without
+  breaking a conversation. Until now a client had to keep its session id and reach the same copy each time.
+- **Every tool has a title and says what it does to your data**, so a client can tell which tools only read. All 19 only read.
+- `path` is now optional, so `entity_type` comes first in the Python functions. Calls over MCP name their arguments and are
+  unaffected.
+
 ## 0.1.2 (2027-01-01)
 
 - Published to PyPI as `ism-requirements-au`, as well as the Docker image, so an MCP client can run it with `uvx` and no Docker.
