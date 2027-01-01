@@ -31,6 +31,7 @@ catches**, so show its tests pass in both directions before and after
 | `mcp-servers/<name>/` | One independent Python package per server: its own `pyproject.toml`, tests, README, NOTICE, and usually a Dockerfile and `server.json` |
 | `.github/workflows/mcp-servers.yml` | CI. Discovers every `mcp-servers/*/pyproject.toml`; tests on Linux, macOS and Windows; launches each server over stdio |
 | `.github/workflows/mcp-release.yml` | Release on a `<package>-v<version>` tag |
+| `.github/workflows/data-pr.yml` | Runs on every pull request: each snapshot matches its `manifest.json`, and a data-bot pull request changes only `mcp-servers/*/src/*/data/*.json` and that server's `NOTICE` attribution lines ([`data_pr_check.py`](.github/scripts/data_pr_check.py)) |
 | `.github/CODEOWNERS` | Asks for the maintainer's review of data paths and `.github/` |
 | `.github/scripts/mcp_smoke.py` | Starts a server as a client would and lists its tools |
 | `agents/` | Rules for agents working here |
