@@ -23,6 +23,7 @@ Source = Literal["dfat", "abf"]
 SubjectType = Literal["any", "individual", "organisation", "vessel", "sponsor"]
 MAX_MATCHES = 10
 MAX_BATCH = 100
+MAX_HOSTED_NAMES = 200  # each is compared with every listing, which takes about a hundredth of a second
 RANK = {"low": 1, "medium": 2, "high": 3}
 LABEL = {v: k for k, v in RANK.items()}
 
@@ -115,6 +116,7 @@ class Screener:
         self.root = root
         self._ds: dict[str, store.Dataset] = {}
         self._index: dict[str, dict[str, Any]] = {}
+        self.hosted = False  # set when serving over HTTP, where anyone can ask
 
     # -- datasets -----------------------------------------------------------------------------
 
@@ -187,8 +189,15 @@ class Screener:
         mid-call."""
         return {s: self.dataset(s) for s in store.SOURCES if sources in ("all", s)}
 
+    def _limit(self, subjects: list[Subject]) -> None:
+        names = sum(1 + len(s.aliases) for s in subjects)
+        if self.hosted and names > MAX_HOSTED_NAMES:
+            raise ValueError(f"this server compares up to {MAX_HOSTED_NAMES} names per call, counting aliases, and was sent {names}, so "
+                             "nothing was screened. Send them in smaller groups")
+
     def screen(self, subject: Subject, sources: str = "all", at: dt.datetime | None = None,
                datasets: dict[str, store.Dataset | None] | None = None) -> dict[str, Any]:
+        self._limit([subject])
         at = at or store.now()
         datasets = self.datasets(sources) if datasets is None else datasets
         for label, value in (("sanctioned_from", subject.sanctioned_from), ("sanctioned_to", subject.sanctioned_to)):
@@ -215,6 +224,7 @@ class Screener:
     def screen_many(self, subjects: list[Subject], sources: str = "all", at: dt.datetime | None = None) -> dict[str, Any]:
         if not 1 <= len(subjects) <= MAX_BATCH:
             raise ValueError(f"send between 1 and {MAX_BATCH} subjects per call")
+        self._limit(subjects)
         at = at or store.now()
         datasets = self.datasets(sources)
         results = []

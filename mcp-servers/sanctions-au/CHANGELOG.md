@@ -15,6 +15,9 @@
   read, and the GLEIF tools are marked as contacting an outside service.
 - **`serve --http` answers to a real hostname on MCP SDK 1.x.** With `HOST` set to anything other than loopback it started, but
   answered 421 to every client using that hostname. On SDK 2.x it already worked.
+- **`serve --http` compares up to 200 names per call**, counting aliases. Each is compared with every listing, so one request with
+  thousands of aliases kept the server busy for most of a minute. A call over the limit is refused whole, and says that nothing was
+  screened. There is no limit over stdio.
 
 ## 0.3.2 (2027-01-01)
 

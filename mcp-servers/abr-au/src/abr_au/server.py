@@ -73,6 +73,7 @@ def service() -> AbrService:
     global _service
     if _service is None:
         _service = AbrService()
+        _service.hosted = _HTTP
     return _service
 
 

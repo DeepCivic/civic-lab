@@ -7,7 +7,7 @@ from conftest import dfat_row, make_xlsx
 
 from sanctions_au import dfat, store
 from sanctions_au.match import TIER_EXACT, TIER_SIMILAR, Query, make_name, romanised
-from sanctions_au.service import MAX_BATCH, Screener, Subject
+from sanctions_au.service import MAX_BATCH, MAX_HOSTED_NAMES, Screener, Subject
 
 
 def screen(root, sources="all", **subject):
@@ -337,3 +337,16 @@ def test_details_no_name_on_the_listing_has_still_conflict(alias_details):
     # One word from each of two aliases' addresses is not an address match.
     (m,) = screen(alias_details, name="Rufus Kettering", address="Juniper Lantern")["dfat"]["matches"]
     assert m["confidence"] == "medium"
+
+
+def test_a_hosted_server_limits_the_names_in_one_call_and_says_nothing_was_screened(root):
+    hosted, own = Screener(root), Screener(root)
+    hosted.hosted = True
+    many = [f"Nobody Listed {i}" for i in range(MAX_HOSTED_NAMES)]
+    with pytest.raises(ValueError, match="nothing was screened"):
+        hosted.screen(Subject(name="Kellan Dresdorf", aliases=many))
+    with pytest.raises(ValueError, match="nothing was screened"):  # the whole call, so that no subject is missed quietly
+        hosted.screen_many([Subject(name="Kellan Dresdorf", aliases=many[:3])] * 51)
+    allowed = [Subject(name="Kellan Dresdorf", aliases=many[:1])] * MAX_BATCH
+    assert hosted.screen_many(allowed)["summary"] == own.screen_many(allowed)["summary"] == {"subjects": MAX_BATCH, "potential_match": MAX_BATCH}
+    assert own.screen(Subject(name="Kellan Dresdorf", aliases=many))["overall"] == "potential_match"

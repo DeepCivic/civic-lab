@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections import Counter
 from functools import lru_cache
 from importlib import resources
 
@@ -43,14 +44,14 @@ class KB:
                 if sid in e.get("derived_from", []) or any(c["source"] == sid or c.get("quote_source") == sid for c in e["citations"])]
 
     def search(self, query: str, limit: int = 20) -> list[dict]:
-        terms = [t for t in re.findall(r"[\w.]+", query.lower()) if len(t) > 1]
+        terms = Counter(t for t in re.findall(r"[\w.]+", query.lower()) if len(t) > 1)  # counted, so a repeated word is looked for once
         if not terms:
             return []
         hits = []
 
         def score(text: str) -> int:
             low = text.lower()
-            return sum(low.count(t) for t in terms) if all(t in low for t in terms) else 0
+            return sum(n * low.count(t) for t, n in terms.items()) if all(t in low for t in terms) else 0
 
         for e in self._entries.values():
             blob = " ".join([e["id"], e["title"], " ".join(e["provisions"]), e.get("requirement", ""), e.get("concern", ""),

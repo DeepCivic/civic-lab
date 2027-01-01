@@ -86,3 +86,8 @@ def test_applicability_digital_id_layer():
     assert r["likely_app_entity"] is False and r["digital_id"]["applies"]
     assert {c["pinpoint"] for c in r["digital_id"]["citations"]} == {"s 35", "s 28(2)(b)"}
     assert "digital_id" not in server.assess_applicability("company", annual_turnover_aud=5_000_000)
+
+
+def test_a_repeated_search_word_counts_each_time_but_is_looked_for_once():
+    once, many = server.search_kb("tracking pixel"), server.search_kb("tracking " * 200_000 + "pixel")  # this took minutes
+    assert once and {h["id"] for h in once} == {h["id"] for h in many}

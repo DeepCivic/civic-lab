@@ -35,7 +35,7 @@ All by environment variable, in the same style as the sibling servers (a flag is
 | `SANCTIONS_ENABLE_GLEIF` | **off** | The twelve GLEIF tools. They send queries to `api.gleif.org`. |
 | `SANCTIONS_DATA_DIR` | `~/.local/share/sanctions-au` (`%LOCALAPPDATA%\sanctions-au` on Windows) | Where the snapshots live. |
 | `SANCTIONS_DFAT_MAX_AGE_DAYS`, `SANCTIONS_ABF_MAX_AGE_DAYS` | 7, 35 | Days before a staleness warning. |
-| `MCP_TRANSPORT`, `HOST`, `PORT` | stdio, `127.0.0.1`, `8000` | Streamable HTTP, as `serve --http`. |
+| `MCP_TRANSPORT`, `HOST`, `PORT` | stdio, `127.0.0.1`, `8000` | Streamable HTTP, as `serve --http`. Over HTTP, one call can compare up to 200 names, counting aliases. |
 
 A group that is switched off is **not offered to the client at all**, and the server instructions describe only what is on.
 The two switches are independent: GLEIF alone, screening alone, or both. With both off the server starts, says so on

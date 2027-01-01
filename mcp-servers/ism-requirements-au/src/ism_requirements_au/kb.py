@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections import Counter
 from functools import lru_cache
 from importlib import resources
 
@@ -127,7 +128,7 @@ class KB:
         return self.data["sources"]
 
     def search(self, query: str, limit: int = 20) -> list[dict]:
-        terms = [t for t in re.findall(r"[\w.-]+", query.lower()) if len(t) > 1]
+        terms = Counter(t for t in re.findall(r"[\w.-]+", query.lower()) if len(t) > 1)  # counted, so a repeated word is looked for once
         if not terms:
             return []
         hits = []
@@ -136,7 +137,7 @@ class KB:
             sec = self.data["sections"][raw["g"]]
             blob = f"{cid} {raw['s']} {raw['t']} {sec['section']}".lower()
             if all(t in blob for t in terms):
-                hits.append((sum(blob.count(t) for t in terms) + (5 if cid.lower() in terms else 0), cid))
+                hits.append((sum(n * blob.count(t) for t, n in terms.items()) + (5 if cid.lower() in terms else 0), cid))
         hits.sort(key=lambda h: (-h[0], h[1]))
         return [{"id": cid, "topic": self.data["controls"][cid]["t"], "statement": self.data["controls"][cid]["s"]} for _, cid in hits[:limit]]
 

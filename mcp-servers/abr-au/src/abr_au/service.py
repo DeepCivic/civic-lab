@@ -32,6 +32,7 @@ from .codes import (
 )
 from .identifiers import acn_is_valid, format_abn, format_acn, validate_abn, validate_acn
 from .index import IndexScope, IndexUnavailable, LocalIndex
+from .names import name_key
 from .web import AbrWebClient, WebError
 
 SOURCES = ("auto", "local", "web")
@@ -75,10 +76,21 @@ def iso_date(value: str) -> str:
     return v
 
 
+def _too_broad(name: str) -> str | None:
+    """Why a search by words would take a hosted server too long. One letter matches millions of names, and each more word
+    is another pass over them."""
+    words = name_key(name).split()
+    single = sum(len(w) == 1 for w in words)
+    if len(words) > 10 or single > 3 or (words and single == len(words)):
+        return "This server searches by words for up to 10 words, at most three of them single letters, and at least one longer"
+    return None
+
+
 class AbrService:
     def __init__(self, index: LocalIndex | None = None, web: AbrWebClient | None = None) -> None:
         self.index = index or LocalIndex()
         self.web = web or AbrWebClient()
+        self.hosted = False  # set when serving over HTTP, where anyone can ask
 
     # ── provenance ──────────────────────────────────────────────────────────
 
@@ -419,7 +431,10 @@ class AbrService:
         use_local, use_web = self._resolve(source)
         web_limit = min(limit * 3, 200)
         if use_local:
-            out = self.index.search(name, mode=mode, state=state, postcode=postcode,
+            too_broad = _too_broad(name) if self.hosted and mode != "exact" else None
+            if too_broad and mode == "tokens":
+                raise ValueError(too_broad)
+            out = self.index.search(name, mode="exact" if too_broad else mode, state=state, postcode=postcode,
                                     active_only=active_only, name_types=types, limit=limit)
             for hit in out["results"]:
                 hit["abn_formatted"] = format_abn(hit["abn"])
@@ -428,6 +443,8 @@ class AbrService:
                    "provenance": self._local_provenance(self._local_meta() or {}),
                    "caveats": [CAVEATS["name_match"], CAVEATS["snapshot"]]}
             res["caveats"] += self._scope_caveats(res["provenance"])
+            if too_broad:
+                res["caveats"].append(f"Only the exact name was searched for. {too_broad}")
             if not out["key"]:
                 res["note"] = ("The name contains only legal-form words (e.g. PTY, LTD) or "
                                "punctuation, which matching ignores; add distinctive words.")

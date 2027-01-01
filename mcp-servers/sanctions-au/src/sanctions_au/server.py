@@ -98,6 +98,7 @@ class _SanctionsServer(_Server):
 
 mcp = _SanctionsServer("sanctions", instructions=INSTRUCTIONS)
 _screener: Screener | None = None
+_HTTP = False
 F = TypeVar("F", bound=Callable[..., Any])
 
 
@@ -105,6 +106,7 @@ def screener() -> Screener:
     global _screener
     if _screener is None:
         _screener = Screener()
+        _screener.hosted = _HTTP
     return _screener
 
 
@@ -218,7 +220,8 @@ if not (config.screening_enabled() or config.gleif_enabled()):
 def main() -> None:
     """Serve over stdio, or streamable-HTTP (stateless, /mcp) with --http or MCP_TRANSPORT=http
     on HOST (default 127.0.0.1) and PORT (default 8000)."""
-    http = "--http" in sys.argv or os.getenv("MCP_TRANSPORT", "").lower() in ("http", "streamable-http")
+    global _HTTP
+    http = _HTTP = "--http" in sys.argv or os.getenv("MCP_TRANSPORT", "").lower() in ("http", "streamable-http")
     if not http:
         mcp.run()
         return

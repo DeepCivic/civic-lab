@@ -12,6 +12,7 @@
   match, and nobody else was answered meanwhile. Over HTTP, each review now runs in a process of its own, two at a time,
   and is stopped after 35 seconds. The answer then says nothing was reviewed. On MCP SDK 1.x, a review no longer makes other
   callers wait for it to finish.
+- **Searching with the same word many times is fast.** A 30 KB query of one word repeated took about a second, and longer ones took longer. Results are the same.
 - **Every tool has a title and says what it does to your data**, so a client can tell which tools only read. All 14 only
   read, and `probe_deployment` is marked as contacting an outside site.
 
