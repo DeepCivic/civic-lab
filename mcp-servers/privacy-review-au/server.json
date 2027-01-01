@@ -3,7 +3,7 @@
   "name": "io.github.DeepCivic/privacy-review-au",
   "title": "Australian privacy review (APPs)",
   "description": "Check code and documents against the Australian Privacy Principles (Privacy Act). Not legal advice.",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "repository": {
     "url": "https://github.com/DeepCivic/civic-lab",
     "source": "github",
@@ -13,7 +13,7 @@
     {
       "registryType": "pypi",
       "identifier": "privacy-review-au",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
@@ -29,7 +29,7 @@
     },
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/deepcivic/privacy-review-au:0.2.2",
+      "identifier": "ghcr.io/deepcivic/privacy-review-au:0.3.0",
       "runtimeHint": "docker",
       "runtimeArguments": [
         {

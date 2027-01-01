@@ -7,12 +7,14 @@ Run with:  ism-requirements-au                                 (stdio)
 
 from __future__ import annotations
 
+import asyncio
 import functools
 from collections.abc import Callable
 from pathlib import Path
 from typing import Annotated, Any, Literal, TypeVar
 
-from pydantic import Field
+from mcp.types import ToolAnnotations
+from pydantic import BaseModel, Field
 
 try:  # mcp >= 2
     from mcp.server.mcpserver import MCPServer as _Server
@@ -26,6 +28,7 @@ except ImportError:  # mcp 1.x
     _MCP_V2 = False
 
 from . import annex as _annex
+from . import apart as _apart
 from . import kb as _kb
 from . import profile as _pr
 from . import review as _rv
@@ -38,9 +41,10 @@ it works out which obligations and controls apply, reviews the repository for wh
 evidence as the system is built. It is read-only and offline; you (the agent) write any files from its output.
 
 How to use it well:
-- Start with review_project: pass the repository path, the system's classification, the entity type and the lifecycle phase
+- Start with review_project: pass the repository path (or files, the contents, when the server can't see the project, as when
+  it is hosted), the system's classification, the entity type and the lifecycle phase
   the team is in. It returns counts first, then the top findings at four levels (blocker, gap, plan, info). Page with
-  level/offset, or ask for detail=full. Pass since=<run_id> to see only what changed.
+  level/offset, or ask for detail=full. Pass since=<run_id> to see only what changed (reviews by path only).
 - Answer what you can from the material before asking the user: read the documents the review lists as unread, then ask only
   about what the repository cannot show. Findings with confidence 'low' are absence findings: 'not found here', not 'not done'.
 - interrogate takes a finding id, control id (ISM-0041), rule or heuristic id, precondition, obligation or Essentials action
@@ -56,7 +60,10 @@ How to use it well:
 """
 
 mcp = _Server("ism-requirements-au", instructions=INSTRUCTIONS)
+# Every tool here only reads, answers the same way each time and contacts nothing outside.
+READS = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
 F = TypeVar("F", bound=Callable[..., Any])
+_HTTP = False  # set when serving over HTTP, where files that are sent come from strangers
 
 
 def anticipated(fn: F) -> F:
@@ -70,11 +77,25 @@ def anticipated(fn: F) -> F:
     return wrapper  # type: ignore[return-value]
 
 
+def review_tool(title: str) -> Callable[[F], F]:
+    """A tool that can take many seconds. SDK 2.x gives every tool a thread. 1.x runs them where it answers requests, which
+    would leave everyone else waiting, so there the tool is handed to a thread."""
+    def add(fn: F) -> F:
+        @functools.wraps(fn)
+        async def in_a_thread(*args: Any, **kwargs: Any) -> Any:
+            return await asyncio.to_thread(fn, *args, **kwargs)
+
+        mcp.tool(title=title, annotations=READS)(fn if _MCP_V2 else in_a_thread)
+        return fn
+
+    return add
+
+
 def check_path(path: str) -> Path:
     p = Path(path).expanduser().resolve()
     roots = allowed_roots()
     if roots and not is_within(p, roots):
-        raise PermissionError(f"{p} is outside the directories this server may read ({ROOTS_ENV})")
+        raise PermissionError(f"{p} is outside the directories this server may read ({ROOTS_ENV}). Where a tool takes files, send the contents instead")
     return p
 
 
@@ -86,6 +107,23 @@ Phase = Annotated[Literal["define", "select", "implement", "assess", "authorise"
                   Field(description="The ISM risk management step the team is in. Controls that bite later are reported as 'plan'")]
 Manifest = Annotated[str | None, Field(description="Path to the tracking manifest (default .ism/controls.yaml under the project)")]
 ManifestYaml = Annotated[str | None, Field(description="The manifest content itself, if you have it and not a path")]
+
+
+class ProjectFile(BaseModel):
+    path: str = Field(description="Path relative to the project folder, such as src/app.py")
+    content: str | None = Field(default=None, description="The file's text. Leave it out for a file you are only naming (a PDF, or one too large to send): "
+                                                          "the review then says it was not read")
+
+
+ProjectPath = Annotated[str | None, Field(description="Absolute path of the repository (and documents) on the machine the server runs on; /work in the container. Use files if the server can't see it")]
+Files = Annotated[list[ProjectFile] | None, Field(description="The project's files, instead of path. Send code, configuration, CI files and documents, and leave out dependencies and build "
+                                                              "output. Nothing sent is stored. A request over HTTP holds about 4 MB")]
+
+
+def _sent(path: str | None, files: list[ProjectFile] | None) -> list[tuple[str, str | None]] | None:
+    if (path is None) == (files is None):
+        raise ValueError("pass either path (a folder this server can read) or files (their contents)")
+    return None if files is None else [(f.path, f.content) for f in files]
 
 
 def _load() -> _kb.KB:
@@ -108,7 +146,7 @@ def _control_brief(c: dict, limit: int = 160) -> dict:
 
 
 # ---- applicability and scope ---------------------------------------------------------------------------------------------
-@mcp.tool()
+@mcp.tool(title="Check which obligations apply", annotations=READS)
 @anticipated
 def assess_applicability(entity_type: EntityType, classification: Classification = "PROTECTED", hosting: Hosting = "unknown",
                          provides_cloud_service: bool = False, provides_gateway: bool = False, supplies_government: bool = True,
@@ -119,7 +157,7 @@ def assess_applicability(entity_type: EntityType, classification: Classification
                                     apra_regulated, critical_infrastructure)
 
 
-@mcp.tool()
+@mcp.tool(title="Scope the ISM controls", annotations=READS)
 @anticipated
 def scope_system(classification: Classification = "PROTECTED", e8_target: Annotated[Literal["none", "ML1", "ML2", "ML3"], Field(description="Essential Eight target; ML2 for non-corporate Commonwealth entities")] = "none",
                  features: Annotated[list[Literal["email", "gateway", "transfer"]] | None, Field(description="Extra areas in scope: email, gateway, data transfer")] = None,
@@ -130,17 +168,20 @@ def scope_system(classification: Classification = "PROTECTED", e8_target: Annota
 
 
 # ---- review ----------------------------------------------------------------------------------------------------------------
-def _run(path: str, classification: str, entity_type: str, hosting: str, phase: str, provides_cloud_service: bool, provides_gateway: bool,
+def _run(path: str | None, files: list[ProjectFile] | None, classification: str, entity_type: str, hosting: str, phase: str, provides_cloud_service: bool, provides_gateway: bool,
          supplies_government: bool, apra_regulated: bool, critical_infrastructure: bool, exclude: list[str] | None) -> dict:
-    return _rv.build(_load(), check_path(path), classification=classification, entity_type=entity_type, hosting=hosting, phase=phase,
-                     provides_cloud_service=provides_cloud_service, provides_gateway=provides_gateway, supplies_government=supplies_government,
-                     apra_regulated=apra_regulated, critical_infrastructure=critical_infrastructure, exclude=exclude)
+    sent = _sent(path, files)
+    how = dict(classification=classification, entity_type=entity_type, hosting=hosting, phase=phase, provides_cloud_service=provides_cloud_service,
+               provides_gateway=provides_gateway, supplies_government=supplies_government, apra_regulated=apra_regulated,
+               critical_infrastructure=critical_infrastructure, exclude=exclude)
+    if sent is None:
+        return _rv.build(_load(), check_path(path), **how)  # in this process, which keeps the findings for interrogate and since
+    return (_apart.run if _HTTP else _apart.here)({"files": sent, **how})
 
 
-@mcp.tool()
+@review_tool("Review a project against the ISM")
 @anticipated
-def review_project(path: Annotated[str, Field(description="Absolute path of the repository (and documents) to review; /work in the container")],
-                   entity_type: EntityType, classification: Classification = "PROTECTED", hosting: Hosting = "unknown", phase: Phase = "implement",
+def review_project(entity_type: EntityType, path: ProjectPath = None, files: Files = None, classification: Classification = "PROTECTED", hosting: Hosting = "unknown", phase: Phase = "implement",
                    level: Annotated[Literal["all", "blocker", "gap", "plan", "info"], Field(description="Show one level only")] = "all",
                    limit: Annotated[int, Field(ge=1, le=100, description="Findings per level")] = 5, offset: Annotated[int, Field(ge=0)] = 0,
                    detail: Annotated[Literal["summary", "full"], Field(description="'full' returns every finding with evidence, coverage and open questions")] = "summary",
@@ -150,18 +191,20 @@ def review_project(path: Annotated[str, Field(description="Absolute path of the 
                    exclude: Annotated[list[str] | None, Field(description="Relative paths to skip")] = None) -> dict:
     """START HERE. Scan code, infrastructure-as-code, CI and documents against the ISM rules: findings by level (blocker, gap, plan, info), authorisation
     readiness, inferred Essentials domains, open questions, and what to build next in lifecycle order. Counts first; pages with level/offset."""
-    full = _run(path, classification, entity_type, hosting, phase, provides_cloud_service, provides_gateway, supplies_government,
+    if since and files is not None:
+        raise ValueError("since works with path only: findings from files you send are not kept. Compare the finding ids with the earlier review's; they stay the same while the evidence does")
+    full = _run(path, files, classification, entity_type, hosting, phase, provides_cloud_service, provides_gateway, supplies_government,
                 apra_regulated, critical_infrastructure, exclude)
     return _rv.compact(full, level=level, limit=limit, offset=offset, detail=detail, since=since)
 
 
-@mcp.tool()
+@review_tool("Check authorisation readiness")
 @anticipated
-def authorisation_readiness(path: str, entity_type: EntityType, classification: Classification = "PROTECTED", hosting: Hosting = "unknown",
+def authorisation_readiness(entity_type: EntityType, path: ProjectPath = None, files: Files = None, classification: Classification = "PROTECTED", hosting: Hosting = "unknown",
                             phase: Phase = "assess", provides_cloud_service: bool = False, provides_gateway: bool = False) -> dict:
     """The authorisation preconditions checklist (system security plan and annex, incident response plan, continuous monitoring plan, risk
     management plan, authorisation to operate, register entry, IRAP report) with what each is missing, and the obligations that route to them."""
-    full = _run(path, classification, entity_type, hosting, phase, provides_cloud_service, provides_gateway, True, False, False, None)
+    full = _run(path, files, classification, entity_type, hosting, phase, provides_cloud_service, provides_gateway, True, False, False, None)
     k = _load()
     ready = {k_: v for k_, v in full["readiness"].items() if k_ in ("ready_to_proceed_to_authorisation", "not_assessed")}
     return {"phase": phase, **ready, "preconditions": [
@@ -170,7 +213,7 @@ def authorisation_readiness(path: str, entity_type: EntityType, classification: 
         "note": "Found by file name or heading only; confirm the content meets the control. Documents held outside the repository are not visible."}
 
 
-@mcp.tool()
+@mcp.tool(title="Explain a finding, control or rule", annotations=READS)
 @anticipated
 def interrogate(id: Annotated[str, Field(description="A finding id (F-xxxxxxxx) from a review in this session, a control (ISM-0041), rule or heuristic (R-.., H-..), precondition (PRE-..), obligation (PSPF-.., DIR-..) or Essentials action (IT.IDE-01.2)")]) -> dict:
     """One finding, control, rule, heuristic, precondition, obligation or Essentials action: the requirement verbatim, evidence for and against,
@@ -181,7 +224,8 @@ def interrogate(id: Annotated[str, Field(description="A finding id (F-xxxxxxxx) 
         key = "F-" + key[2:].lower()
         f = _rv.find_finding(key)
         if f is None:
-            raise ValueError("unknown finding id; finding ids last for the life of this server process. Run review_project first.")
+            raise ValueError("unknown finding id. Ids from a review by path last for the life of this server process; findings from files you send are not kept. "
+                             "Pass the finding's rule instead (R-.., H-.. or PRE-..)")
         e = k.entry(f["rule"])
         pre = k.precondition(f["rule"])
         out: dict = {"finding": f}
@@ -223,7 +267,7 @@ def interrogate(id: Annotated[str, Field(description="A finding id (F-xxxxxxxx) 
 
 
 # ---- lookup --------------------------------------------------------------------------------------------------------------------
-@mcp.tool()
+@mcp.tool(title="Get control text", annotations=READS)
 @anticipated
 def get_control(ids: Annotated[list[str], Field(description="ISM control ids, e.g. ['ISM-0041', 'ISM-1504'] (up to 25)")]) -> list[dict]:
     """Verbatim control text with revision, last-updated month, classification baselines, Essential Eight levels, Essentials actions, section and rules."""
@@ -238,14 +282,14 @@ def get_control(ids: Annotated[list[str], Field(description="ISM control ids, e.
     return out
 
 
-@mcp.tool()
+@mcp.tool(title="Search controls", annotations=READS)
 @anticipated
 def search_controls(query: Annotated[str, Field(description="Words that must all appear in the control id, statement or topic")], limit: Annotated[int, Field(ge=1, le=50)] = 10) -> list[dict]:
     """Find controls by words in their text or topic. Returns ids with truncated statements."""
     return [{**h, "statement": h["statement"].replace("\n", " ")[:160]} for h in _load().search(query, limit)]
 
 
-@mcp.tool()
+@mcp.tool(title="Get a PSPF obligation", annotations=READS)
 @anticipated
 def get_obligation(id: Annotated[str | None, Field(description="e.g. PSPF-14-E8-ML2; omit to list all")] = None) -> Any:
     """PSPF Release 2026 obligations that route to the ISM (sections 13 to 15 and Direction 002-2026), as paraphrase with short verified quotations and what each means for a project."""
@@ -258,7 +302,7 @@ def get_obligation(id: Annotated[str | None, Field(description="e.g. PSPF-14-E8-
     return o
 
 
-@mcp.tool()
+@mcp.tool(title="Get an Essentials action", annotations=READS)
 @anticipated
 def get_essentials_action(id: Annotated[str | None, Field(description="e.g. IT.IDE-01.2; omit to list the domains and counts")] = None,
                           domain: Annotated[str | None, Field(description="List actions in one domain")] = None) -> Any:
@@ -279,7 +323,7 @@ def get_essentials_action(id: Annotated[str | None, Field(description="e.g. IT.I
     return {"domains": counts, "actions": len(k.essentials), "with_ism_controls": sum(1 for a in k.essentials.values() if a["ism"])}
 
 
-@mcp.tool()
+@mcp.tool(title="List controls changed in this release", annotations=READS)
 @anticipated
 def diff_release(limit: Annotated[int, Field(ge=1, le=200)] = 50) -> dict:
     """Controls changed in the release this server carries (their 'updated' month equals the release month), by guideline. Older releases are not bundled;
@@ -298,14 +342,14 @@ def diff_release(limit: Annotated[int, Field(ge=1, le=200)] = 50) -> dict:
 
 
 # ---- SSP annex ---------------------------------------------------------------------------------------------------------------
-@mcp.tool()
+@mcp.tool(title="Get the SSP annex schema", annotations=READS)
 @anticipated
 def ssp_annex_schema() -> dict:
     """The schema of ASD's SSP annex template (columns, value lists, version, source URL). Static and small; call once."""
     return _annex.schema()
 
 
-@mcp.tool()
+@mcp.tool(title="Draft the SSP annex columns", annotations=READS)
 @anticipated
 def draft_ssp_annex(manifest_path: Manifest = None, manifest_yaml: ManifestYaml = None, project: Annotated[str | None, Field(description="Project directory holding .ism/controls.yaml")] = None,
                     sections: Annotated[list[str] | None, Field(description="Only controls whose guideline, section or topic contains one of these")] = None,
@@ -316,7 +360,7 @@ def draft_ssp_annex(manifest_path: Manifest = None, manifest_yaml: ManifestYaml 
                         include_comments=include_comments, sheet=sheet)
 
 
-@mcp.tool()
+@mcp.tool(title="Get SSP annex merge steps", annotations=READS)
 @anticipated
 def ssp_annex_xlsx_instructions() -> list[str]:
     """Steps to merge the drafted CSV into ASD's xlsx template by Identifier, so the server never ships or writes the template."""
@@ -324,7 +368,7 @@ def ssp_annex_xlsx_instructions() -> list[str]:
 
 
 # ---- tracking ----------------------------------------------------------------------------------------------------------------
-@mcp.tool()
+@mcp.tool(title="Start a control tracking manifest", annotations=READS)
 @anticipated
 def track_plan(classification: Classification = "PROTECTED", e8_target: Literal["none", "ML1", "ML2", "ML3"] = "none",
                essentials_domains: Annotated[list[str] | None, Field(description="Confirmed Essentials domains; omit to leave empty")] = None,
@@ -333,7 +377,7 @@ def track_plan(classification: Classification = "PROTECTED", e8_target: Literal[
     return _tr.plan(_load(), classification, None if e8_target == "none" else e8_target, essentials_domains, "user", sections)
 
 
-@mcp.tool()
+@mcp.tool(title="Write a control tracking entry", annotations=READS)
 @anticipated
 def track_entry(control_id: str, status: Literal["implemented", "partial", "planned", "not_applicable", "risk_accepted"],
                 mechanism_kind: Literal["ci", "iac", "code", "config", "document", "process", "platform", "inherited"] = "process", mechanism_ref: str = "",
@@ -346,21 +390,21 @@ def track_entry(control_id: str, status: Literal["implemented", "partial", "plan
     return _tr.entry(_load(), control_id, status, mechanism_kind, mechanism_ref, evidence, fidelity, phase, responsibility, source, note)
 
 
-@mcp.tool()
+@mcp.tool(title="Find gaps in control tracking", annotations=READS)
 @anticipated
 def track_gaps(manifest_path: Manifest = None, manifest_yaml: ManifestYaml = None, project: str | None = None, limit: Annotated[int, Field(ge=1, le=200)] = 40) -> dict:
     """Rule-linked controls missing from the manifest, entries without evidence, and the count of applicable controls not declared."""
     return _tr.gaps(_load(), _manifest(manifest_path, manifest_yaml, project), limit=limit)
 
 
-@mcp.tool()
+@mcp.tool(title="Check tracked controls for ISM changes", annotations=READS)
 @anticipated
 def track_impact(manifest_path: Manifest = None, manifest_yaml: ManifestYaml = None, project: str | None = None) -> dict:
     """Manifest entries whose control text or revision changed since they were reviewed, and ids no longer in the ISM."""
     return _tr.impact(_load(), _manifest(manifest_path, manifest_yaml, project))
 
 
-@mcp.tool()
+@mcp.tool(title="Get a CI workflow for control tracking", annotations=READS)
 @anticipated
 def track_ci() -> dict:
     """A GitHub Actions workflow that runs 'ism-requirements-au verify' on the manifest (fetched from this repository with uvx; it is not on PyPI).
@@ -378,7 +422,7 @@ def _e8_limit(k: Any) -> list[str]:
     return [f"Essential Eight levels: {use}. A control added since carries none, whether or not it bears on a strategy."]
 
 
-@mcp.tool()
+@mcp.tool(title="Show knowledge base status", annotations=READS)
 @anticipated
 def kb_status() -> dict:
     """Knowledge base release, counts, sources and licences, level meanings and known limits. Static material is returned here once, not in every response."""
@@ -389,7 +433,7 @@ def kb_status() -> dict:
                        "guidance_quotations": sum(len(e.get("guidance", [])) for e in k.rules + k.heuristics)},
             "baseline_check": k.data["baseline_check"], "levels": _rv.LEVEL_MEANING, "phases": k.phases, "sources": k.sources(),
             "limits": [*_e8_limit(k),
-                       "Static analysis of one directory; absence findings are not proof of absence.",
+                       "Static analysis of one directory, or of the files sent; absence findings are not proof of absence.",
                        "PSPF requirement numbers are given only where the source states them unambiguously (0098); other obligations cite the section.",
                        "Guidance quotations are selected by relevance and checked for anchoring; they are not curated control by control.",
                        "Essential Eight strategy names are carried on rules where authored; the OSCAL data gives maturity level, not strategy.",
@@ -397,11 +441,14 @@ def kb_status() -> dict:
                        "Not an IRAP assessment and not legal advice."]}
 
 
+NO_PATH = "(no path given: ask for it, or send the contents as files if the server can't see the project)"
+
+
 # ---- prompts -----------------------------------------------------------------------------------------------------------------
 @mcp.prompt()
-def ism_requirements(path: str, entity_type: str = "non_corporate_commonwealth", classification: str = "PROTECTED", phase: str = "implement") -> str:
+def ism_requirements(path: str = "", entity_type: str = "non_corporate_commonwealth", classification: str = "PROTECTED", phase: str = "implement") -> str:
     """Derive the ISM requirements for a system, review its repository, and propose what to build and evidence next."""
-    return f"""Derive the ISM requirements for the system at {path} ({entity_type}, {classification}, phase: {phase}).
+    return f"""Derive the ISM requirements for the system at {path or NO_PATH} ({entity_type}, {classification}, phase: {phase}).
 
 1. assess_applicability: say whether the PSPF binds, whether Essential Eight Maturity Level Two is mandatory, and whether authorisation and IRAP apply.
 2. scope_system: report how many controls apply and where they concentrate. Do not list control text.
@@ -413,9 +460,9 @@ This is decision support, not an IRAP assessment."""
 
 
 @mcp.prompt()
-def irap_readiness(path: str, entity_type: str = "non_corporate_commonwealth", classification: str = "PROTECTED") -> str:
+def irap_readiness(path: str = "", entity_type: str = "non_corporate_commonwealth", classification: str = "PROTECTED") -> str:
     """Prepare for an IRAP assessment: preconditions, open findings, and the evidence an assessor will ask for."""
-    return f"""Prepare the system at {path} ({entity_type}, {classification}) for IRAP assessment.
+    return f"""Prepare the system at {path or NO_PATH} ({entity_type}, {classification}) for IRAP assessment.
 
 1. authorisation_readiness with phase 'assess': list each precondition as found, missing or found-but-unread, and read what is unread.
 2. review_project with phase 'assess' and detail=full for blockers and gaps. Walk the open questions; each says what evidence settles it.
@@ -425,10 +472,12 @@ Do not predict assessment outcomes; only an assessor sets those."""
 
 
 def _serve_http(host: str, port: int) -> None:
+    # Stateless: no request depends on an earlier one, so a host can run several copies, or restart one, mid-conversation.
     if _MCP_V2:
-        mcp.run("streamable-http", host=host, port=port)
+        mcp.run("streamable-http", host=host, port=port, stateless_http=True)
         return
     mcp.settings.host, mcp.settings.port = host, port
+    mcp.settings.stateless_http = True
     if host not in ("127.0.0.1", "localhost", "::1"):
         # 1.x chose its localhost-only Host check when the server object was built, before the host was known. Left on,
         # it answers 421 to every client that uses the real hostname. 2.x makes this choice itself, from the host.
@@ -437,9 +486,11 @@ def _serve_http(host: str, port: int) -> None:
 
 
 def main(http: bool = False, host: str = "127.0.0.1", port: int = 8000) -> None:
+    global _HTTP
     if http:
         if not allowed_roots():
             raise SystemExit(f"HTTP mode reads files on behalf of remote clients. Set {ROOTS_ENV} or pass --root DIR to limit which directories may be read.")
+        _HTTP = True
         _serve_http(host, port)
     else:
         mcp.run()

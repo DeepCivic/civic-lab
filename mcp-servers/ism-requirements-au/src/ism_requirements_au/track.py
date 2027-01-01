@@ -4,8 +4,10 @@
 from __future__ import annotations
 
 import hashlib
+import math
 import re
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -24,11 +26,27 @@ def text_sha256(statement: str) -> str:
     return hashlib.sha256(statement.encode("utf-8")).hexdigest()
 
 
+MAX_ITEMS = 500_000  # an entry for every ISM control is under 50,000
+
+
+def _size(item: Any, known: dict[int, float]) -> float:
+    """How many items there are once every YAML alias is written out. A few lines of aliases to aliases describe billions, which
+    would use up the server's memory as soon as anything printed or copied them."""
+    if not isinstance(item, (dict, list, tuple)):  # !!pairs makes tuples
+        return 1
+    if id(item) not in known:
+        known[id(item)] = math.inf  # until counted: an item that contains itself never ends
+        known[id(item)] = 1 + sum(_size(x, known) for x in (item.values() if isinstance(item, dict) else item))
+    return known[id(item)]
+
+
 def parse(text: str) -> dict:
     try:
         data = yaml.safe_load(text) or {}
     except yaml.YAMLError as exc:
         raise ValueError(f"manifest is not valid YAML: {exc}") from exc
+    if _size(data, {}) > MAX_ITEMS:
+        raise ValueError(f"manifest is too large: it holds more than {MAX_ITEMS:,} items once its YAML aliases are written out")
     if not isinstance(data, dict):
         raise ValueError("manifest must be a YAML mapping with 'ism_release', 'scope' and 'controls'")
     if data.get("controls") is None:

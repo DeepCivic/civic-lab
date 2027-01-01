@@ -68,9 +68,9 @@ def test_roots_restrict_reads(tmp_path, monkeypatch):
 
 
 def test_authorisation_readiness(bad_repo, clean_repo):
-    bad = server.authorisation_readiness(str(bad_repo), "non_corporate_commonwealth")
+    bad = server.authorisation_readiness(path=str(bad_repo), entity_type="non_corporate_commonwealth")
     assert not bad["ready_to_proceed_to_authorisation"] and any(p["if_missing"] for p in bad["preconditions"])
-    assert server.authorisation_readiness(str(clean_repo), "non_corporate_commonwealth", phase="assess")["ready_to_proceed_to_authorisation"]
+    assert server.authorisation_readiness(path=str(clean_repo), entity_type="non_corporate_commonwealth", phase="assess")["ready_to_proceed_to_authorisation"]
 
 
 def test_http_requires_roots(monkeypatch):

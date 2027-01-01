@@ -267,7 +267,7 @@ npx @modelcontextprotocol/inspector uv run abr-au
 ```
 
 CI ([mcp-servers.yml](https://github.com/DeepCivic/civic-lab/blob/main/.github/workflows/mcp-servers.yml)) tests every
-server in `mcp-servers/` on Linux, macOS and Windows, on the current stable
+server in `mcp-servers/` on Linux, on the current stable
 Python, the only version supported. It also launches each server over stdio
 and lists its tools.
 

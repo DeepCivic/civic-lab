@@ -61,8 +61,8 @@ released on its own, in the same way as
 [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers):
 
 - **CI** ([mcp-servers.yml](.github/workflows/mcp-servers.yml)) discovers
-  every `mcp-servers/*/pyproject.toml`. It tests each package on Linux, macOS
-  and Windows, on the current stable Python, the only version supported. It
+  every `mcp-servers/*/pyproject.toml`. It tests each package on Linux,
+  on the current stable Python, the only version supported. It
   also launches each server over stdio and lists its tools.
 - **Releases** ([mcp-release.yml](.github/workflows/mcp-release.yml)) run
   when you push a `<package>-v<version>` tag. A package with a `Dockerfile`

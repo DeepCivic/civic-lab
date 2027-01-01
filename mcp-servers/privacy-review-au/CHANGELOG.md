@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+- **A project can be sent instead of read from disk.** `review_project`, `interrogate`, `threshold_assessment` and
+  `scan_repository` take `files`, a list of paths and contents, in place of `path`, for a server that can't see the project
+  because it is hosted. The same files give the same findings either way. Nothing sent is written to disk or kept. A file named
+  without its contents is an open question (`content-not-sent`).
+- **`serve --http` is stateless.** Every request stands on its own, so a host can run several copies or restart one without
+  breaking a conversation. Until now a client had to keep its session id and reach the same copy each time.
+- **One request can't stop the server for everyone.** A file of a few kilobytes could be written so that a pattern took hours to
+  match, and nobody else was answered meanwhile. Over HTTP, each review now runs in a process of its own, two at a time,
+  and is stopped after 35 seconds. The answer then says nothing was reviewed. On MCP SDK 1.x, a review no longer makes other
+  callers wait for it to finish.
+- **Every tool has a title and says what it does to your data**, so a client can tell which tools only read. All 14 only
+  read, and `probe_deployment` is marked as contacting an outside site.
+
 ## 0.2.2 (2026-12-31)
 
 - **The Privacy Act text is now Compilation No. 105**, in force from 10 December 2026. APP 1.7–1.9 (automated decisions) are

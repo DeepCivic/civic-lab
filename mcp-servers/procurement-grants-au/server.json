@@ -3,7 +3,7 @@
   "name": "io.github.DeepCivic/procurement-grants-au",
   "title": "Australian Government procurement and grants rules",
   "description": "Australian Government tender, procurement (CPRs) and grants rules, word for word, with time limits.",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "repository": {
     "url": "https://github.com/DeepCivic/civic-lab",
     "source": "github",
@@ -13,7 +13,7 @@
     {
       "registryType": "pypi",
       "identifier": "procurement-grants-au",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
@@ -21,7 +21,7 @@
     },
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/deepcivic/procurement-grants-au:0.1.5",
+      "identifier": "ghcr.io/deepcivic/procurement-grants-au:0.1.6",
       "runtimeHint": "docker",
       "transport": {
         "type": "stdio"

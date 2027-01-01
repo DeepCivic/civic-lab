@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 (unreleased)
+
+- **Every tool has a title and says what it does to your data**, so a client can tell which tools only read. All three only read.
+- No change to what is flagged.
+
 ## 0.1.2 (2027-01-01)
 
 - **Far fewer correct words are flagged as misspellings.** On 293,000 words sampled at random from Australian court decisions and

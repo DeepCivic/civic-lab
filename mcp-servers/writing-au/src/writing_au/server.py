@@ -15,15 +15,18 @@ import sys
 from typing import Any
 
 from mcp.server.fastmcp import FastMCP
+from mcp.types import ToolAnnotations
 
 from .grammar import check_grammar as _check_grammar
 from .readability import get_reading_level as _get_reading_level
 from .spelling import check_spelling as _check_spelling
 
 mcp = FastMCP("writing-au")
+# Every tool here only reads, answers the same way each time and contacts nothing outside.
+READS = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
 
 
-@mcp.tool()
+@mcp.tool(title="Check Australian spelling", annotations=READS)
 def check_spelling(text: str) -> dict[str, Any]:
     """Check text against Australian English spelling.
 
@@ -35,7 +38,7 @@ def check_spelling(text: str) -> dict[str, Any]:
     return _check_spelling(text)
 
 
-@mcp.tool()
+@mcp.tool(title="Check grammar and usage", annotations=READS)
 def check_grammar(text: str) -> dict[str, Any]:
     """Check text for grammar, punctuation and usage errors.
 
@@ -52,7 +55,7 @@ def check_grammar(text: str) -> dict[str, Any]:
     return _check_grammar(text)
 
 
-@mcp.tool()
+@mcp.tool(title="Get the reading level", annotations=READS)
 def get_reading_level(text: str) -> dict[str, Any]:
     """Calculate the Australian school year reading level of text.
 
