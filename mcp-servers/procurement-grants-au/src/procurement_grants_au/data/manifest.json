@@ -2,16 +2,16 @@
  "dataset": "procurement-grants-au",
  "version": "2026-12-24",
  "schema_version": "procurement-grants-au/kb@2",
- "generated_at_utc": "2026-12-25T00:27:41Z",
+ "generated_at_utc": "2027-01-01T08:40:15Z",
  "pipeline_run": "local",
  "file": "kb.json",
- "sha256": "d8d46f2e953ac14e37e3e7b1caa3bf5c89fc52322b71b36b49815d9bd7478014",
- "bytes": 11425303,
+ "sha256": "8125feed85701fee0ba43f614b4ee7a0a82e782852ec93ec0e440d5bb6353e98",
+ "bytes": 11443546,
  "counts": {
-  "sources": 63,
-  "passages": 18922,
+  "sources": 66,
+  "passages": 18953,
   "qa": 20,
-  "glossary": 305,
+  "glossary": 309,
   "buyer_types": 8,
   "prescribed_corporate": 50,
   "listed_entities": 18
@@ -318,10 +318,28 @@
    "retrieved": "2026-12-24"
   },
   {
-   "id": "rmg-417-additional-information",
+   "id": "rmg-417-part-1-practice",
    "register_id": null,
    "in_force_from": null,
-   "retrieved": "2026-12-10"
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "rmg-417-part-2-interest-on-late-payments",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "rmg-417-part-3-definitions",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "rmg-417-part-4-questions",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2026-12-24"
   },
   {
    "id": "rmg-420",
