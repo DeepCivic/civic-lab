@@ -65,7 +65,7 @@ Content, in order:
 - **Proof** — strongest concrete evidence, or the honest gap and next milestone.
 - **Moat** — structural (data advantage, switching costs, network effects, regulatory position, owned distribution), not speed or passion; per evidence rules. Novelty is not a moat.
 
-Style: short sentences, active voice, concrete numbers over adjectives, no unexplained jargon or hype words. Name people and products when supported — no vague stand-ins ("the operator") when the name is known.
+Style: short sentences, active voice, concrete numbers over adjectives, no unexplained jargon or hype words. Name products when supported — no vague stand-ins when the product's name is known.
 
 **Novel features:** max three bullets, only for Confirmed differentiation or Inferred differentiation with a named basis. If it needs a hedge, cut it. Each ≤12 words under the counting rule, additive to the pitch, counted in the 200. Bullets are the only list structure permitted anywhere in the pitch section.
 
