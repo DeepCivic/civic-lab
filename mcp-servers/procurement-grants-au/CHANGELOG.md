@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.5 (2027-01-01)
+
+- **Payment cards for amounts under $10,000.** RMG 416 is now a source: when non-corporate Commonwealth entities should pay by card,
+  and when they may ask for an invoice instead.
+- **The policy behind the new payment times.** The Procurement Policy Note that sets the 10 business days RMG 417 applies is now a
+  source.
+- **`rules_in_force` with no date now answers as at 1 January 2027**, the data's own date, so it lists all 50 prescribed corporate
+  Commonwealth entities. 0.1.4 answered as at 24 December 2026 and listed 25.
+- 68 sources, from 66; 19,015 passages, from 18,953; 313 glossary terms, from 309.
+
 ## 0.1.4 (2027-01-01)
 
 - **Supplier payment times from 1 January 2027 are held.** RMG 417 sets 10 business days, and its four parts (practice, interest

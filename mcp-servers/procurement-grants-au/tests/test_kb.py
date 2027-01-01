@@ -79,3 +79,12 @@ def test_the_bundled_file_holds_the_2027_supplier_payment_terms_and_who_keeps_th
     assert "within the maximum payment terms of 10 business days" in text["rmg-417-part-1-practice"]
     assert "prior to 1 January 2027 will continue to operate under the previous" in text["rmg-417-part-4-questions"]
     assert "rmg-417-additional-information" not in {p["source"] for p in shipped["passages"]}, "Finance withdrew this page"
+
+
+def test_the_bundled_file_holds_the_payment_card_policy_and_the_policy_note():
+    from pathlib import Path
+    shipped = json.loads((Path(_kb.__file__).parent / "data" / "kb.json").read_text(encoding="utf-8"))
+    text = {s: " ".join(p["text"] for p in shipped["passages"] if p["source"] == s)
+            for s in ("rmg-416", "procurement-policy-note-supplier-payment-terms")}
+    assert "NCEs should pay via a payment card where the:" in text["rmg-416"]
+    assert "new maximum payment terms of 10 business days" in text["procurement-policy-note-supplier-payment-terms"]
