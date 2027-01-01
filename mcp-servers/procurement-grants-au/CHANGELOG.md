@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.4 (2027-01-01)
+
+- **Supplier payment times from 1 January 2027 are held.** RMG 417 sets 10 business days, and its four parts (practice, interest
+  on late payments, definitions, questions) are now sources. This closes the gap noted in 0.1.3.
+- **The earlier times still apply to earlier contracts.** RMG 417 says contracts and standing offers in place, being negotiated, or
+  in approaches to market before 1 January 2027 stay on the previous policy. RMG 206 and the Contract Management Guide still give
+  those times. The README's limits say so.
+- **RMG 417's "additional information" page is gone.** Finance has withdrawn it, and the four parts replace it.
+- 66 sources, from 63; 18,953 passages, from 18,922; 309 glossary terms, from 305. 12 passages that were only the
+  word "Part", left over from a heading, are gone.
+
 ## 0.1.3 (2027-01-01)
 
 - **25 more corporate Commonwealth entities are covered from 1 January 2027**, when they join PGPA Rule section 30, among them the

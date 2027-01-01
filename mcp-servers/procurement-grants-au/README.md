@@ -76,8 +76,8 @@ uvx procurement-grants-au find open tender minimum time
 With Docker:
 
 ```bash
-docker run -i --rm ghcr.io/deepcivic/procurement-grants-au:0.1.3          # stdio, for an MCP client
-docker run --rm -p 8000:8000 ghcr.io/deepcivic/procurement-grants-au:0.1.3 serve --http
+docker run -i --rm ghcr.io/deepcivic/procurement-grants-au:0.1.4          # stdio, for an MCP client
+docker run --rm -p 8000:8000 ghcr.io/deepcivic/procurement-grants-au:0.1.4 serve --http
 ```
 
 From source:
@@ -100,7 +100,7 @@ An MCP client configuration, with `uvx`:
 or with Docker:
 
 ```json
-{"mcpServers": {"procurement-grants-au": {"command": "docker", "args": ["run", "-i", "--rm", "ghcr.io/deepcivic/procurement-grants-au:0.1.3"]}}}
+{"mcpServers": {"procurement-grants-au": {"command": "docker", "args": ["run", "-i", "--rm", "ghcr.io/deepcivic/procurement-grants-au:0.1.4"]}}}
 ```
 
 `PROCUREMENT_GRANTS_AU_KB` points the server at another knowledge base file of the same schema.
@@ -136,10 +136,10 @@ The server's own code is Apache-2.0.
 - Text only as current as each source's retrieval date (`dataset_status`). The PGPA Rule compilation held is recorded
   by the Federal Register as in force until 1 January 2027; the amendments to section 30 that start that day are held, and
   `rules_in_force` applies them by date.
-- Supplier payment times changed on 1 January 2027. RMG 417 now sets 10 business days, on sub-pages of Finance's guide that are
-  not held. Passages retrieved before then, in RMG 206, the Contract Management Guide and RMG 417's additional
-  information, still give the earlier 20 days, or 5 for e-invoices. Check
-  [RMG 417](https://www.finance.gov.au/procurement-and-grants/procurement/procurement-guidance/rmg-417-supplier-pay-time-or-pay-interest-policy).
+- Supplier payment times changed on 1 January 2027, and a search can return both the new and the earlier ones. RMG 417 sets 10
+  business days. It says contracts and standing offers in place, being negotiated, or in approaches to market before that day
+  stay on the earlier policy, as their own clauses set out. RMG 206 still gives 20 days, or 5 for e-invoices, and the Contract
+  Management Guide still gives 5 calendar days for e-invoices. Go by when the contract was made.
 - Labels are from rules and are unreviewed unless marked; the question-and-answer pairs are reviewed.
 - Deadlines are counted in days from the day after the event. Whether a weekend or public holiday moves the last day
   is not decided here.

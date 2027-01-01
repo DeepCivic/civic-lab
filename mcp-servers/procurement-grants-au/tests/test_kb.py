@@ -68,3 +68,14 @@ def test_the_bundled_file_adds_the_section_30_entities_of_1_january_2027_by_date
     before, after = names("2026-12-31"), names("2027-01-01")
     assert (len(before), len(after)) == (25, 50) and before < after
     assert "National Disability Insurance Agency" in after - before
+
+
+def test_the_bundled_file_holds_the_2027_supplier_payment_terms_and_who_keeps_the_earlier_ones():
+    """A search still returns RMG 206's 20 days, so the new term and the rule on earlier contracts must both be there."""
+    from pathlib import Path
+    shipped = json.loads((Path(_kb.__file__).parent / "data" / "kb.json").read_text(encoding="utf-8"))
+    text = {s: " ".join(p["text"] for p in shipped["passages"] if p["source"] == s)
+            for s in ("rmg-417-part-1-practice", "rmg-417-part-4-questions")}
+    assert "within the maximum payment terms of 10 business days" in text["rmg-417-part-1-practice"]
+    assert "prior to 1 January 2027 will continue to operate under the previous" in text["rmg-417-part-4-questions"]
+    assert "rmg-417-additional-information" not in {p["source"] for p in shipped["passages"]}, "Finance withdrew this page"
