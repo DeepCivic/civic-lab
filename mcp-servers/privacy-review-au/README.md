@@ -200,6 +200,7 @@ The knowledge base, its sources and its known gaps are described in
 - [Findings reference](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/privacy-review-au/docs/findings-reference.md): the decided-case patterns, rules and heuristics, what the scanner detects and how it stays quiet.
 - [Threshold assessment](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/privacy-review-au/docs/threshold-assessment.md): the 17 questions, outcomes, agencies, Digital ID and SOCI.
 - [Sources and limits](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/privacy-review-au/docs/sources-and-limits.md): what the knowledge base contains, how current it is, and what it does not cover.
+- [How it is maintained](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/privacy-review-au/docs/how-it-is-maintained.md): where the content comes from, who decides each step, and where AI is used.
 - [CHANGELOG](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/privacy-review-au/CHANGELOG.md).
 - [PROVENANCE.md](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/privacy-review-au/PROVENANCE.md): what the knowledge base contains, where each source came from, how to check a quotation, and which parts are judgement.
 

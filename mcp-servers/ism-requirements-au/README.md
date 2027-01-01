@@ -238,6 +238,7 @@ Essentials actions; rules for them grow with later releases.
 ## Documentation
 
 - [Rules](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/ism-requirements-au/docs/rules.md): each rule and heuristic, its controls, fidelity, phase and detectors.
+- [How it is maintained](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/ism-requirements-au/docs/how-it-is-maintained.md): where the content comes from, who decides each step, and where AI is used.
 - [PROVENANCE.md](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/ism-requirements-au/PROVENANCE.md): the knowledge base's sources, versions and licences, how it is checked, and its known gaps.
 - [CHANGELOG](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/ism-requirements-au/CHANGELOG.md).
 

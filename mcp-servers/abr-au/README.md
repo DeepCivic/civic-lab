@@ -283,6 +283,8 @@ Push a tag named `abr-au-v<version>` that matches `pyproject.toml`.
 PyPI never accepts the same version twice. Bump the version in `pyproject.toml`,
 `src/abr_au/__init__.py` and `server.json`. A test fails if they disagree.
 
+[How abr-au is maintained](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/abr-au/docs/how-it-is-maintained.md) says where the content comes from, who decides each step, and where AI is used.
+
 ## Terms of use
 
 Using the live web services means you accept the

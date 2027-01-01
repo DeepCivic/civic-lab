@@ -26,12 +26,12 @@ time. The build that produces it is not part of this repository.
 - Each quotation records the SHA-256 of its source passage and its start and end offsets. The build fails if the quotation
   is not a literal substring of that passage. Quotations that only repeat ISM text are left out.
 
-## What is written by hand
+## What DeepCivic writes
 
-The 29 rules, 12 heuristics and 8 authorisation preconditions are authored by DeepCivic. Each pairs a verbatim control
-with what non-conformance looks like in a repository, the fidelity of that evidence, a lifecycle phase from the ISM's
-risk management framework, and remediation. They are judgement, not source text: review them before relying on them.
-[docs/rules.md](docs/rules.md) lists each one.
+The 29 rules, 12 heuristics and 8 authorisation preconditions are authored by DeepCivic, with AI tools helping to draft
+them. Each pairs a verbatim control with what non-conformance looks like in a repository, the fidelity of that evidence,
+a lifecycle phase from the ISM's risk management framework, and remediation. They are judgement, not source text: review
+them before relying on them. [docs/rules.md](docs/rules.md) lists each one.
 
 ## Gaps in the data
 

@@ -47,6 +47,8 @@ textstat would otherwise download on first use).
   (Foundation → Year 12 → Tertiary) and an approximate reading age. Syllables are
   counted with the bundled CMU Pronouncing Dictionary (see [NOTICE](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/writing-au/NOTICE)).
 
+[How writing-au is maintained](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/writing-au/docs/how-it-is-maintained.md) says where the content comes from, who decides each step, and where AI is used.
+
 ## Install
 
 With [uv](https://docs.astral.sh/uv/) installed, add the server to your MCP client. `uvx` fetches it from

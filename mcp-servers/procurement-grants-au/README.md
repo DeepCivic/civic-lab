@@ -117,6 +117,8 @@ What the file holds, by section: `sources`, `attribution`, `passages` (each with
 labels and the rule behind each), `qa`, `topics` (the guided tools' sets), `parameters` (thresholds and time limits by
 issue, each with its quotation), `entities` (PGPA Rule s 30 and Schedule 1), `glossary`, `binding` and `thresholds`.
 
+[How procurement-grants-au is maintained](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/procurement-grants-au/docs/how-it-is-maintained.md) says where the content comes from, who decides each step, and where AI is used.
+
 ## Attribution and licences
 
 The sources are Australian Government works under Creative Commons licences; `NOTICE` lists them and `attribution`

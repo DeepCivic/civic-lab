@@ -67,7 +67,8 @@ source's paragraphs. This package's tests (`tests/test_kb.py`) check the compile
 
 ## What is judgement, not data
 
-The rules and heuristics were written by hand from reading the legislation and decisions, under four authoring rules:
+DeepCivic writes the rules and heuristics from the legislation and decisions, with AI tools helping to draft them, under
+four authoring rules:
 - a rule cites the legislative text it applies;
 - a heuristic cites at least one decided authority, or declares low confidence;
 - a quotation must appear in its source, from the decision itself in preference to a summary;
