@@ -84,6 +84,9 @@ _WORD_RE = re.compile(r"[A-Za-z]+(?:['’-][A-Za-z]+)*")
 _ABBREVIATION_RE = re.compile(r"[A-Z]{2,6}s?")
 # AusTender, macOS, eInvoicing: a capital after a small letter is a coined name.
 _COINED_NAME_RE = re.compile(r"[a-z][A-Z]")
+# Hunspell tries every way of splitting at the hyphens, so its time doubles with each one. Past this many, the parts
+# are looked up one by one.
+_MAX_HYPHENS = 8
 # Right before a hyphen, though not words alone: "pre-approved", "de-identify".
 _PREFIXES = {"anti", "bi", "co", "de", "inter", "intra", "micro", "mid", "multi", "non", "post", "pre", "re", "semi", "sub"}
 
@@ -100,6 +103,8 @@ def _australian_words() -> frozenset[str]:
 
 
 def _in_dict(word: str) -> bool:
+    if word.count("-") > _MAX_HYPHENS:
+        return all(_in_dict(p) for p in word.split("-"))
     forms = (word, word.lower(), word.capitalize())
     if any(d.lookup(f) for d in _dictionaries() for f in forms):
         return True
@@ -110,7 +115,7 @@ def _in_dict(word: str) -> bool:
 @lru_cache(maxsize=4096)
 def _suggestions(word: str) -> tuple[str, ...]:
     """Slow, so kept for a word that comes up again, and not tried for a run of letters longer than any real word."""
-    if len(word) > 40:
+    if len(word) > 40 or word.count("-") > _MAX_HYPHENS:
         return ()
     # Hunspell doesn't know the list's words, so "welbeing" would get only "welling". Sorted, so ties always fall the same way.
     close = get_close_matches(word, sorted(_australian_words()), n=2, cutoff=0.88)

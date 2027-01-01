@@ -30,8 +30,10 @@ _DIALECT = "australian"
 
 # One alternation over all bad phrases, longest first so the most specific
 # phrase wins at any given position.
-# "Now a day" is left out: "it is now a day late" is correct.
-_PHRASE_KEYS = sorted(PHRASE_CORRECTIONS.keys() - {"now a day"}, key=lambda k: (-len(k), k))
+# Left out, because each has a correct use: "it is now a day late", "then arose the question whether", "there has arisen
+# the question of costs".
+_NOT_USED = {"now a day", "arose the question", "arisen the question"}
+_PHRASE_KEYS = sorted(PHRASE_CORRECTIONS.keys() - _NOT_USED, key=lambda k: (-len(k), k))
 _PHRASE_RE = re.compile(
     r"(?<![A-Za-z])(?:"
     + "|".join(r"\s+".join(re.escape(tok) for tok in key.split(" ")) for key in _PHRASE_KEYS)
@@ -40,15 +42,17 @@ _PHRASE_RE = re.compile(
 )
 
 # Common mistakes Harper's set lacks. Each pattern takes in enough of the words around it to leave correct uses alone:
-# "in this case and point out", "one in the same street", "interest peaked in May".
+# "list a case and point out the error", "one in the same street", "when rates peaked our interest costs fell", "tow the
+# line of barges".
 _POSSESSIVE = r"(?:my|your|our|their|his|her|its|\w+['’]s)"
+_MONEY = "rates?|costs?|bills?|payments?|repayments?|expenses?|income|charges?|earnings|liabilit(?:y|ies)"
 _MORE_PHRASES = [(re.compile(rf"(?<![A-Za-z])(?:{pattern})(?![A-Za-z])", re.IGNORECASE), right) for pattern, right in (
     (r"all\s+intensive\s+purposes", "all intents and purposes"),
-    (r"a\s+case\s+and\s+point", "a case in point"),
+    (r"a\s+case\s+and\s+point(?!\s+(?:(?:out|to|at|in)\b|\d))", "a case in point"),
     (r"one\s+in\s+the\s+same(?=\s*(?:[.,;:!?)]|$))", "one and the same"),
     (r"deep[\s-]seeded", "deep-seated"),
-    (r"tow(?P<end>s|ed|ing)?\s+the\s+line", r"toe\g<end> the line"),
-    (rf"peaked\s+(?P<whose>{_POSSESSIVE})\s+(?P<what>interest|curiosity)", r"piqued \g<whose> \g<what>"),
+    (r"tow(?P<end>s|ed|ing)?\s+the\s+line(?!\s+(?:of|behind|astern|ashore)\b)", r"toe\g<end> the line"),
+    (rf"peaked\s+(?P<whose>{_POSSESSIVE})\s+(?P<what>interest(?!\s+(?:{_MONEY})\b)|curiosity)", r"piqued \g<whose> \g<what>"),
     (r"baited\s+breath", "bated breath"),
 )]
 
@@ -114,7 +118,7 @@ def _phrase_corrections(issues, text):
 def _more_phrases(issues, text):
     for pattern, right in _MORE_PHRASES:
         for m in pattern.finditer(text):
-            fixed = m.expand(right).replace("toeed", "toed")
+            fixed = re.sub("toeed", "toed", m.expand(right), flags=re.IGNORECASE)
             fixed = _match_case(m.group(), fixed)
             _add(issues, text, "phrase", f"Consider '{fixed}' instead of '{m.group()}'.", m.start(), m.end(), suggestion=fixed)
 

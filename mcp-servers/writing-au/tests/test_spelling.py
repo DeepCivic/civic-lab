@@ -113,5 +113,12 @@ def test_the_word_list_is_suggested_from(wrong, right):
     assert _words(check_spelling(f"The {wrong} here."))[wrong]["suggestions"][0] == right
 
 
+def test_a_long_hyphen_chain_is_checked_by_its_parts():
+    # Hunspell alone takes twice as long for each hyphen, so this would never finish.
+    assert check_spelling("state-of-" * 30 + "the-art")["ok"]
+    wrong = "state-of-" * 30 + "teh-art"
+    assert [(i["word"], i["suggestions"]) for i in check_spelling(wrong)["issues"]] == [(wrong, [])]
+
+
 def test_a_dictionary_suggestion_is_not_displaced():
     assert _words(check_spelling("I recieve mail."))["recieve"]["suggestions"][0] == "receive"

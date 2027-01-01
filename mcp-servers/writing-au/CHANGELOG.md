@@ -19,9 +19,11 @@
 - **More wrong phrases are caught.** 26 of Harper's were skipped because of how its source lays them out, such as "holy grale"
   and "rose the question"; `phrases.json` now has 597, from Harper at commit `3465f30403d03c0a9d03c0e9182ba64edeae654d`.
   Seven common ones it lacks are added: "all intensive purposes", "a case and point", "one in the same", "deep-seeded", "tow the
-  line", "peaked my interest" and "baited breath". Harper's "now a day" is not used, because "it is now a day late" is correct.
+  line", "peaked my interest" and "baited breath". Three of Harper's are not used, because each has a
+  correct use: "now a day" ("it is now a day late"), and "arose the question" and "arisen the question" ("then arose the question
+  whether").
 - **Long documents are faster.** Suggestions for a word are worked out once, not each time it appears. A run of more than
-  40 letters gets none.
+  40 letters gets none. A word with more than eight hyphens, which could make the check hang, is now checked part by part.
 
 ## 0.1.1 (2027-01-01)
 

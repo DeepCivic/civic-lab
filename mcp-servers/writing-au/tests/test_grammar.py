@@ -101,7 +101,8 @@ def test_phrase_word_boundary():
 @pytest.mark.parametrize("text,suggestion", [
     ("For all intensive purposes, it is done.", "all intents and purposes"), ("This is a case and point.", "a case in point"),
     ("They are one in the same.", "one and the same"), ("A deep-seeded fear.", "deep-seated"), ("We must tow the line.", "toe the line"),
-    ("She towed the line.", "toed the line"), ("It peaked my interest.", "piqued my interest"),
+    ("She towed the line.", "toed the line"), ("TOWED THE LINE", "TOED THE LINE"), ("They are towing the line.", "toeing the line"),
+    ("She tows the line on tax.", "toes the line"), ("It peaked my interest.", "piqued my interest"),
     ("We wait with baited breath.", "bated breath"), ("Baited breath.", "Bated breath"),
     ("They rose the question.", "raised the question"), ("The holy grale.", "holy grail"), ("Now a days it rains.", "Nowadays"),
 ])
@@ -110,9 +111,11 @@ def test_common_wrong_phrases_are_flagged(text, suggestion):
 
 
 @pytest.mark.parametrize("text", [
-    "To all intents and purposes, it is done.", "Take this case and point out the error.", "They live one in the same street.",
+    "To all intents and purposes, it is done.", "Take this case and point out the error.", "List a case and point out the error.", "Pick a case and point to the clause.",
+    "Tugs tow the line of barges.", "He towed the line behind the boat.", "When rates peaked our interest costs fell.", "They live one in the same street.",
     "Her fear is deep-seated.", "We toe the line.", "They tow the boat.", "Interest peaked in May.", "The hook was baited.",
-    "It is now a day late.", "They raised the question.",
+    "It is now a day late.", "Then arose the question whether costs follow.", "There has arisen the question of costs.",
+    "They raised the question.",
 ])
 def test_phrases_that_only_look_wrong_are_not_flagged(text):
     assert "phrase" not in _rules(check_grammar(text)), check_grammar(text)["issues"]
