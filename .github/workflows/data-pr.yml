@@ -1,0 +1,38 @@
+# Check every pull request's data snapshots against their manifests, and hold a data pull request
+# (from the data bot, or on a data/ branch) to changing data only. The rules are in
+# .github/scripts/data_pr_check.py.
+name: Data pull request
+
+on:
+  pull_request:
+    # "edited" because the check also reads the title and body.
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  data-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The merge commit and its parents: the check compares HEAD with HEAD^1, the base.
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check data files
+        env:
+          # Passed as environment, never written into the command: a pull request's author controls these.
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_AUTHOR_TYPE: ${{ github.event.pull_request.user.type }}
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          # The base's copy of the script, so a pull request cannot change the check it is held to.
+          git show HEAD^1:.github/scripts/data_pr_check.py > "$RUNNER_TEMP/data_pr_check.py"
+          python3 "$RUNNER_TEMP/data_pr_check.py"
