@@ -1,17 +1,17 @@
 {
  "dataset": "procurement-grants-au",
- "version": "2026-12-24",
+ "version": "2027-01-01",
  "schema_version": "procurement-grants-au/kb@2",
- "generated_at_utc": "2027-01-01T08:40:15Z",
+ "generated_at_utc": "2027-01-01T09:26:31Z",
  "pipeline_run": "local",
  "file": "kb.json",
- "sha256": "8125feed85701fee0ba43f614b4ee7a0a82e782852ec93ec0e440d5bb6353e98",
- "bytes": 11443546,
+ "sha256": "367e569db0591b0c460bef5d1613968ff45b919f5c0dd8aebe0088ef085213ab",
+ "bytes": 11483058,
  "counts": {
-  "sources": 66,
-  "passages": 18953,
+  "sources": 68,
+  "passages": 19015,
   "qa": 20,
-  "glossary": 309,
+  "glossary": 313,
   "buyer_types": 8,
   "prescribed_corporate": 50,
   "listed_entities": 18
@@ -216,6 +216,12 @@
    "retrieved": "2026-12-10"
   },
   {
+   "id": "procurement-policy-note-supplier-payment-terms",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2027-01-01"
+  },
+  {
    "id": "rmg-403",
    "register_id": null,
    "in_force_from": null,
@@ -310,6 +316,12 @@
    "register_id": null,
    "in_force_from": null,
    "retrieved": "2026-12-18"
+  },
+  {
+   "id": "rmg-416",
+   "register_id": null,
+   "in_force_from": null,
+   "retrieved": "2027-01-01"
   },
   {
    "id": "rmg-417",
