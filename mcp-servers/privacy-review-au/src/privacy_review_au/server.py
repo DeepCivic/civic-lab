@@ -9,6 +9,7 @@ Run with:  privacy-review-au                                  (stdio)
 
 from __future__ import annotations
 
+import asyncio
 import datetime as dt
 import functools
 from collections.abc import Callable
@@ -29,13 +30,13 @@ except ImportError:  # mcp 1.x
 
     _MCP_V2 = False
 
+from . import apart as _apart
 from . import kb as _kb
 from . import observations as _obs
 from . import review as _rv
 from . import threshold as _th
 from .roots import ROOTS_ENV, allowed_roots, is_within
 from .scan import live as _live
-from .scan.scanner import scan_path
 
 
 INSTRUCTIONS = """\
@@ -82,6 +83,7 @@ mcp = _Server("privacy-review-au", instructions=INSTRUCTIONS)
 READS = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
 READS_A_SITE = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=True)
 F = TypeVar("F", bound=Callable[..., Any])
+_HTTP = False  # set when serving over HTTP, where what is reviewed comes from strangers
 
 
 def anticipated(fn: F) -> F:
@@ -93,6 +95,20 @@ def anticipated(fn: F) -> F:
             raise ToolError(str(exc)) from exc
 
     return wrapper  # type: ignore[return-value]
+
+
+def review_tool(title: str) -> Callable[[F], F]:
+    """A tool that can take many seconds. SDK 2.x gives every tool a thread. 1.x runs them where it answers requests, which
+    would leave everyone else waiting, so there the tool is handed to a thread."""
+    def add(fn: F) -> F:
+        @functools.wraps(fn)
+        async def in_a_thread(*args: Any, **kwargs: Any) -> Any:
+            return await asyncio.to_thread(fn, *args, **kwargs)
+
+        mcp.tool(title=title, annotations=READS)(fn if _MCP_V2 else in_a_thread)
+        return fn
+
+    return add
 
 
 def check_path(path: str) -> Path:
@@ -166,15 +182,19 @@ def _sent(path: str | None, files: list[ProjectFile] | None, needed: bool = Fals
     return None if files is None else [(f.path, f.content) for f in files]
 
 
+def _do(task: str, **how: Any) -> dict:
+    return (_apart.run if _HTTP else _apart.here)(task, how)
+
+
 def _build(path, files, documents, observations, answers, entity_type, system_kind, sensitive_context, exclude, digital_id_role,
            project_name=None, project_description=None) -> dict:
-    return _rv.build(_kb.load(), check_path(path) if path else None, files=_sent(path, files), documents=[check_path(d) for d in documents or []],
-                     observations=observations, answers=answers, entity_type=None if entity_type == "unknown" else entity_type,
-                     kind=system_kind, sensitive_context=sensitive_context, exclude=exclude, digital_id_role=digital_id_role,
-                     project_name=project_name, project_description=project_description)
+    return _do("review", path=str(check_path(path)) if path else None, files=_sent(path, files), documents=[str(check_path(d)) for d in documents or []],
+               observations=observations, answers=answers, entity_type=None if entity_type == "unknown" else entity_type,
+               kind=system_kind, sensitive_context=sensitive_context, exclude=exclude, digital_id_role=digital_id_role,
+               project_name=project_name, project_description=project_description)
 
 
-@mcp.tool(title="Review a project for privacy issues", annotations=READS)
+@review_tool("Review a project for privacy issues")
 @anticipated
 def review_project(
     path: Annotated[str | None, Field(description="Absolute path to the repository. Omit to review documents and observations only, or to send files")] = None,
@@ -205,7 +225,7 @@ def review_project(
     return rv
 
 
-@mcp.tool(title="Explain a finding, question or rule", annotations=READS)
+@review_tool("Explain a finding, question or rule")
 @anticipated
 def interrogate(
     topic: Annotated[str, Field(description="A finding id from review_project (F003), a threshold question id (large_scale), an "
@@ -274,7 +294,7 @@ def list_threshold_questions() -> list[dict[str, Any]]:
             for q in _th.questions()]
 
 
-@mcp.tool(title="Draft a privacy threshold assessment", annotations=READS)
+@review_tool("Draft a privacy threshold assessment")
 @anticipated
 def threshold_assessment(
     path: Annotated[str | None, Field(description="Absolute path to the repository. Omit to assess from documents, observations and answers, or to send files")] = None,
@@ -302,7 +322,7 @@ def threshold_assessment(
     return res
 
 
-@mcp.tool(title="Scan code for privacy signals", annotations=READS)
+@review_tool("Scan code for privacy signals")
 @anticipated
 def scan_repository(
     path: Annotated[str | None, Field(description="Absolute path to the repository or deployment directory. Omit to send files")] = None,
@@ -320,10 +340,10 @@ def scan_repository(
     Offline; honours .gitignore and skips build output. Returns a personal-information inventory and
     findings (grouped by cause) joined to rules/heuristics with key citations, plus a summary."""
     sent = _sent(path, files, needed=True)
-    return scan_path(_kb.load(), check_path(path) if sent is None else None, files=sent, max_files=max_files, exclude=exclude,
-                     entity_type=None if entity_type == "unknown" else entity_type,
-                     include_heuristics=include_heuristics, min_severity=min_severity, kind=system_kind,
-                     sensitive_context=sensitive_context, digital_id_role=_role(digital_id_role))
+    return _do("scan", path=str(check_path(path)) if sent is None else None, files=sent, max_files=max_files, exclude=exclude,
+               entity_type=None if entity_type == "unknown" else entity_type,
+               include_heuristics=include_heuristics, min_severity=min_severity, kind=system_kind,
+               sensitive_context=sensitive_context, digital_id_role=_role(digital_id_role))
 
 
 @mcp.tool(title="List rules and heuristics", annotations=READS)
@@ -553,10 +573,12 @@ def _serve_http(host: str, port: int) -> None:
 
 
 def main(http: bool = False, host: str = "127.0.0.1", port: int = 8000) -> None:
+    global _HTTP
     if http:
         if not allowed_roots():
             raise SystemExit(f"HTTP mode reads files on behalf of remote clients. Set {ROOTS_ENV} or pass --root DIR "
                              "to limit which directories may be scanned.")
+        _HTTP = True
         _serve_http(host, port)
     else:
         mcp.run()

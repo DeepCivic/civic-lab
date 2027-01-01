@@ -5,9 +5,16 @@
 - **A project can be sent instead of read from disk.** `review_project` and `authorisation_readiness` take `files`, a list of
   paths and contents, in place of `path`, for a server that can't see the project because it is hosted. The same files give the
   same findings either way. Nothing sent is written to disk or kept, so `since` and finding ids in `interrogate` work only
-  for reviews by path. A file named without its contents is reported in `coverage.names_sent_without_content`.
+  for reviews by path. A file named without its contents is reported in `coverage.names_sent_without_content`, and a plan
+  named that way is `found_unread`, as a PDF is.
 - **`serve --http` is stateless.** Every request stands on its own, so a host can run several copies or restart one without
   breaking a conversation. Until now a client had to keep its session id and reach the same copy each time.
+- **One request can't stop the server for everyone.** A file of a few kilobytes could be written so that a pattern took hours to
+  match, and nobody else was answered meanwhile. Over HTTP, each review of files that were sent now runs in a process of its
+  own, two at a time, and is stopped after 35 seconds. The answer then says nothing was reviewed. On MCP SDK 1.x, a review no
+  longer makes other callers wait for it to finish.
+- **A tracking manifest has a size limit**, counted with its YAML aliases written out: 500,000 items. An entry for every ISM
+  control is about 14,000. Aliases still work.
 - **Every tool has a title and says what it does to your data**, so a client can tell which tools only read. All 19 only read.
 - `path` is now optional, so `entity_type` comes first in the Python functions. Calls over MCP name their arguments and are
   unaffected.

@@ -7,6 +7,7 @@ Run with:  ism-requirements-au                                 (stdio)
 
 from __future__ import annotations
 
+import asyncio
 import functools
 from collections.abc import Callable
 from pathlib import Path
@@ -27,6 +28,7 @@ except ImportError:  # mcp 1.x
     _MCP_V2 = False
 
 from . import annex as _annex
+from . import apart as _apart
 from . import kb as _kb
 from . import profile as _pr
 from . import review as _rv
@@ -61,6 +63,7 @@ mcp = _Server("ism-requirements-au", instructions=INSTRUCTIONS)
 # Every tool here only reads, answers the same way each time and contacts nothing outside.
 READS = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
 F = TypeVar("F", bound=Callable[..., Any])
+_HTTP = False  # set when serving over HTTP, where files that are sent come from strangers
 
 
 def anticipated(fn: F) -> F:
@@ -72,6 +75,20 @@ def anticipated(fn: F) -> F:
             raise ToolError(str(exc)) from exc
 
     return wrapper  # type: ignore[return-value]
+
+
+def review_tool(title: str) -> Callable[[F], F]:
+    """A tool that can take many seconds. SDK 2.x gives every tool a thread. 1.x runs them where it answers requests, which
+    would leave everyone else waiting, so there the tool is handed to a thread."""
+    def add(fn: F) -> F:
+        @functools.wraps(fn)
+        async def in_a_thread(*args: Any, **kwargs: Any) -> Any:
+            return await asyncio.to_thread(fn, *args, **kwargs)
+
+        mcp.tool(title=title, annotations=READS)(fn if _MCP_V2 else in_a_thread)
+        return fn
+
+    return add
 
 
 def check_path(path: str) -> Path:
@@ -154,12 +171,15 @@ def scope_system(classification: Classification = "PROTECTED", e8_target: Annota
 def _run(path: str | None, files: list[ProjectFile] | None, classification: str, entity_type: str, hosting: str, phase: str, provides_cloud_service: bool, provides_gateway: bool,
          supplies_government: bool, apra_regulated: bool, critical_infrastructure: bool, exclude: list[str] | None) -> dict:
     sent = _sent(path, files)
-    return _rv.build(_load(), check_path(path) if sent is None else None, files=sent, classification=classification, entity_type=entity_type, hosting=hosting, phase=phase,
-                     provides_cloud_service=provides_cloud_service, provides_gateway=provides_gateway, supplies_government=supplies_government,
-                     apra_regulated=apra_regulated, critical_infrastructure=critical_infrastructure, exclude=exclude)
+    how = dict(classification=classification, entity_type=entity_type, hosting=hosting, phase=phase, provides_cloud_service=provides_cloud_service,
+               provides_gateway=provides_gateway, supplies_government=supplies_government, apra_regulated=apra_regulated,
+               critical_infrastructure=critical_infrastructure, exclude=exclude)
+    if sent is None:
+        return _rv.build(_load(), check_path(path), **how)  # in this process, which keeps the findings for interrogate and since
+    return (_apart.run if _HTTP else _apart.here)({"files": sent, **how})
 
 
-@mcp.tool(title="Review a project against the ISM", annotations=READS)
+@review_tool("Review a project against the ISM")
 @anticipated
 def review_project(entity_type: EntityType, path: ProjectPath = None, files: Files = None, classification: Classification = "PROTECTED", hosting: Hosting = "unknown", phase: Phase = "implement",
                    level: Annotated[Literal["all", "blocker", "gap", "plan", "info"], Field(description="Show one level only")] = "all",
@@ -178,7 +198,7 @@ def review_project(entity_type: EntityType, path: ProjectPath = None, files: Fil
     return _rv.compact(full, level=level, limit=limit, offset=offset, detail=detail, since=since)
 
 
-@mcp.tool(title="Check authorisation readiness", annotations=READS)
+@review_tool("Check authorisation readiness")
 @anticipated
 def authorisation_readiness(entity_type: EntityType, path: ProjectPath = None, files: Files = None, classification: Classification = "PROTECTED", hosting: Hosting = "unknown",
                             phase: Phase = "assess", provides_cloud_service: bool = False, provides_gateway: bool = False) -> dict:
@@ -466,9 +486,11 @@ def _serve_http(host: str, port: int) -> None:
 
 
 def main(http: bool = False, host: str = "127.0.0.1", port: int = 8000) -> None:
+    global _HTTP
     if http:
         if not allowed_roots():
             raise SystemExit(f"HTTP mode reads files on behalf of remote clients. Set {ROOTS_ENV} or pass --root DIR to limit which directories may be read.")
+        _HTTP = True
         _serve_http(host, port)
     else:
         mcp.run()

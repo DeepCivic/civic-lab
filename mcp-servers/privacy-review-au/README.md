@@ -165,6 +165,9 @@ The same files give the same findings either way. A file with no `content` is li
 leave out dependencies and build output. Nothing sent is written to disk or kept: send the files again with `interrogate` or
 `threshold_assessment`. One request holds about 4 MB. HTTP mode still needs a root: an empty folder will do.
 
+Over HTTP, each review runs in a process of its own, two at a time. One that takes longer than 35 seconds is
+stopped, and the answer says nothing was reviewed. So a file that is slow to check delays only the person who sent it.
+
 ## Command line and CI
 
 With `uvx`, put `uvx` in front of each command.

@@ -111,7 +111,7 @@ def build(kb: KB, path: Path | None, *, files: list[tuple[str, str | None]] | No
             f["id"] += f"-{n + 1}"
 
     # authorisation preconditions
-    pre_status = D.precondition_status(kb.preconditions, w.files, w.all_paths, w.unread_documents)
+    pre_status = D.precondition_status(kb.preconditions, w.files, w.all_paths, w.unread_documents + w.without_content)
     pre_rows = []
     csp_or_gw = provides_cloud_service or provides_gateway or hosting == "gateway"
     for p, st in zip(kb.preconditions, pre_status, strict=True):
@@ -127,7 +127,7 @@ def build(kb: KB, path: Path | None, *, files: list[tuple[str, str | None]] | No
         elif status == "found_unread":
             out.append({"id": "F-" + hashlib.sha1((p["id"] + "u").encode()).hexdigest()[:8], "level": "info", "tier": "precondition", "rule": p["id"],
                         "title": p["title"] + " found by file name", "controls": p["controls"], "fidelity": "direct", "confidence": "medium", "kind": "presence",
-                        "phase": p["phase"], "message": f"{', '.join(st['found'][:3])} looks like the {p['title'].lower()} but is a format this server does not read. Confirm its content.",
+                        "phase": p["phase"], "message": f"{', '.join(st['found'][:3])} looks like the {p['title'].lower()} but was not read: {'only its name was sent' if set(st['found']) <= set(w.without_content) else 'it is a format this server does not read'}. Confirm its content.",
                         "settle": "Read the document and confirm it covers what the control requires."})
 
     # heuristics

@@ -71,6 +71,18 @@ def test_a_name_without_content_is_reported_as_not_read():
     assert "names_sent_without_content" not in server.review_project(files=files[:1], **WHO)["coverage"]
 
 
+def test_a_plan_sent_by_name_only_is_found_but_unread():
+    def plan(name, content=None):
+        r = server.review_project(files=[ProjectFile(path="app.py", content="x = 1\n"), ProjectFile(path=name, content=content)], detail="full", **WHO)
+        status = next(p["status"] for p in r["readiness"]["preconditions"] if p["id"] == "PRE-SSP")
+        return status, [f["message"] for f in r["findings"] if f["rule"] == "PRE-SSP"]
+
+    status, (message,) = plan("docs/system-security-plan.md")
+    assert status == "found_unread" and "only its name was sent" in message
+    status, (message,) = plan("docs/system-security-plan.pdf")
+    assert status == "found_unread" and "a format this server does not read" in message
+    assert plan("docs/system-security-plan.md", "# System security plan\n") == ("found", [])
+
 def test_no_files_is_not_a_clean_review():
     r = server.review_project(files=[], **WHO)
     assert r["readiness"]["ready_to_proceed_to_authorisation"] is False and r["readiness"]["not_assessed"]
