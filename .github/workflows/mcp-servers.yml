@@ -25,7 +25,7 @@ jobs:
     outputs:
       packages: ${{ steps.find.outputs.packages }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: find
         run: |
           pkgs=$(find mcp-servers -mindepth 2 -maxdepth 2 -name pyproject.toml \
@@ -51,7 +51,7 @@ jobs:
         shell: bash
         working-directory: mcp-servers/${{ matrix.package }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v7
       - name: Install
         run: |
