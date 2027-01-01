@@ -1,0 +1,4 @@
+# A data pull request, and any change to CI or releases, is the maintainer's to review. This only asks for the
+# review: it is enforced when branch protection on main requires review from code owners.
+/mcp-servers/*/src/*/data/  @johntooth
+/.github/                   @johntooth

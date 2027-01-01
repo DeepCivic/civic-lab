@@ -1,0 +1,12 @@
+# Proposes updates as pull requests; a maintainer merges them. The servers have no lockfiles, so their Python
+# dependencies are not listed here.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: docker
+    directories: ["/mcp-servers/*"]
+    schedule:
+      interval: monthly
