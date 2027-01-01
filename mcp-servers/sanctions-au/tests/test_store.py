@@ -82,3 +82,14 @@ def test_refreshing_the_same_source_repairs_a_damaged_snapshot(tmp_path):
     again = _commit(root, tmp_path, DFAT_ROWS, at=T0)  # same file, same second
     assert again.outcome == "new" and again.version != first.version
     assert store.load("dfat", root).version == again.version
+
+
+def test_a_snapshot_an_older_parser_read_is_read_again(tmp_path, monkeypatch):
+    raw = tmp_path / "source.bin"
+    raw.write_bytes(b"the same file")
+    with monkeypatch.context() as m:
+        m.setattr(store, "PARSER_VERSION", store.PARSER_VERSION - 1)
+        old = store.commit("dfat", raw, [{"id": "1"}], {}, root=tmp_path / "d", at=T0)
+    new = store.commit("dfat", raw, [{"id": "1", "more": True}], {}, root=tmp_path / "d", at=T0)
+    assert new.outcome == "new" and new.version != old.version
+    assert store.commit("dfat", raw, [{"id": "1", "more": True}], {}, root=tmp_path / "d", at=T0).outcome == "unchanged"

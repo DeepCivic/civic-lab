@@ -3,8 +3,9 @@ import json
 import socket
 
 import pytest
+from conftest import dfat_row, make_xlsx
 
-from sanctions_au import store
+from sanctions_au import dfat, store
 from sanctions_au.match import TIER_EXACT, TIER_SIMILAR, Query, make_name, romanised
 from sanctions_au.service import MAX_BATCH, Screener, Subject
 
@@ -300,3 +301,39 @@ def test_one_response_names_one_set_of_versions(root, files, monkeypatch):
     store.commit("dfat", x, dfat.parse(x)[0][:-1], {}, root=root, at=store.now() + dt.timedelta(seconds=5), force=True)
     result, env = s.screen(Subject(name="Kellan Dresdorf"), "all", None, datasets), s.envelope("all", store.now(), datasets)
     assert result["dfat"]["dataset_version"] == env["dataset_versions"]["dfat"] == before
+
+
+@pytest.fixture
+def alias_details(root, tmp_path):
+    """One listing whose two aliases each have details of their own, as DFAT gives some."""
+    rows = [dfat_row(1, "Tobin Ashgrove", **{"Date of Birth": "1963", "Citizenship": "Freedonia",
+                                             "Address": "Harbour Street", "Additional Information": "None"}),
+            dfat_row("1a", "Rufus Kettering", name_type="Alias", **{
+                "Date of Birth": "1965", "Citizenship": "Ruritania", "Address": "9 Juniper Crescent",
+                "Additional Information": "Passport ZZ7654321"}),
+            dfat_row("1b", "Anton Bellweather", name_type="Alias", **{
+                "Date of Birth": "1963", "Citizenship": "Freedonia", "Address": "4 Lantern Parade"})]
+    x = make_xlsx(tmp_path / "alias.xlsx", rows)
+    store.commit("dfat", x, dfat.parse(x)[0], {}, root=root, force=True)
+    return root
+
+
+@pytest.mark.parametrize("extra", [{"date_of_birth": "1965"}, {"country": "Ruritania"}, {"address": "Juniper Crescent"}])
+def test_an_aliass_own_details_agree_and_are_credited_to_it(alias_details, extra):
+    (m,) = screen(alias_details, name="Rufus Kettering", **extra)["dfat"]["matches"]
+    assert m["confidence"] == "high" and m["conflicts"] == []
+    assert m["matched_on"][-1]["method"].endswith("for the alias Rufus Kettering")
+
+
+def test_an_identifier_given_only_for_an_alias_is_found(alias_details):
+    (m,) = screen(alias_details, name="Tobin Ashgrove", identifier="ZZ7654321")["dfat"]["matches"]
+    assert m["confidence"] == "high" and "for the alias Rufus Kettering" in m["matched_on"][-1]["method"]
+
+
+def test_details_no_name_on_the_listing_has_still_conflict(alias_details):
+    (m,) = screen(alias_details, name="Rufus Kettering", date_of_birth="1980", country="Testland")["dfat"]["matches"]
+    assert m["confidence"] == "low" and len(m["conflicts"]) == 2
+    assert "1963; 1965" in m["conflicts"][0]
+    # One word from each of two aliases' addresses is not an address match.
+    (m,) = screen(alias_details, name="Rufus Kettering", address="Juniper Lantern")["dfat"]["matches"]
+    assert m["confidence"] == "medium"

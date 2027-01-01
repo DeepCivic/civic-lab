@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.3 (unreleased)
+
+- **An alias's own details are kept and compared.** DFAT gives some aliases a different birth date, place of birth,
+  citizenship, address or passport number from the main name's. The server kept only the main name's, so a search for the
+  alias with its own birth date could report a false conflict and a lower confidence. Each alias now keeps the details
+  that differ, and a match names the alias they came from. On DFAT's list at 31 December 2026, 583 aliases have some.
+  Every listing and name is unchanged.
+- **Refresh once after updating** if you use your own refreshed copy of the list. A copy stored by an earlier version
+  lacks these details until then.
+- A dataset version now ends in the parser's version (`-p2`), because the same workbook now gives fuller records.
+- [How sanctions-au is maintained](docs/how-it-is-maintained.md), for people deciding whether to rely on it.
+
 ## 0.3.2 (2027-01-01)
 
 - **Another romanised spelling is found when a middle name is missing.** "Sergey Lavrov" returned `no_match` although

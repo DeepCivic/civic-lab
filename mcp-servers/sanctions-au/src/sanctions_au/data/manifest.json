@@ -1,12 +1,12 @@
 {
  "dataset": "sanctions-au",
- "version": "dfat:20261231T101948Z-a0545af017",
+ "version": "dfat:20261231T101948Z-a0545af017-p2",
  "schema_version": "sanctions-au/dfat@1",
- "generated_at_utc": "2026-12-31T10:19:50Z",
+ "generated_at_utc": "2027-01-01T11:29:42Z",
  "pipeline_run": "local",
  "file": "dfat.json",
- "sha256": "bd9f92a988acf74355cc592329ad3a589d1fa46e7c45813c056f782fc36d5ad6",
- "bytes": 4163369,
+ "sha256": "1232671ca7e6d58901f682fd9de6aa7997e2d5c91fd77f8adb9678a12e9a01f2",
+ "bytes": 4355272,
  "counts": {
   "listings": 4024
  },

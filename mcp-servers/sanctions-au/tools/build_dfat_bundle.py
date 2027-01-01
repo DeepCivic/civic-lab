@@ -35,7 +35,8 @@ SOURCE = {
     "terms_url": "https://www.dfat.gov.au/about-us/about-this-website/copyright",
     "attribution": "Department of Foreign Affairs and Trade website – www.dfat.gov.au",
     "changes": "Parsed from the published workbook into one record per listing, its aliases and original-script "
-               "names grouped under it. No listing is added, removed or edited.",
+               "names grouped under it. An alias keeps any details the workbook gives that differ from the "
+               "main name's. No listing is added, removed or edited.",
 }
 
 

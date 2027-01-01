@@ -68,8 +68,8 @@ refresh elsewhere, then copy the data directory (`SANCTIONS_DATA_DIR`) across.
 Run it on a schedule you control. `--source dfat|abf` does one. If a site refuses an automated download, save
 the file in a browser and import it: `refresh --dfat-file FILE` (the `.xlsx`) or `--abf-file FILE` (the saved JSON response).
 
-- **Versioned.** Each refresh that changes the data makes a new snapshot, `snapshots/<source>/<time>-<hash>/`, and its
-  id is the `dataset_version` quoted in every result.
+- **Versioned.** Each refresh that changes the data makes a new snapshot,
+  `snapshots/<source>/<time>-<hash>-p<parser version>/`, and its id is the `dataset_version` quoted in every result.
 - **Immutable and traceable.** A snapshot holds the source file exactly as received, the parsed records and a
   `meta.json` with the SHA-256 of both, read-only once written. Nothing edits it afterwards.
 - **A bad refresh changes nothing.** A changed layout, an unrecognised row, an empty result, or a drop to under half the
@@ -94,6 +94,8 @@ copy is reported and never screened against.
   the list was fetched for the release, not 7 days after you installed it. Refresh to clear the warning.
 - **Only DFAT.** The ABF register is not bundled: refresh it yourself.
 - Licensed CC BY 4.0 by DFAT; see [NOTICE](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/sanctions-au/NOTICE) for the attribution and what was changed.
+
+[How sanctions-au is maintained](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/sanctions-au/docs/how-it-is-maintained.md) says where the content comes from, who decides each step, and where AI is used.
 
 ## How matching works
 
@@ -120,10 +122,11 @@ the full count in `total_matches` and `truncated: true`; add the rest of the nam
 - **A vessel's former name.** DFAT gives these as a note ("Previous names include ..."), which is not compared with the
   name you search. Search by IMO number, which doesn't change.
 
-**Confidence** is `high`, `medium` or `low`: a summary of how many independent checks agree, not a probability.
-A name alone never reaches `high`. A matching identifier (IMO, passport number, ABN) does. Date-of-birth year, country
-and address words each raise a name match one step. A contradiction (a birth year not among those listed, a different
-citizenship, a different ABN) lowers it one step and is listed in `conflicts`. What could not be compared is listed in `notes`.
+**Confidence** is `high`, `medium` or `low`: a summary of how many independent checks agree, not a probability. A name
+alone never reaches `high`. A matching identifier (IMO, passport number, ABN) does. Date-of-birth year, country and
+address words each raise a name match one step. A contradiction (a birth year not among those listed for any of its
+names, a different citizenship, a different ABN) lowers it one step and is listed in `conflicts`. What could not be
+compared is listed in `notes`.
 
 Each source returns one status: `potential_match`, `no_match`, `insufficient_information` (with what to add),
 `not_applicable` (vessels are not on the ABF register) or `dataset_unavailable`. `overall` is `incomplete`, never
@@ -151,6 +154,8 @@ An abridged result:
 ## What the sources do and do not say
 
 - **DFAT.** One listing has a primary name and any number of aliases and original-script names; aliases are screened too.
+  Where DFAT gives an alias its own details, such as another birth date, they are kept on that alias and compared as
+  well, and the result names the alias they came from.
   Date of birth is free text ("Approximately 1963", ranges, several dates), so **only the year is compared**. Passport
   and other identifiers are free text inside `additional_information`. An identifier of at least six characters
   matches only as a whole number, ignoring spaces and punctuation inside it (`FX 123-4567` matches `FX1234567`), never as

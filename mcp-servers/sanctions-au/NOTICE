@@ -20,8 +20,9 @@ This package includes one dataset, src/sanctions_au/data/dfat.json, a snapshot o
   other terms.
 
   Changes: the workbook is parsed into one record per listing, with its aliases and original-script
-  names grouped under it. No listing is added, removed or edited. The file records when the workbook
-  was retrieved and its SHA-256; the workbook itself is not included.
+  names grouped under it. An alias keeps any details the workbook gives that differ from the main
+  name's. No listing is added, removed or edited. The file records when the workbook was retrieved and
+  its SHA-256; the workbook itself is not included.
 
 The package includes no ABF data. `sanctions-au refresh` downloads, or imports, the DFAT list (for a
 newer copy than the one included) and:

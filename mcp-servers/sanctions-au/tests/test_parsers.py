@@ -119,3 +119,17 @@ def test_xlsx_reports_an_unreadable_cell_as_a_layout_error(tmp_path):
 def test_abf_tolerates_a_non_text_status():
     recs = abf.parse(abf_payload([{**ABF_ROWS[0], "amountstatus": 0}]))
     assert recs[0]["infringement_notice_status"] is None
+
+
+def test_dfat_keeps_what_only_an_alias_row_says(tmp_path):
+    main = {"Date of Birth": "1963", "Address": "14 Quarry Lane,  Port Vesper", "Citizenship": "Freedonia"}
+    rows = [dfat_row("1a", "Other Name", name_type="Alias",  # before its primary row, and with its own birth date
+                     **{**main, "Date of Birth": "1965", "Address": "14 Quarry Lane, Port Vesper"}),
+            dfat_row(1, "Main Name", **main),
+            dfat_row("1b", "Same Details", name_type="Alias", **main),
+            dfat_row("1c", "Blank Details", name_type="Alias")]
+    (rec,), _ = dfat.parse(make_xlsx(tmp_path / "a.xlsx", rows))
+    assert rec["date_of_birth"] == "1963"
+    other, same, blank = rec["aliases"]
+    assert other["details"] == {"date_of_birth": "1965"}  # different spacing in the address is not a detail
+    assert "details" not in same and "details" not in blank

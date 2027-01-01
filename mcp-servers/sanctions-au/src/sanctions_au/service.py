@@ -95,6 +95,21 @@ def _unusable_names(s: Subject) -> list[str]:
              if any(t and not Query(t).usable for t in given)])
 
 
+def _listed(r: dict[str, Any], field: str) -> list[tuple[str, str]]:
+    """Every value a DFAT listing gives for a field, and whose it is: the main name's first ("" for that one), then any
+    that an alias row gives differently. Records stored by an older parser have no alias details."""
+    out = [(r[field], "")] if r[field] else []
+    for a in r["aliases"]:
+        v = a.get("details", {}).get(field)
+        if v and v not in [x for x, _ in out]:
+            out.append((v, a["name"]))
+    return out
+
+
+def _of(alias: str) -> str:
+    return f" for the alias {alias}" if alias else ""
+
+
 class Screener:
     def __init__(self, root: Path | None = None):
         self.root = root
@@ -134,8 +149,8 @@ class Screener:
                             names.append(n)
             idx = {"names": names, "by_id": {r["id"]: r for r in ds.records}}
             if ds.source == "dfat":
-                idx["info_tokens"] = {r["id"]: id_tokens(r["additional_information"]) for r in ds.records
-                                      if r["additional_information"]}
+                idx["info_tokens"] = {r["id"]: [(id_tokens(v), alias) for v, alias in info] for r in ds.records
+                                      if (info := _listed(r, "additional_information"))}
             self._index[ds.source] = idx
         return idx
 
@@ -282,14 +297,17 @@ class Screener:
         by_identifier: dict[str, list[dict[str, Any]]] = {}
         if imo:
             for rid in allowed:
-                if _digits(by_id[rid]["imo"]) == imo:
+                if any(_digits(v) == imo for v, _ in _listed(by_id[rid], "imo")):
                     by_identifier.setdefault(rid, []).append(evidence("imo", imo, imo, "same IMO number"))
         if len(ident) >= 6:
-            for rid, tokens in idx["info_tokens"].items():
-                if rid in allowed and has_identifier(tokens, ident):
+            for rid, info in idx["info_tokens"].items():
+                if rid not in allowed:
+                    continue
+                alias = next((alias for tokens, alias in info if has_identifier(tokens, ident)), None)
+                if alias is not None:
                     by_identifier.setdefault(rid, []).append(evidence(
                         "identifier", s.identifier or "", "(inside additional_information)",
-                        "the identifier appears in the record's additional information"))
+                        f"the identifier appears in the record's additional information{_of(alias)}"))
 
         subj_years, country, addr_tokens = years(s.date_of_birth), norm(s.country or ""), set(norm(s.address or "").split())
         scored = []
@@ -301,31 +319,39 @@ class Screener:
                   for _, m, n, q in found[:3]] + by_identifier.get(rid, [])
             conflicts, notes, corroborated = [], [], False
             if subj_years:
-                rec_years = years(r["date_of_birth"])
-                if not r["date_of_birth"]:
+                dobs = _listed(r, "date_of_birth")
+                agree = next(((v, alias) for v, alias in dobs if subj_years & years(v)), None)
+                if not dobs:
                     notes.append("the record has no date of birth, so it was not compared")
-                elif subj_years & rec_years:
+                elif agree:
                     corroborated = True
-                    ev.append(evidence("date_of_birth", s.date_of_birth or "", r["date_of_birth"], "birth year is listed"))
-                elif rec_years:
-                    conflicts.append(f"birth year {sorted(subj_years)[0]} is not among those listed ({r['date_of_birth']})")
+                    ev.append(evidence("date_of_birth", s.date_of_birth or "", agree[0],
+                                       f"birth year is listed{_of(agree[1])}"))
+                elif any(years(v) for v, _ in dobs):
+                    conflicts.append(f"birth year {sorted(subj_years)[0]} is not among those listed "
+                                     f"({'; '.join(v for v, _ in dobs)})")
             elif s.date_of_birth:
                 notes.append("no four-digit year found in date_of_birth, so it was not compared")
             if country:
-                if r["citizenship"] and f" {country} " in f" {norm(r['citizenship'])} ":
+                held = _listed(r, "citizenship")
+                agree = next(((v, alias) for v, alias in held if f" {country} " in f" {norm(v)} "), None)
+                if agree:
                     corroborated = True
-                    ev.append(evidence("country", s.country or "", r["citizenship"], "listed citizenship"))
-                elif r["citizenship"]:
-                    conflicts.append(f"country {s.country} is not the listed citizenship ({r['citizenship']})")
+                    ev.append(evidence("country", s.country or "", agree[0], f"listed citizenship{_of(agree[1])}"))
+                elif held:
+                    conflicts.append(f"country {s.country} is not the listed citizenship ({'; '.join(v for v, _ in held)})")
                 else:
                     notes.append("the record lists no citizenship, so country was not compared")
             if addr_tokens:
-                rec_tokens = set(norm(" ".join(filter(None, [r["address"], r["place_of_birth"]]))).split())
-                shared = {t for t in addr_tokens & rec_tokens if len(t) >= 4}
-                if len(shared) >= 2:
-                    corroborated = True
-                    ev.append(evidence("address", s.address or "", r["address"] or r["place_of_birth"] or "",
-                                       f"shared words: {', '.join(sorted(shared))}"))
+                # Name by name, so that two words from two different aliases' addresses never add up to a match.
+                for alias, given in [("", r), *((a["name"], a.get("details", {})) for a in r["aliases"])]:
+                    places = [v for v in (given.get("address"), given.get("place_of_birth")) if v]
+                    shared = {t for t in addr_tokens & set(norm(" ".join(places)).split()) if len(t) >= 4}
+                    if len(shared) >= 2:
+                        corroborated = True
+                        ev.append(evidence("address", s.address or "", places[0],
+                                           f"shared words: {', '.join(sorted(shared))}{_of(alias)}"))
+                        break
             name_mismatch = rid in by_identifier and bool(queries) and not found
             if name_mismatch:  # shown, but already priced in by _confidence, so not counted twice
                 conflicts.append("the name supplied does not match any name on the record")

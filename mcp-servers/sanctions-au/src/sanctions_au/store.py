@@ -2,7 +2,7 @@
 
 Layout under the data directory:
 
-    snapshots/<source>/<UTC time>-<sha256[:10]>/
+    snapshots/<source>/<UTC time>-<sha256[:10]>-p<parser version>/
         source.<ext>     the file exactly as received
         records.jsonl    the parsed records, one per line
         meta.json        what it came from, when, and the hashes of both files
@@ -34,7 +34,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-PARSER_VERSION = 1
+# Raised when the same file would give different records, and part of the snapshot id, so one dataset_version never names
+# two sets of records. 2: aliases keep the details DFAT gives only for them.
+PARSER_VERSION = 2
 # A new snapshot with far fewer records than the current one is more likely a broken download
 # than a real change, so it is refused unless the person refreshing says otherwise.
 MIN_RETAINED_FRACTION = 0.5
@@ -87,7 +89,7 @@ def records_jsonl(records: list[dict[str, Any]]) -> bytes:
 
 
 def snapshot_id(at: dt.datetime, source_sha256: str) -> str:
-    return f"{at.strftime('%Y%m%dT%H%M%SZ')}-{source_sha256[:10]}"
+    return f"{at.strftime('%Y%m%dT%H%M%SZ')}-{source_sha256[:10]}-p{PARSER_VERSION}"
 
 
 @dataclass(frozen=True)
@@ -223,9 +225,10 @@ def commit(source: str, raw_file: Path, records: list[dict[str, Any]], extra_met
             previous = None  # a damaged current snapshot must not block its own replacement
     prev_count = previous.get("record_count") if previous else None
 
-    # Identical source and an intact snapshot: only the confirmation time changes. A damaged
-    # snapshot is never confirmed; the same source is written again as a new snapshot.
-    if previous and intact and previous.get("source_sha256") == digest:
+    # Identical source, an intact snapshot and the same parser: only the confirmation time changes. A damaged
+    # snapshot is never confirmed, nor one an older parser read: the same source is written again as a new snapshot.
+    if (previous and intact and previous.get("source_sha256") == digest
+            and previous.get("parser_version") == PARSER_VERSION):
         _write_atomic(root / "current" / f"{source}.json",
                       json.dumps({"snapshot_id": ptr["snapshot_id"], "checked_at": at.isoformat()}))
         return CommitResult("unchanged", f"{source}:{ptr['snapshot_id']}", len(records), prev_count)
