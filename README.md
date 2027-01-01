@@ -17,6 +17,7 @@ Australian Government and go-to-market contexts:
 | [au-gov-email-letter](skills/au-gov-email-letter/SKILL.md) | Draft or review emails/letters in Australian Government style. |
 | [au-gov-formal-writing](skills/au-gov-formal-writing/SKILL.md) | Draft or review formal Australian Government content using formal tone, per the Style Manual. |
 | [au-gov-report](skills/au-gov-report/SKILL.md) | Draft or review internal reports in Australian Government style. |
+| [elevator-pitch](skills/elevator-pitch/SKILL.md) | Turn a business case, notes or a one-line idea into a spoken-style investor pitch of 200 words or fewer, with each claim's evidence status. |
 | [gtm-adoption-assumptions](skills/gtm-adoption-assumptions/SKILL.md) | Develop go-to-market and adoption assumptions for a product or service. |
 | [maturity-model-architect](skills/maturity-model-architect/SKILL.md) | Collaboratively build a capability maturity model from one or more datasets. |
 | [oss-assessment](skills/oss-assessment/SKILL.md) | Evidence-first assessment of an OSS repository against the DPG Standard and OpenSSF guide, with emphasis on architecture and code. |
@@ -86,6 +87,8 @@ civic-lab/
 │   ├── au-gov-formal-writing/
 │   │   └── SKILL.md
 │   ├── au-gov-report/
+│   │   └── SKILL.md
+│   ├── elevator-pitch/
 │   │   └── SKILL.md
 │   ├── gtm-adoption-assumptions/
 │   │   └── SKILL.md
