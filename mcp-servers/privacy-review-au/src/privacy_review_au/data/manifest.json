@@ -1,12 +1,12 @@
 {
  "dataset": "privacy-au",
- "version": "2026-12-24",
+ "version": "2027-01-02",
  "schema_version": "privacy-review-au/kb@1",
- "generated_at_utc": "2026-12-31T10:00:08Z",
+ "generated_at_utc": "2027-01-02T06:31:15Z",
  "pipeline_run": "local",
  "file": "kb.json",
- "sha256": "43c38e09d2dcbd9b10f17374deacb97a9c43a6c26e3779e8d4e0c0c22241b439",
- "bytes": 324576,
+ "sha256": "b97d1580626150f74d894ba9b3a84d41aaf6a56a0730d7225f4632ce6026a489",
+ "bytes": 324597,
  "counts": {
   "sources": 54,
   "rules": 22,
@@ -18,9 +18,9 @@
  "sources": [
   {
    "id": "privacy-act-1988",
-   "register_id": "C2026C00555",
-   "in_force_from": "2026-12-10",
-   "retrieved": "2026-12-18T22:14:27.240482+00:00"
+   "register_id": "C2026C00575",
+   "in_force_from": "2027-01-01",
+   "retrieved": "2027-01-02T05:52:56.786214+00:00"
   },
   {
    "id": "pola-2024",

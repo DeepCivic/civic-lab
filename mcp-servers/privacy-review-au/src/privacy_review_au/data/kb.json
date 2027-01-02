@@ -1,6 +1,6 @@
 {
  "schema": "privacy-review-au/kb@1",
- "built": "2026-12-24",
+ "built": "2027-01-02",
  "sources": [
   {
    "id": "privacy-act-1988",
@@ -8,16 +8,16 @@
    "citation": "Privacy Act 1988 (Cth)",
    "short": "Privacy Act",
    "licence": "CC BY 4.0",
-   "notes": "Compilation No. 105 (C2026C00555), in force from 10 December 2026 to 1 January 2027. Includes APP 1.7-1.9 (automated decisions), in force since 10 December 2026; the rule on them quotes the amending Act (pola-2024).",
+   "notes": "Compilation No. 106 (C2026C00575), in force from 1 January 2027 to 2 December 2027. Includes APP 1.7-1.9 (automated decisions), in force since 10 December 2026; the rule on them quotes the amending Act (pola-2024).",
    "anchor_base": {
-    "record_id": "federal_register_of_legislation:C2026C00555",
-    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
+    "record_id": "federal_register_of_legislation:C2026C00575",
+    "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
     "url": "https://www.legislation.gov.au/C2004A03712/latest/text",
-    "retrieved": "2026-12-18T22:14:27.240482+00:00",
-    "register_id": "C2026C00555",
-    "compilation_number": "105",
-    "in_force_from": "2026-12-10",
-    "in_force_to": "2027-01-01",
+    "retrieved": "2027-01-02T05:52:56.786214+00:00",
+    "register_id": "C2026C00575",
+    "compilation_number": "106",
+    "in_force_from": "2027-01-01",
+    "in_force_to": "2027-12-02",
     "redistributable": true
    }
   },
@@ -963,9 +963,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 533445,
-      "end": 533595
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 533592,
+      "end": 533742
      },
      "secondary": false
     },
@@ -977,9 +977,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 155443,
-      "end": 155517
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 155438,
+      "end": 155512
      },
      "secondary": false
     },
@@ -1005,9 +1005,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 82637,
-      "end": 82810
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 82632,
+      "end": 82805
      },
      "secondary": false
     }
@@ -1051,9 +1051,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 533633,
-      "end": 533946
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 533780,
+      "end": 534093
      },
      "secondary": false
     },
@@ -1065,9 +1065,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 534294,
-      "end": 534383
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 534441,
+      "end": 534530
      },
      "secondary": false
     },
@@ -1079,9 +1079,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 155524,
-      "end": 155590
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 155519,
+      "end": 155585
      },
      "secondary": false
     }
@@ -1219,9 +1219,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 537030,
-      "end": 537186
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 537177,
+      "end": 537333
      },
      "secondary": false
     },
@@ -1233,9 +1233,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 155692,
-      "end": 155802
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 155687,
+      "end": 155797
      },
      "secondary": false
     }
@@ -1284,9 +1284,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 538233,
-      "end": 538384
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 538380,
+      "end": 538531
      },
      "secondary": false
     },
@@ -1298,9 +1298,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 65480,
-      "end": 65743
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 65475,
+      "end": 65738
      },
      "secondary": false
     },
@@ -1391,9 +1391,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 548714,
-      "end": 548871
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 548861,
+      "end": 549018
      },
      "secondary": false
     },
@@ -1405,9 +1405,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 155896,
-      "end": 156019
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 155891,
+      "end": 156014
      },
      "secondary": false
     }
@@ -1452,9 +1452,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 555948,
-      "end": 556213
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 556117,
+      "end": 556382
      },
      "secondary": false
     },
@@ -1581,9 +1581,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 558949,
-      "end": 559196
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 559118,
+      "end": 559365
      },
      "secondary": false
     },
@@ -1595,9 +1595,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 559773,
-      "end": 559946
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 559942,
+      "end": 560115
      },
      "secondary": false
     },
@@ -1674,9 +1674,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 558949,
-      "end": 559196
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 559118,
+      "end": 559365
      },
      "secondary": false
     },
@@ -1754,9 +1754,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 559773,
-      "end": 559946
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 559942,
+      "end": 560115
      },
      "secondary": false
     },
@@ -1819,9 +1819,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 542045,
-      "end": 542274
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 542192,
+      "end": 542421
      },
      "secondary": false
     },
@@ -1894,9 +1894,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 544659,
-      "end": 544893
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 544806,
+      "end": 545040
      },
      "secondary": false
     }
@@ -1941,9 +1941,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 558421,
-      "end": 558606
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 558590,
+      "end": 558775
      },
      "secondary": false
     }
@@ -1986,9 +1986,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 560086,
-      "end": 560244
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 560255,
+      "end": 560413
      },
      "secondary": false
     }
@@ -2032,9 +2032,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 564896,
-      "end": 565150
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 565065,
+      "end": 565319
      },
      "secondary": false
     }
@@ -2079,9 +2079,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 311103,
-      "end": 311415
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 311098,
+      "end": 311410
      },
      "secondary": false
     },
@@ -2093,9 +2093,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 322620,
-      "end": 322743
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 322615,
+      "end": 322738
      },
      "secondary": false
     }
@@ -2591,9 +2591,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 65618,
-      "end": 65743
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 65613,
+      "end": 65738
      },
      "secondary": false
     }
@@ -3124,9 +3124,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 559617,
-      "end": 559766
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 559786,
+      "end": 559935
      },
      "secondary": false
     },
@@ -3380,9 +3380,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 319059,
-      "end": 319337
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 319054,
+      "end": 319332
      },
      "secondary": false
     },
@@ -3520,9 +3520,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 552751,
-      "end": 552879
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 552920,
+      "end": 553048
      },
      "secondary": false
     },
@@ -3821,9 +3821,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 575683,
-      "end": 575876
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 575852,
+      "end": 576045
      },
      "secondary": false
     },
@@ -3835,9 +3835,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 576224,
-      "end": 576286
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 576393,
+      "end": 576455
      },
      "secondary": false
     },
@@ -4103,9 +4103,9 @@
      "quote_source": "privacy-act-1988",
      "verified": true,
      "anchor": {
-      "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-      "start": 133170,
-      "end": 133581
+      "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+      "start": 133165,
+      "end": 133576
      },
      "secondary": false
     },
@@ -4324,7 +4324,7 @@
   "7": {
    "number": 7,
    "title": "direct marketing",
-   "text": "7  Australian Privacy Principle 7—direct marketing\nDirect marketing\n 7.1 If an organisation holds personal information about an individual, the organisation must not use or disclose the information for the purpose of direct marketing.\nNote: An act or practice of an agency may be treated as an act or practice of an organisation, see section 7A.\nExceptions—personal information other than sensitive information\n 7.2 Despite subclause 7.1, an organisation may use or disclose personal information (other than sensitive information) about an individual for the purpose of direct marketing if:\n (a) the organisation collected the information from the individual; and\n (b) the individual would reasonably expect the organisation to use or disclose the information for that purpose; and\n (c) the organisation provides a simple means by which the individual may easily request not to receive direct marketing communications from the organisation; and\n (d) the individual has not made such a request to the organisation.\n 7.3 Despite subclause 7.1, an organisation may use or disclose personal information (other than sensitive information) about an individual for the purpose of direct marketing if:\n (a) the organisation collected the information from:\n (i) the individual and the individual would not reasonably expect the organisation to use or disclose the information for that purpose; or\n (ii) someone other than the individual; and\n (b) either:\n (i) the individual has consented to the use or disclosure of the information for that purpose; or\n (ii) it is impracticable to obtain that consent; and\n (c) the organisation provides a simple means by which the individual may easily request not to receive direct marketing communications from the organisation; and\n (d) in each direct marketing communication with the individual:\n (i) the organisation includes a prominent statement that the individual may make such a request; or\n (ii) the organisation otherwise draws the individual’s attention to the fact that the individual may make such a request; and\n (e) the individual has not made such a request to the organisation.\nException—sensitive information\n 7.4 Despite subclause 7.1, an organisation may use or disclose sensitive information about an individual for the purpose of direct marketing if the individual has consented to the use or disclosure of the information for that purpose.\nException—contracted service providers\n 7.5 Despite subclause 7.1, an organisation may use or disclose personal information for the purpose of direct marketing if:\n (a) the organisation is a contracted service provider for a Commonwealth contract; and\n (b) the organisation collected the information for the purpose of meeting (directly or indirectly) an obligation under the contract; and\n (c) the use or disclosure is necessary to meet (directly or indirectly) such an obligation.\nIndividual may request not to receive direct marketing communications etc.\n 7.6 If an organisation (the first organisation) uses or discloses personal information about an individual:\n (a) for the purpose of direct marketing by the first organisation; or\n (b) for the purpose of facilitating direct marketing by other organisations;\nthe individual may:\n (c) if paragraph (a) applies—request not to receive direct marketing communications from the first organisation; and\n (d) if paragraph (b) applies—request the organisation not to use or disclose the information for the purpose referred to in that paragraph; and\n (e) request the first organisation to provide its source of the information.\n 7.7 If an individual makes a request under subclause 7.6, the first organisation must not charge the individual for the making of, or to give effect to, the request and:\n (a) if the request is of a kind referred to in paragraph 7.6(c) or (d)—the first organisation must give effect to the request within a reasonable period after the request is made; and\n (b) if the request is of a kind referred to in paragraph 7.6(e)—the organisation must, within a reasonable period after the request is made, notify the individual of its source unless it is impracticable or unreasonable to do so.\nInteraction with other legislation\n 7.8 This principle does not apply to the extent that any of the following apply:\n (aa) Division 5 of Part 7B of the Interactive Gambling Act 2001;\n (a) the Do Not Call Register Act 2006;\n (b) the Spam Act 2003;\n (c) any other Act of the Commonwealth, or a law in force in an external Territory, prescribed by the regulations.",
+   "text": "7  Australian Privacy Principle 7—direct marketing\nDirect marketing\n 7.1 If an organisation holds personal information about an individual, the organisation must not use or disclose the information for the purpose of direct marketing.\nNote: An act or practice of an agency may be treated as an act or practice of an organisation, see section 7A.\nExceptions—personal information other than sensitive information\n 7.2 Despite subclause 7.1, an organisation may use or disclose personal information (other than sensitive information) about an individual for the purpose of direct marketing if:\n (a) the organisation collected the information from the individual; and\n (b) the individual would reasonably expect the organisation to use or disclose the information for that purpose; and\n (c) the organisation provides a simple means by which the individual may easily request not to receive direct marketing communications from the organisation; and\n (d) the individual has not made such a request to the organisation.\n 7.3 Despite subclause 7.1, an organisation may use or disclose personal information (other than sensitive information) about an individual for the purpose of direct marketing if:\n (a) the organisation collected the information from:\n (i) the individual and the individual would not reasonably expect the organisation to use or disclose the information for that purpose; or\n (ii) someone other than the individual; and\n (b) either:\n (i) the individual has consented to the use or disclosure of the information for that purpose; or\n (ii) it is impracticable to obtain that consent; and\n (c) the organisation provides a simple means by which the individual may easily request not to receive direct marketing communications from the organisation; and\n (d) in each direct marketing communication with the individual:\n (i) the organisation includes a prominent statement that the individual may make such a request; or\n (ii) the organisation otherwise draws the individual’s attention to the fact that the individual may make such a request; and\n (e) the individual has not made such a request to the organisation.\nException—sensitive information\n 7.4 Despite subclause 7.1, an organisation may use or disclose sensitive information about an individual for the purpose of direct marketing if the individual has consented to the use or disclosure of the information for that purpose.\nException—contracted service providers\n 7.5 Despite subclause 7.1, an organisation may use or disclose personal information for the purpose of direct marketing if:\n (a) the organisation is a contracted service provider for a Commonwealth contract; and\n (b) the organisation collected the information for the purpose of meeting (directly or indirectly) an obligation under the contract; and\n (c) the use or disclosure is necessary to meet (directly or indirectly) such an obligation.\nIndividual may request not to receive direct marketing communications etc.\n 7.6 If an organisation (the first organisation) uses or discloses personal information about an individual:\n (a) for the purpose of direct marketing by the first organisation; or\n (b) for the purpose of facilitating direct marketing by other organisations;\nthe individual may:\n (c) if paragraph (a) applies—request not to receive direct marketing communications from the first organisation; and\n (d) if paragraph (b) applies—request the organisation not to use or disclose the information for the purpose referred to in that paragraph; and\n (e) request the first organisation to provide its source of the information.\n 7.7 If an individual makes a request under subclause 7.6, the first organisation must not charge the individual for the making of, or to give effect to, the request and:\n (a) if the request is of a kind referred to in paragraph 7.6(c) or (d)—the first organisation must give effect to the request within a reasonable period after the request is made; and\n (b) if the request is of a kind referred to in paragraph 7.6(e)—the organisation must, within a reasonable period after the request is made, notify the individual of its source unless it is impracticable or unreasonable to do so.\nInteraction with other legislation\n 7.8 This principle does not apply to the extent that any of the following apply:\n (aa) Division 5 of Part 7B and subsection 62P(2) of the Interactive Gambling Act 2001;\n (a) the Do Not Call Register Act 2006;\n (b) the Spam Act 2003;\n (c) any other Act of the Commonwealth, or a law in force in an external Territory, prescribed by the regulations.",
    "source": "privacy-act-1988"
   },
   "8": {
@@ -5384,9 +5384,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-    "start": 82637,
-    "end": 82810
+    "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+    "start": 82632,
+    "end": 82805
    },
    "secondary": false
   },
@@ -5397,9 +5397,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-    "start": 83521,
-    "end": 83619
+    "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+    "start": 83516,
+    "end": 83614
    },
    "secondary": false
   },
@@ -5410,9 +5410,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-    "start": 83775,
-    "end": 83889
+    "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+    "start": 83770,
+    "end": 83884
    },
    "secondary": false
   },
@@ -5423,9 +5423,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-    "start": 83894,
-    "end": 84005
+    "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+    "start": 83889,
+    "end": 84000
    },
    "secondary": false
   },
@@ -5436,9 +5436,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-    "start": 84010,
-    "end": 84129
+    "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+    "start": 84005,
+    "end": 84124
    },
    "secondary": false
   },
@@ -5449,9 +5449,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-    "start": 84134,
-    "end": 84240
+    "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+    "start": 84129,
+    "end": 84235
    },
    "secondary": false
   },
@@ -5462,9 +5462,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-    "start": 84245,
-    "end": 84276
+    "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+    "start": 84240,
+    "end": 84271
    },
    "secondary": false
   },
@@ -5475,9 +5475,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-    "start": 157503,
-    "end": 157608
+    "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+    "start": 157498,
+    "end": 157603
    },
    "secondary": false
   },
@@ -5502,9 +5502,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-    "start": 575579,
-    "end": 575681
+    "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+    "start": 575748,
+    "end": 575850
    },
    "secondary": false
   },
@@ -5528,9 +5528,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-    "start": 127969,
-    "end": 128165
+    "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+    "start": 127964,
+    "end": 128160
    },
    "secondary": false
   },
@@ -5541,9 +5541,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-    "start": 133170,
-    "end": 133581
+    "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+    "start": 133165,
+    "end": 133576
    },
    "secondary": false
   },
@@ -5567,9 +5567,9 @@
    "quote_source": "privacy-act-1988",
    "verified": true,
    "anchor": {
-    "source_hash": "5d94f3c8ebbed74fdb3054d1af86c30079219c1a60c3346ee7fc16d8fbd90eda",
-    "start": 376074,
-    "end": 376344
+    "source_hash": "7642cfd0b82e989a7f492cc95d9eb98f9f7d9c8ea646fdefcd4177c3da4f07e2",
+    "start": 376221,
+    "end": 376491
    },
    "secondary": false
   },
