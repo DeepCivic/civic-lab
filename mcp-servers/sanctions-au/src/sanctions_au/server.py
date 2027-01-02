@@ -14,6 +14,7 @@ from collections.abc import Callable
 from contextvars import ContextVar
 from typing import Annotated, Any, Literal, TypeVar
 
+from mcp.types import ToolAnnotations
 from pydantic import Field
 
 try:  # mcp >= 2
@@ -97,6 +98,7 @@ class _SanctionsServer(_Server):
 
 mcp = _SanctionsServer("sanctions", instructions=INSTRUCTIONS)
 _screener: Screener | None = None
+_HTTP = False
 F = TypeVar("F", bound=Callable[..., Any])
 
 
@@ -104,6 +106,7 @@ def screener() -> Screener:
     global _screener
     if _screener is None:
         _screener = Screener()
+        _screener.hosted = _HTTP
     return _screener
 
 
@@ -121,16 +124,18 @@ def anticipated(fn: F) -> F:
     return wrapper  # type: ignore[return-value]
 
 
-def screening_tool(fn: F) -> F:
+def screening_tool(title: str) -> Callable[[F], F]:
     """Offer a screening tool to the client only if screening is enabled. The function itself always exists."""
-    return mcp.tool()(fn) if config.screening_enabled() else fn
+    # Each one only reads the datasets already here, answers the same way each time and contacts nothing outside.
+    reads = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
+    return mcp.tool(title=title, annotations=reads) if config.screening_enabled() else lambda fn: fn
 
 
 Sources = Literal["all", "dfat", "abf"]
 SOURCES_HELP = "all (default), dfat (Consolidated List only) or abf (Register of Sanctioned Sponsors only)."
 
 
-@screening_tool
+@screening_tool("Screen one name against sanctions lists")
 @anticipated
 def screen_subject(
     name: Annotated[str | None, Field(description="Person, organisation, vessel or sponsor name.")] = None,
@@ -168,7 +173,7 @@ def screen_subject(
     return out
 
 
-@screening_tool
+@screening_tool("Screen many names against sanctions lists")
 @anticipated
 def screen_batch(
     subjects: Annotated[list[Subject], Field(description=f"1 to {MAX_BATCH} subjects. Give each a `ref` of your own "
@@ -185,7 +190,7 @@ def screen_batch(
     return screener().screen_many(subjects, sources)
 
 
-@screening_tool
+@screening_tool("Get a sanctions listing in full")
 @anticipated
 def get_record(
     source: Annotated[Literal["dfat", "abf"], Field(description="Which dataset the record is in.")],
@@ -198,7 +203,7 @@ def get_record(
     return screener().record(source, record_id)
 
 
-@screening_tool
+@screening_tool("Show list versions and age")
 @anticipated
 def dataset_status() -> dict[str, Any]:
     """Which datasets are installed: version, record count, when each was last confirmed against the
@@ -215,7 +220,8 @@ if not (config.screening_enabled() or config.gleif_enabled()):
 def main() -> None:
     """Serve over stdio, or streamable-HTTP (stateless, /mcp) with --http or MCP_TRANSPORT=http
     on HOST (default 127.0.0.1) and PORT (default 8000)."""
-    http = "--http" in sys.argv or os.getenv("MCP_TRANSPORT", "").lower() in ("http", "streamable-http")
+    global _HTTP
+    http = _HTTP = "--http" in sys.argv or os.getenv("MCP_TRANSPORT", "").lower() in ("http", "streamable-http")
     if not http:
         mcp.run()
         return
@@ -225,6 +231,10 @@ def main() -> None:
     else:
         mcp.settings.host, mcp.settings.port = host, port
         mcp.settings.stateless_http = True
+        if host not in ("127.0.0.1", "localhost", "::1"):
+            # 1.x chose its localhost-only Host check when the server object was built, before the host was known. Left on,
+            # it answers 421 to every client that uses the real hostname. 2.x makes this choice itself, from the host.
+            mcp.settings.transport_security = None
         mcp.run(transport="streamable-http")
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.6 (unreleased)
+
+- **`serve --http` is stateless.** Every request stands on its own, so a host can run several copies or restart one without
+  breaking a conversation. Until now a client had to keep its session id and reach the same copy each time.
+- **Every tool has a title and says what it does to your data**, so a client can tell which tools only read. All 16 only read.
+- No change to the sources or the answers.
+
 ## 0.1.5 (2027-01-01)
 
 - **Payment cards for amounts under $10,000.** RMG 416 is now a source: when non-corporate Commonwealth entities should pay by card,

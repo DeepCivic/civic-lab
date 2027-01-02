@@ -11,7 +11,9 @@ Noise control happens here, before any detector runs:
 from __future__ import annotations
 
 import os
+import re
 import subprocess
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -83,6 +85,7 @@ class WalkResult:
     total_seen: int = 0
     truncated: bool = False
     gitignore_honoured: bool = False
+    without_content: list[str] = field(default_factory=list)  # sent by name only, so not read
 
 
 def _git_listing(root: Path) -> list[str] | None:
@@ -107,6 +110,72 @@ def _os_listing(root: Path) -> list[str]:
     return out
 
 
+def _passed_over(rel: str, excludes: list[str]) -> bool:
+    return (any(p in SKIP_DIRS or p.endswith(".egg-info") for p in rel.split("/")[:-1])
+            or any(rel == e or rel.startswith(e + "/") for e in excludes))
+
+
+def _take(res: WalkResult, rel: str, size: Callable[[], int], read: Callable[[], str | None]) -> None:
+    """Decide what one file counts as. A folder on disk and contents sent by a client both come through here, so the same
+    files give the same review either way."""
+    res.all_paths.append(rel)
+    name = rel.rsplit("/", 1)[-1].lower()
+    ext = ("." + name.rsplit(".", 1)[1]) if "." in name else ""
+    if ext in UNREAD_DOC_EXT:
+        res.unread_documents.append(rel)
+        return
+    if ext not in TEXT_EXT and name not in NAMED and not name.startswith(".env") and not name.startswith("dockerfile"):
+        return
+    try:
+        if size() > MAX_BYTES:
+            res.skipped_large.append(rel)
+            return
+        text = read()
+    except OSError:
+        return
+    if text is None:
+        res.without_content.append(rel)
+        return
+    if name.endswith(GENERATED_SUFFIXES) or (len(text) > 5000 and len(text) / (text.count("\n") + 1) > 400):
+        res.skipped_generated += 1
+        return
+    if IGNORE_FILE in text:
+        res.ignored_by_marker.append(rel)
+        return
+    res.files.append(SourceFile(rel, text))
+
+
+def _relative(path: str) -> str:
+    rel = path.strip().replace("\\", "/")
+    while rel.startswith("./"):
+        rel = rel[2:]
+    if not rel or re.match(r"/|[A-Za-z]:", rel) or any(p in ("", ".", "..") for p in rel.split("/")):
+        raise ValueError(f"{path!r} is not a path inside the project. Use the path relative to the project folder, such as src/app.py")
+    return rel
+
+
+def from_contents(sent: list[tuple[str, str | None]], max_files: int = 20000, extra_excludes: list[str] | None = None) -> WalkResult:
+    """The same result as walk, from file contents held in memory. Nothing is written to disk or kept."""
+    contents: dict[str, str | None] = {}
+    for path, text in sent:
+        rel = _relative(path)
+        if rel in contents:
+            raise ValueError(f"{rel!r} was sent twice")
+        contents[rel] = text
+    excludes = [e.strip("/") for e in (extra_excludes or [])]
+    res = WalkResult([], [])
+    for rel in sorted(contents):
+        if _passed_over(rel, excludes):
+            continue
+        res.total_seen += 1
+        text = contents[rel]
+        _take(res, rel, lambda t=text: len((t or "").encode("utf-8", "replace")), lambda t=text: t)
+        if len(res.files) >= max_files:
+            res.truncated = True
+            break
+    return res
+
+
 def walk(root: Path, max_files: int = 20000, extra_excludes: list[str] | None = None, use_git: bool = True) -> WalkResult:
     root = root.resolve()
     # A link that stays in the scanned directory is always fine, so a command-line run on a directory outside the
@@ -117,42 +186,14 @@ def walk(root: Path, max_files: int = 20000, extra_excludes: list[str] | None = 
     listing = _git_listing(root) if use_git else None
     res = WalkResult([], [], gitignore_honoured=listing is not None)
     for rel in listing if listing is not None else _os_listing(root):
-        parts = rel.split("/")
-        if any(p in SKIP_DIRS or p.endswith(".egg-info") for p in parts[:-1]):
-            continue
-        if any(rel == e or rel.startswith(e + "/") for e in excludes):
+        if _passed_over(rel, excludes):
             continue
         res.total_seen += 1
         p = root / rel
         if roots and not is_within(p.resolve(), readable):
             res.outside_roots.append(rel)
             continue
-        res.all_paths.append(rel)
-        name = parts[-1].lower()
-        ext = ("." + name.rsplit(".", 1)[1]) if "." in name else ""
-        if ext in UNREAD_DOC_EXT:
-            res.unread_documents.append(rel)
-            continue
-        if ext not in TEXT_EXT and name not in NAMED and not name.startswith(".env") and not name.startswith("dockerfile"):
-            continue
-        try:
-            size = p.stat().st_size
-        except OSError:
-            continue
-        if size > MAX_BYTES:
-            res.skipped_large.append(rel)
-            continue
-        try:
-            text = p.read_text(encoding="utf-8", errors="replace")
-        except OSError:
-            continue
-        if name.endswith(GENERATED_SUFFIXES) or (len(text) > 5000 and len(text) / (text.count("\n") + 1) > 400):
-            res.skipped_generated += 1
-            continue
-        if IGNORE_FILE in text:
-            res.ignored_by_marker.append(rel)
-            continue
-        res.files.append(SourceFile(rel, text))
+        _take(res, rel, lambda p=p: p.stat().st_size, lambda p=p: p.read_text(encoding="utf-8", errors="replace"))
         if len(res.files) >= max_files:
             res.truncated = True
             break

@@ -125,7 +125,24 @@ The server is isolated by default. It reads only the paths you give it, makes no
 | Setting | Effect |
 | --- | --- |
 | `ISM_REQUIREMENTS_AU_ROOTS` (path list) or `serve --root DIR` | Only these directories may be read (`/work` in the image). A link inside them that leads outside is not read, and is listed in `coverage.links_outside_allowed_directories`. Required for HTTP mode. |
-| `serve --http [--host H --port P]` | Streamable HTTP at `/mcp`. `HOST` and `PORT` set the defaults. Refuses to start without roots, because it reads files for remote clients. |
+| `serve --http [--host H --port P]` | Streamable HTTP at `/mcp`, stateless, so several copies can share the work. `HOST` and `PORT` set the defaults. Refuses to start without roots, because it reads files for remote clients. |
+
+### When the server can't see the project
+
+A hosted server can't read a folder on your machine. Your assistant sends the contents as `files` instead, with each path
+relative to the project folder:
+
+```json
+{"entity_type": "private_sector", "files": [{"path": "app/settings.py", "content": "..."}, {"path": "docs/plan.pdf"}]}
+```
+
+The same files give the same findings either way. A file with no `content` is listed as not read. `.gitignore` isn't applied, so
+leave out dependencies and build output. Nothing sent is written to disk or kept, so finding ids can't be looked up later with
+`interrogate`; ask for `detail=full`, or pass the finding's rule. One request holds about 4 MB. HTTP mode still needs a root:
+an empty folder will do.
+
+Over HTTP, each review of files you send runs in a process of its own, two at a time. One that takes longer than 35 seconds is
+stopped, and the answer says nothing was reviewed. So a file that is slow to check delays only the person who sent it.
 
 ## Command line and CI
 
@@ -148,7 +165,7 @@ never travels whole.
 
 | Tool | Purpose |
 | --- | --- |
-| `review_project` | **Start here.** Scan code, IaC, CI and documents: findings by level (top N per level, `offset` to page, `detail=full` for everything, `since=<run_id>` for what changed), readiness, inferred Essentials domains, next steps. |
+| `review_project` | **Start here.** Scan code, IaC, CI and documents, from a folder (`path`) or sent as `files`: findings by level (top N per level, `offset` to page, `detail=full` for everything, `since=<run_id>` for what changed), readiness, inferred Essentials domains, next steps. |
 | `assess_applicability` | Entity type, classification, hosting, sector: which obligations bind; PSPF section 13 to 15 and Essential Eight status. |
 | `scope_system` | Applicable controls for the classification and any Essential Eight target, as counts per guideline and section; ids for one section on request. |
 | `authorisation_readiness` | The preconditions checklist (system security plan and annex, incident response plan, continuous monitoring plan, risk management plan, authorisation to operate, register entry, IRAP report) and what each is missing. |

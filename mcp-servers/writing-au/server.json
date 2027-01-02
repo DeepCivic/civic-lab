@@ -3,7 +3,7 @@
   "name": "io.github.DeepCivic/writing-au",
   "title": "Australian English writing checks",
   "description": "Australian English spell check, grammar check and reading level. Offline, same result every time.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "repository": {
     "url": "https://github.com/DeepCivic/civic-lab",
     "source": "github",
@@ -13,7 +13,7 @@
     {
       "registryType": "pypi",
       "identifier": "writing-au",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
@@ -21,7 +21,7 @@
     },
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/deepcivic/writing-au:0.1.2",
+      "identifier": "ghcr.io/deepcivic/writing-au:0.1.3",
       "runtimeHint": "docker",
       "transport": {
         "type": "stdio"

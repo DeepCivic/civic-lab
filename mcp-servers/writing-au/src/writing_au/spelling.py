@@ -87,6 +87,8 @@ _COINED_NAME_RE = re.compile(r"[a-z][A-Z]")
 # Hunspell tries every way of splitting at the hyphens, so its time doubles with each one. Past this many, the parts
 # are looked up one by one.
 _MAX_HYPHENS = 8
+# No word either dictionary can build is this long, and looking one up takes time that grows with the square of its length.
+_MAX_LETTERS = 100
 # Right before a hyphen, though not words alone: "pre-approved", "de-identify".
 _PREFIXES = {"anti", "bi", "co", "de", "inter", "intra", "micro", "mid", "multi", "non", "post", "pre", "re", "semi", "sub"}
 
@@ -105,6 +107,8 @@ def _australian_words() -> frozenset[str]:
 def _in_dict(word: str) -> bool:
     if word.count("-") > _MAX_HYPHENS:
         return all(_in_dict(p) for p in word.split("-"))
+    if any(len(p) > _MAX_LETTERS for p in word.split("-")):
+        return False
     forms = (word, word.lower(), word.capitalize())
     if any(d.lookup(f) for d in _dictionaries() for f in forms):
         return True
@@ -133,6 +137,11 @@ def _heading_words(text: str) -> set[int]:
 
 
 def _is_right(word: str, heading: bool) -> bool:
+    # Only the last "'s" of "a's's's" can be part of a word, so the rest go at once and not one call deeper for each.
+    end = len(word)
+    while end > 4 and word[end - 2] in "'’" and word[end - 1] in "sS" and word[end - 4] in "'’" and word[end - 3] in "sS":
+        end -= 2
+    word = word[:end]
     if _in_dict(word):
         return True
     if len(word) > 2 and word[-2] in "'’" and word[-1] in "sS":  # Centrelink's
@@ -180,14 +189,20 @@ def _match_case(original: str, replacement: str) -> str:
     return replacement
 
 
-def check_spelling(text: str) -> dict:
+def check_spelling(text: str, suggest_for: int | None = None) -> dict:
     """Validate ``text`` against Australian English spelling.
 
     Returns a list of issues, each with the offending word, its character
     offset, a category (``americanism`` or ``misspelling``) and suggestions.
+
+    ``suggest_for`` limits how many different misspelled words get suggestions, which
+    take about 500 times as long as finding the word. Every one is still flagged, and
+    ``note`` says when the limit was reached.
     """
     text = text or ""
     issues = []
+    suggested: set[str] = set()
+    left_out = False
     # Web addresses, email addresses and file names are not words. Blanked, so every offset stays the same.
     words_only = _JOINED_RE.sub(lambda m: " " * len(m.group()), text)
     headings = _heading_words(text)
@@ -211,16 +226,22 @@ def check_spelling(text: str) -> dict:
         if _is_right(word, match.start() in headings):
             continue
 
+        if suggest_for is None or len(suggested) < suggest_for:
+            suggested.add(word)
+        left_out = left_out or word not in suggested
         issues.append({
             "word": word,
             "offset": match.start(),
             "category": "misspelling",
-            "suggestions": list(_suggestions(word)),
+            "suggestions": list(_suggestions(word)) if word in suggested else [],
             "message": f"'{word}' is not in the Australian English dictionary.",
         })
 
-    return {
+    result = {
         "ok": not issues,
         "issue_count": len(issues),
         "issues": issues,
     }
+    if left_out:
+        result["note"] = f"Only the first {suggest_for} different misspelled words have suggestions. The others were not looked up."
+    return result

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.3 (unreleased)
+
+- **Every tool has a title and says what it does to your data**, so a client can tell which tools only read. All three only read.
+- **One request can't stop a hosted server for everyone.** The suggestions for each misspelled word take about 0.1 seconds, and
+  nobody else was answered meanwhile, so 2 KB of made-up words, or a long list of names, held up every other user for 20 seconds.
+  Checks now run in threads. Over HTTP only, a text can have up to 50,000 characters, the first 50 different misspelled words get
+  suggestions, and the first 1,000 issues are listed. The answer says when it reached a limit, and `issue_count` counts every issue.
+- **Long unbroken runs of letters, dots or spaces are fast.** 20 KB of them could take 10 seconds or more.
+- What is flagged is the same, except that an address or file name is no longer recognised as one when a part of it is longer than
+  any real one: 255 characters for a file name or the part before an @, 63 for a part of a domain.
+
 ## 0.1.2 (2027-01-01)
 
 - **Far fewer correct words are flagged as misspellings.** On 293,000 words sampled at random from Australian court decisions and

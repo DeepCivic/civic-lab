@@ -107,7 +107,7 @@ def _level(f: dict, kind: O.Kind | None) -> str:
 
 # --------------------------------------------------------------------------- the review
 
-def build(kb: KB, path: Path | None = None, *, documents: list[Path] | None = None, observations: list[dict] | None = None,
+def build(kb: KB, path: Path | None = None, *, files: list[tuple[str, str | None]] | None = None, documents: list[Path] | None = None, observations: list[dict] | None = None,
           answers: dict[str, bool] | None = None, entity_type: str | None = None, kind: str = "auto",
           sensitive_context: bool | None = None, exclude: list[str] | None = None, digital_id_role: str | None = None,
           project_name: str | None = None, project_description: str | None = None, as_at: dt.date | None = None,
@@ -120,15 +120,16 @@ def build(kb: KB, path: Path | None = None, *, documents: list[Path] | None = No
     role = digital_id_role if digital_id_role in ("accredited_entity", "relying_party") else None
 
     scan = None
-    if path is not None:
-        scan = scan_path(kb, path, exclude=exclude, entity_type=entity_type, kind=kind, sensitive_context=sensitive_context,
+    had_project = path is not None or files is not None
+    if had_project:
+        scan = scan_path(kb, path, files=files, exclude=exclude, entity_type=entity_type, kind=kind, sensitive_context=sensitive_context,
                          min_severity="info", as_at=as_at, use_git=use_git, digital_id_role=role)
     doc_files, unread, outside = _read_documents(documents or [])
     if scan is None and (doc_files or unread or outside or obs):
         scan = {"findings": [], "data_inventory": {}, "context": {}, "doc_mentions": {},
                 "coverage": {"code": 0, "markup": 0, "infrastructure": 0, "schema": 0, "documents": 0, "privacy_policies": 0,
                              "tests": 0, "code_examined": False, "unread_documents": [], "data_files_not_parsed": [],
-                             "links_outside_allowed_directories": []}}
+                             "links_outside_allowed_directories": [], "names_sent_without_content": []}}
     if scan is not None:
         scan["doc_mentions"] = _merge_mentions(scan.get("doc_mentions") or {}, O.mentions(doc_files))
         scan["coverage"]["documents"] += len(doc_files)
@@ -165,7 +166,7 @@ def build(kb: KB, path: Path | None = None, *, documents: list[Path] | None = No
             f["scan_id"] = f["id"]
         f["id"] = f"F{i:03d}"
 
-    if project_name is None and path is None and documents:
+    if project_name is None and not had_project and documents:
         project_name = Path(documents[0]).name
     th = T.assess(kb, {**scan, "findings": findings} if scan is not None else None, answers, entity_type=entity_type,
                   project_name=project_name, project_description=project_description, as_at=as_at,
@@ -193,7 +194,7 @@ def build(kb: KB, path: Path | None = None, *, documents: list[Path] | None = No
         _confirm(kb, f)
         findings.append(f)
 
-    gaps = _gaps(kb, th, rows, findings, scan, path is not None, bool(documents))
+    gaps = _gaps(kb, th, rows, findings, scan, had_project, bool(documents))
     by_level = {lv: sum(1 for f in findings if f["level"] == lv) for lv in reversed(LEVELS)}
     name = th["project"]
     review = {
@@ -282,17 +283,23 @@ def _gaps(kb: KB, th: dict, rows: dict, findings: list[dict], scan: dict | None,
                      "what_would_resolve": "Read them another way and submit what they say as observations, or have the operator add "
                                            "their directory to the allowed ones.",
                      "files": cov["links_outside_allowed_directories"][:20]})
+    if cov.get("names_sent_without_content"):
+        gaps.append({"id": "content-not-sent", "type": "input", "priority": "medium",
+                     "question": f"{len(cov['names_sent_without_content'])} file(s) were named without their content, so they were not examined.",
+                     "why_it_matters": "What they hold may bear on the review, and nothing here covers it.",
+                     "what_would_resolve": "Send them with their content, or read them and submit what they say as observations.",
+                     "files": cov["names_sent_without_content"][:20]})
     if not cov.get("documents") and not had_docs:
         gaps.append({"id": "no-documents", "type": "input", "priority": "medium",
                      "question": "No design, requirements or architecture documents were examined.",
                      "why_it_matters": "The code shows what the system can do, not why, for whom, or at what scale.",
-                     "what_would_resolve": "Pass documents=[...] (Markdown, text or HTML), or read other material and submit observations."})
+                     "what_would_resolve": "Pass documents=[...] (Markdown, text or HTML), or include them in files, or read other material and submit observations."})
     if not cov.get("code_examined"):
         gaps.append({"id": "no-code", "type": "input", "priority": "medium",
                      "question": "No code, templates, schemas or infrastructure configuration were examined.",
                      "why_it_matters": "Questions code can usually answer (sensitive fields, tracking, recipients, security settings) "
                                        "stay unknown rather than 'not detected'.",
-                     "what_would_resolve": "Pass the repository path, or record what is known as observations."})
+                     "what_would_resolve": "Pass the repository path or its files, or record what is known as observations."})
     order = {"high": 0, "medium": 1, "low": 2}
     gaps.sort(key=lambda g: order[g["priority"]])
     return gaps

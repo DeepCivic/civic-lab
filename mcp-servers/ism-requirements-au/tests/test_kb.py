@@ -76,3 +76,9 @@ def test_quotations_are_anchored_and_attributed():
 def test_search():
     hits = K.load().search("system security plan")
     assert hits and any(h["id"] == "ISM-0041" for h in hits)
+
+
+def test_a_repeated_search_word_counts_each_time_but_is_looked_for_once():
+    kb = K.load()
+    once, many = kb.search("security plan", limit=50), kb.search("plan " * 200_000 + "security", limit=50)  # this took minutes
+    assert {h["id"] for h in once} == {h["id"] for h in many} and once

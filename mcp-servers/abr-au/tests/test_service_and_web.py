@@ -338,3 +338,16 @@ def test_web_responses_are_not_persisted(tmp_path: Path, monkeypatch):
     s.lookup_abn(LIVE_ABN, "web")
     s.search_names("example", source="web")
     assert list(tmp_path.iterdir()) == []
+
+
+def test_a_hosted_search_by_words_refuses_one_too_broad_and_says_so(built_index: Path):
+    hosted = svc(built_index)
+    hosted.hosted = True
+    for name in ("w", "a b", "a b c d widgets", "widg " * 11):  # each is a pass over every name that starts that way
+        with pytest.raises(ValueError, match="up to 10 words"):
+            hosted.search_names(name, mode="tokens")
+        out = hosted.search_names(name)
+        assert not out["results"] and any("Only the exact name was searched for" in c for c in out["caveats"])
+        assert svc(built_index).search_names(name, mode="tokens")["query"] == name  # your own server has no such limit
+    for name in ("widg", "example widgets", "Example Widgets Proprietary Limited"):
+        assert hosted.search_names(name) == svc(built_index).search_names(name) and hosted.search_names(name)["results"]

@@ -11,6 +11,7 @@ import functools
 from collections.abc import Callable
 from typing import Annotated, Any, Literal, TypeVar
 
+from mcp.types import ToolAnnotations
 from pydantic import Field
 
 try:  # mcp >= 2
@@ -48,6 +49,8 @@ How to use it well:
 """
 
 mcp = _Server("procurement-grants-au", instructions=INSTRUCTIONS)
+# Every tool here only reads, answers the same way each time and contacts nothing outside.
+READS = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
 F = TypeVar("F", bound=Callable[..., Any])
 
 Process = Literal["procurement", "grant"]
@@ -89,7 +92,7 @@ def _view(k: _kb.KB, pid: str, full: bool) -> dict:
 
 
 # ---- retrieval ---------------------------------------------------------------------------------------------------
-@mcp.tool()
+@mcp.tool(title="Find passages in the rules", annotations=READS)
 @anticipated
 def find_passages(query: Annotated[str, Field(description="Words to look for, in plain language")],
                   process: Process | None = None, audience: Audience | None = None, stage: Stage | None = None,
@@ -115,7 +118,7 @@ def find_passages(query: Annotated[str, Field(description="Words to look for, in
             "ranking": "BM25 over words in each passage's text, cite and headings"}
 
 
-@mcp.tool()
+@mcp.tool(title="Get a passage in full", annotations=READS)
 @anticipated
 def get_passage(id: Annotated[str, Field(description="A passage id, e.g. 'CPR|seg:332|0-133'")]) -> dict:
     """One passage in full: its text, cite, heading path, labels (each with the rule that gave it), the figures it
@@ -137,7 +140,7 @@ def get_passage(id: Annotated[str, Field(description="A passage id, e.g. 'CPR|se
             "note": "Labels are unreviewed unless labels_reviewed lists them."}
 
 
-@mcp.tool()
+@mcp.tool(title="Ask a reviewed question", annotations=READS)
 @anticipated
 def ask(question: Annotated[str, Field(description="A question in plain words")],
         limit: Annotated[int, Field(ge=1, le=10)] = 3, full: Full = False) -> dict:
@@ -155,7 +158,7 @@ def ask(question: Annotated[str, Field(description="A question in plain words")]
             "note": None if out else "No pair shares words with this question; try find_passages or a guided tool."}
 
 
-@mcp.tool()
+@mcp.tool(title="Look up a defined term", annotations=READS)
 @anticipated
 def glossary(term: Annotated[str, Field(description="A defined term, e.g. 'relevant money'")]) -> dict:
     """Where a term is defined: the defining passage, quoted, with its source, and any definition it takes from
@@ -170,7 +173,7 @@ def glossary(term: Annotated[str, Field(description="A defined term, e.g. 'relev
 
 
 # ---- computed ----------------------------------------------------------------------------------------------------
-@mcp.tool()
+@mcp.tool(title="Work out which rules apply", annotations=READS)
 @anticipated
 def which_rules_apply(buyer_type: Annotated[BuyerType, Field(description="What kind of body is buying; rules_in_force lists the named entities")],
                       value: Annotated[float | None, Field(description="Estimated value, AUD, GST inclusive, over the life of the contract")] = None,
@@ -182,7 +185,7 @@ def which_rules_apply(buyer_type: Annotated[BuyerType, Field(description="What k
     return _c.which_rules_apply(_load(), buyer_type, value, category, date)
 
 
-@mcp.tool()
+@mcp.tool(title="List the rules in force on a date", annotations=READS)
 @anticipated
 def rules_in_force(date: Annotated[str | None, Field(description="YYYY-MM-DD; defaults to the knowledge base's as-at date")] = None) -> dict:
     """Which issue of the CPRs, the CGRPs and the GPJR Act applied on a date, and the PGPA Rule's prescribed corporate
@@ -190,7 +193,7 @@ def rules_in_force(date: Annotated[str | None, Field(description="YYYY-MM-DD; de
     return _c.rules_in_force(_load(), date)
 
 
-@mcp.tool()
+@mcp.tool(title="Work out a reporting deadline", annotations=READS)
 @anticipated
 def deadline(event: Event, date: Annotated[str, Field(description="The date of the event, YYYY-MM-DD")]) -> dict:
     """A time limit from an event: the limit as the rules state it (quoted), and the date it falls on, counted in days.
@@ -223,7 +226,7 @@ def _topic(tool: str, key: dict, full: bool) -> dict:
             "note": "Curated passage sets, verbatim. ask(question) or get_passage(id) for more."}
 
 
-@mcp.tool()
+@mcp.tool(title="Explain a published notice", annotations=READS)
 @anticipated
 def read_notice(notice: Literal["contract_notice", "approach_to_market", "grant_opportunity", "grant_award"], full: Full = False) -> dict:
     """What a published notice must show, what had to happen before it, and what it does not show (visibility of each
@@ -231,7 +234,7 @@ def read_notice(notice: Literal["contract_notice", "approach_to_market", "grant_
     return _topic("read_notice", {"notice": notice}, full)
 
 
-@mcp.tool()
+@mcp.tool(title="Get grant requirements", annotations=READS)
 @anticipated
 def grant_requirements(selection: Literal["open_competitive", "targeted_competitive", "non_competitive", "one_off_ad_hoc"] | None = None,
                        approver: Literal["official", "minister"] | None = None, full: Full = False) -> dict:
@@ -240,14 +243,14 @@ def grant_requirements(selection: Literal["open_competitive", "targeted_competit
     return _topic("grant_requirements", {"selection": selection, "approver": approver}, full)
 
 
-@mcp.tool()
+@mcp.tool(title="Tell a procurement from a grant", annotations=READS)
 @anticipated
 def procurement_or_grant(full: Full = False) -> dict:
     """RMG 411's features for telling a grant from a procurement, the hard cases, and which rules follow from each."""
     return _topic("procurement_or_grant", {}, full)
 
 
-@mcp.tool()
+@mcp.tool(title="Show who can commit money", annotations=READS)
 @anticipated
 def who_can_commit(buyer_type: Literal["non_corporate", "corporate"], full: Full = False) -> dict:
     """Who may approve spending and enter into an arrangement: the power, delegations, the record, officials' duties
@@ -255,7 +258,7 @@ def who_can_commit(buyer_type: Literal["non_corporate", "corporate"], full: Full
     return _topic("who_can_commit", {"buyer_type": buyer_type}, full)
 
 
-@mcp.tool()
+@mcp.tool(title="Show how to complain", annotations=READS)
 @anticipated
 def complaint_paths(full: Full = False) -> dict:
     """A supplier's routes: the entity's own complaint handling, a written complaint under the GPJR Act, and the court.
@@ -263,7 +266,7 @@ def complaint_paths(full: Full = False) -> dict:
     return _topic("complaint_paths", {}, full)
 
 
-@mcp.tool()
+@mcp.tool(title="Show your obligations", annotations=READS)
 @anticipated
 def your_obligations(role: Literal["tenderer", "supplier", "grantee"], full: Full = False) -> dict:
     """What a tenderer, supplier or grantee must do: who may bid, declarations, the tax record, skills and sustainability
@@ -271,7 +274,7 @@ def your_obligations(role: Literal["tenderer", "supplier", "grantee"], full: Ful
     return _topic("your_obligations", {"role": role}, full)
 
 
-@mcp.tool()
+@mcp.tool(title="Show what happens after award", annotations=READS)
 @anticipated
 def after_award(kind: Literal["contract", "grant"], full: Full = False) -> dict:
     """After a contract or grant: reporting and its time limits, paying on time, the contract form, and changes and
@@ -280,7 +283,7 @@ def after_award(kind: Literal["contract", "grant"], full: Full = False) -> dict:
 
 
 # ---- housekeeping ------------------------------------------------------------------------------------------------
-@mcp.tool()
+@mcp.tool(title="Show sources and dates", annotations=READS)
 @anticipated
 def dataset_status() -> dict:
     """Versions, dates, counts, the sources and their licences, and what this server does not do. Static material is
@@ -303,7 +306,7 @@ def dataset_status() -> dict:
                        "Not legal advice, and no verdict on whether anyone complied."]}
 
 
-@mcp.tool()
+@mcp.tool(title="Get the attribution to show", annotations=READS)
 @anticipated
 def attribution(passage_ids: Annotated[list[str] | None, Field(description="Passages you used; omit for every source")] = None) -> dict:
     """The attribution owed for the sources behind the given passages (or all): title, publisher, URL, licence and
@@ -330,10 +333,12 @@ def procurement_question(question: str) -> str:
 
 
 def _serve_http(host: str, port: int) -> None:
+    # Stateless: no request depends on an earlier one, so a host can run several copies, or restart one, mid-conversation.
     if _MCP_V2:
-        mcp.run("streamable-http", host=host, port=port)
+        mcp.run("streamable-http", host=host, port=port, stateless_http=True)
         return
     mcp.settings.host, mcp.settings.port = host, port
+    mcp.settings.stateless_http = True
     if host not in ("127.0.0.1", "localhost", "::1"):
         # 1.x chose its localhost-only Host check when the server object was built, before the host was known. Left on,
         # it answers 421 to every client that uses the real hostname. 2.x makes this choice itself, from the host.

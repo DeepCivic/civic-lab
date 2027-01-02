@@ -209,3 +209,13 @@ def test_an_unknown_e8_target_is_an_error(clean_repo, tmp_path, value, ok):
         for tool in (server.track_gaps, server.draft_ssp_annex):
             with pytest.raises(ToolError, match="e8_target"):
                 tool(project=str(proj))
+
+
+def test_yaml_aliases_work_but_cannot_describe_a_manifest_too_big_to_hold():
+    shared = "scope: {classification: PROTECTED}\ncontrols:\n- &first {id: ISM-0041, status: planned, evidence: &docs [docs/ssp.md]}\n- {id: ISM-1504, status: planned, evidence: *docs}\n"
+    assert T.parse(shared)["controls"][1]["evidence"] == ["docs/ssp.md"]
+    # Each line repeats the one before nine times, so these few hundred bytes describe over three billion items.
+    bomb = "a0: &a0 [x]\n" + "".join(f"a{i}: &a{i} [{','.join([f'*a{i - 1}'] * 9)}]\n" for i in range(1, 11))
+    for text in (bomb + "controls: *a10\n", bomb + "controls: [{id: ISM-0041, note: *a10}]\n", "a: &a [*a]\n", "a: !!pairs &a [b: *a]\n"):
+        with pytest.raises(ToolError, match="too large"):
+            server.track_gaps(manifest_yaml=text)

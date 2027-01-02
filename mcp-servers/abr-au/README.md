@@ -178,6 +178,9 @@ Cloud Run, Fly, or AWS Bedrock AgentCore. AgentCore needs `linux/arm64`, which
 the published image includes. `HOST` and `PORT` override the bind address.
 Outside a container it binds to loopback by default.
 
+Over HTTP, `search_names` searches by words for up to 10 words, at most three of them single letters and at least one longer,
+because a single letter matches millions of names. Anything broader finds only the exact name, and the answer says so.
+
 **The server has no authentication of its own.** If you expose it with
 `ABR_GUID` set, anyone who can reach it is using your GUID. Put it behind your
 platform's authentication (for example AgentCore inbound auth, Cloud Run IAM,
@@ -267,7 +270,7 @@ npx @modelcontextprotocol/inspector uv run abr-au
 ```
 
 CI ([mcp-servers.yml](https://github.com/DeepCivic/civic-lab/blob/main/.github/workflows/mcp-servers.yml)) tests every
-server in `mcp-servers/` on Linux, macOS and Windows, on the current stable
+server in `mcp-servers/` on Linux, on the current stable
 Python, the only version supported. It also launches each server over stdio
 and lists its tools.
 

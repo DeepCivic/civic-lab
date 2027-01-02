@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import re
+from bisect import bisect_right
 from importlib import resources
 
 from .indefinite_article import CONSONANT, EITHER, VOWEL, starts_with_vowel_sound
@@ -59,13 +60,15 @@ _MORE_PHRASES = [(re.compile(rf"(?<![A-Za-z])(?:{pattern})(?![A-Za-z])", re.IGNO
 
 # Text where punctuation joins the parts and takes no space: "www.abs.gov.au", "a.b@c.gov.au", "report.pdf", "e.g.",
 # "section 4.a". Domains and files are recognised by their endings, because "end.Next" has the same shape.
+# The limits on length are the longest each can really be. Without them, a long unbroken run of letters or dots takes time
+# that grows with the square of its length, and no other request is answered during a match.
 _JOINED_RE = re.compile(
     r"""
-      \b[a-z][a-z0-9+.-]*://\S+                                     # URL
+      \b[a-z][a-z0-9+.-]{0,63}://\S+                                # URL
     | \b(?:www\.|mailto:)\S+
-    | [\w.+-]+@[\w-]+(?:\.[\w-]+)+                                  # email address
-    | \b(?:[a-z0-9-]+\.)+(?:com|org|net|gov|edu|info|io|au|nz|uk)\b(?:/\S*)?
-    | (?<!\w)[\w-]*(?:\.[\w-]+)*\.(?:txt|pdf|docx?|xlsx?|pptx?|csv|tsv|json|ya?ml|toml|xml|html?|md|py|js|ts|css|sql|sh
+    | [\w.+-]{1,255}@[\w-]+(?:\.[\w-]+)+                            # email address
+    | \b(?:[a-z0-9-]{1,63}\.){1,20}(?:com|org|net|gov|edu|info|io|au|nz|uk)\b(?:/\S*)?
+    | (?<!\w)[\w-]{0,255}(?:\.[\w-]{1,255}){0,20}\.(?:txt|pdf|docx?|xlsx?|pptx?|csv|tsv|json|ya?ml|toml|xml|html?|md|py|js|ts|css|sql|sh
         |png|jpe?g|gif|svg|mp[34]|zip|gz|exe|NET)\b                  # file name, or an extension alone
     | (?<![\w.])(?:[A-Za-z]\.)+[A-Za-z]\b                           # e.g. i.e. a.m. U.S.
     | (?<![\w.])\d{1,3}(?:\.\d{1,3})*\.[a-z]\b                     # section 4.a
@@ -128,7 +131,9 @@ def _joined_spans(text: str) -> list[tuple[int, int]]:
 
 
 def _inside(spans: list[tuple[int, int]], pos: int) -> bool:
-    return any(start <= pos < end for start, end in spans)
+    """The spans are in order and don't overlap, so only the last one to start by ``pos`` can hold it."""
+    i = bisect_right(spans, pos, key=lambda span: span[0])
+    return i > 0 and pos < spans[i - 1][1]
 
 
 def _indefinite_article(issues, text, joined):
@@ -166,7 +171,7 @@ def _mechanical(issues, text, joined):
              "Multiple consecutive spaces.", m.start(1), m.end(1), suggestion=" ")
 
     # Space before punctuation.
-    for m in re.finditer(r"\s+([,.;:!?])", text):
+    for m in re.finditer(r"(?<!\s)\s+([,.;:!?])", text):
         if _inside(joined, m.start(1)):  # "the .pdf version"
             continue
         _add(issues, text, "space_before_punctuation",

@@ -81,14 +81,18 @@ streamable-HTTP and honours `HOST`/`PORT`. It's the form managed MCP hosts
 require — see [deploy/aws](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/writing-au/deploy/aws/README.md) for AWS Bedrock AgentCore
 Runtime.
 
+Over HTTP only, so that one request can't hold up the others, a text can have up to 50,000 characters, only the first 50 different
+misspelled words get suggestions, and only the first 1,000 issues are listed. `issue_count` still counts every issue, and a `note`
+says when a limit was reached.
+
 ### Docker
 
 Each release publishes `ghcr.io/deepcivic/writing-au:<version>` for
 linux/amd64 and linux/arm64. It needs no network and no volume.
 
 ```bash
-docker run -i --rm ghcr.io/deepcivic/writing-au:0.1.2                 # stdio
-docker run --rm -p 8000:8000 ghcr.io/deepcivic/writing-au:0.1.2 --http  # HTTP on /mcp
+docker run -i --rm ghcr.io/deepcivic/writing-au:0.1.3                 # stdio
+docker run --rm -p 8000:8000 ghcr.io/deepcivic/writing-au:0.1.3 --http  # HTTP on /mcp
 ```
 
 For a host that starts the image without arguments or environment, build it

@@ -39,7 +39,7 @@ Servers work offline. Any network feature is opt-in, and if it didn't run the ou
 
 ## Setup
 
-Each server is its own Python package. CI runs on Linux, macOS and Windows with Python 3.15. From
+Each server is its own Python package. CI runs on Linux with Python 3.15. From
 `mcp-servers/<name>/`:
 
 ```bash
