@@ -2,6 +2,9 @@
 
 ## 0.3.0 (2027-01-02)
 
+- **The Privacy Act text is now Compilation No. 106**, in force from 1 January 2027. Two provisions changed. APP 7.8 (direct
+  marketing) now also gives way to s 62P(2) of the Interactive Gambling Act 2001, and s 33C lets the Commissioner assess how
+  personal information is handled under Divisions 3 and 4 of Part 7C of that Act. No rule, heuristic or quotation changed.
 - **A project can be sent instead of read from disk.** `review_project`, `interrogate`, `threshold_assessment` and
   `scan_repository` take `files`, a list of paths and contents, in place of `path`, for a server that can't see the project
   because it is hosted. The same files give the same findings either way. Nothing sent is written to disk or kept. A file named

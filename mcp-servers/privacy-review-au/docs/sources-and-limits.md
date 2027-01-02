@@ -5,7 +5,7 @@ reports the same things at run time.
 
 ## What is in the knowledge base
 
-The server ships a compiled, read-only knowledge base built on 24 December 2026. It holds:
+The server ships a compiled, read-only knowledge base built on 2 January 2027. It holds:
 
 - **22 rules and 18 heuristics**, with 131 citations. Every quotation was checked word for word against
   its source text when the knowledge base was built; a quote that cannot be found fails the build.
@@ -13,15 +13,15 @@ The server ships a compiled, read-only knowledge base built on 24 December 2026.
   decisions, 15 OAIC media releases, 2 OAIC guidance documents and 1 pleading.
 - **The OAIC determinations register:** metadata for 101 privacy determinations, searchable with
   `search_kb`.
-- **The APP text** from Compilation No. 105, including APP 1.7–1.9 (automated decisions), in force since
+- **The APP text** from Compilation No. 106, including APP 1.7–1.9 (automated decisions), in force since
   10 December 2026.
 
 | Source | Version | Notes |
 | --- | --- | --- |
-| Privacy Act 1988 (Cth) | Compilation No. 105 (C2026C00555), in force 10 December 2026 to 1 January 2027 | Amendments to s 33C and APP 7 (direct marketing) by the Interactive Gambling Amendment (Gambling Reform) Act 2026 start on 1 January 2027 and are not in this text. |
+| Privacy Act 1988 (Cth) | Compilation No. 106 (C2026C00575), in force 1 January 2027 to 2 December 2027 | Includes the amendments to s 33C and APP 7 (direct marketing) by the Interactive Gambling Amendment (Gambling Reform) Act 2026. The Register lists a later version starting on 2 December 2027, which is not in this text. |
 | Privacy and Other Legislation Amendment Act 2024 | As made | Inserted APP 1.7–1.9 and the Schedule 2 statutory tort. |
-| Privacy Regulations 2025; Agencies APP Code 2017; TFN Rule 2015 | Current at 24 December 2026 | |
-| Digital ID Act 2024; SOCI Act 2018; TIA Act 1979; Cyber Security Act 2024 | Current at 24 December 2026 | Cited for specific points only (see below). |
+| Privacy Regulations 2025; Agencies APP Code 2017; TFN Rule 2015 | Current at 2 January 2027 | |
+| Digital ID Act 2024; SOCI Act 2018; TIA Act 1979; Cyber Security Act 2024 | Current at 2 January 2027 | Cited for specific points only (see below). |
 | OAIC determinations, media releases and guidance | To November 2026 | |
 | Court and tribunal decisions | Open Australian Legal Corpus v7.1.0 (to March 2025) | Nothing decided after March 2025 is in the case-law layer, apart from what the OAIC published. |
 | NSW tribunal decisions (DMP, EQH, FQW, FMM, iCare v FMM, Stalvies) | Open Australian Legal Corpus v7.1.0 | NSW law, used only by analogy to APP 11. Short quotations only. |

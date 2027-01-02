@@ -201,9 +201,8 @@ material where the answer would show up.
 - **Understand documents.** It matches phrases to point at passages. Facts come from observations that a
   person or assistant records.
 - **Read PDFs or Office files.** It lists them so they are not silently missed.
-- **Know the latest law.** The Privacy Act text is the compilation in force from 10 December 2026, which
-  includes APP 1.7–1.9 (automated decisions). It doesn't have the changes to APP 7 (direct marketing) that
-  start on 1 January 2027. Court and tribunal decisions come from the Open Australian Legal Corpus (to
+- **Know the latest law.** The Privacy Act text is the compilation in force from 1 January 2027, which
+  includes APP 1.7–1.9 (automated decisions). Changes made after that are not in it. Court and tribunal decisions come from the Open Australian Legal Corpus (to
   March 2025) plus OAIC publications to November 2026. Some authorities are on review, varied, or
   allegations only, and the output says so.
 
