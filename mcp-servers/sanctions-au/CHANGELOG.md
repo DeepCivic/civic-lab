@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.4 (2027-01-02)
+
+- **The licences of the other two sources are now stated.** The ABF register is CC BY 3.0 AU and GLEIF's data is CC0. The
+  README and `NOTICE` had said their terms were not checked.
+- No change to screening or to the included DFAT list.
+
 ## 0.3.3 (2027-01-02)
 
 - **An alias's own details are kept and compared.** DFAT gives some aliases a different birth date, place of birth,

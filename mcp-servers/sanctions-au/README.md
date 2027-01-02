@@ -201,8 +201,8 @@ platform's authentication.
 ## Terms of use
 
 Unofficial software, provided as is. Confirm any match against the current DFAT and ABF publications before acting.
-The DFAT list is CC BY 4.0: keep the attribution in [NOTICE](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/sanctions-au/NOTICE) when you redistribute it. The ABF register's
-reuse terms have not been checked: check them before redistributing ABF data.
+The DFAT list is CC BY 4.0: keep the attribution in [NOTICE](https://github.com/DeepCivic/civic-lab/blob/main/mcp-servers/sanctions-au/NOTICE) when you redistribute it. The ABF register is
+CC BY 3.0 AU: attribute it to the Australian Government Department of Home Affairs. GLEIF data is CC0.
 
 ## Development
 

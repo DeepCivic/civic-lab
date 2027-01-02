@@ -31,9 +31,13 @@ newer copy than the one included) and:
   https://www.abf.gov.au/about-us/what-we-do/sponsor-sanctions/register-of-sanctioned-sponsors
   The page states that it is published under subsection 140K(4) of the Migration Act 1958.
 
-The reuse licence and terms of the ABF register have NOT been checked by the authors of this
-package. Check them before redistributing a snapshot or a result derived from one. The ABF register
-includes the names of individuals who are sole-trader sponsors; treat results as personal
+  Source: Australian Government Department of Home Affairs
+  Licensed under the Creative Commons Attribution 3.0 Australia licence (CC BY 3.0 AU),
+  https://creativecommons.org/licenses/by/3.0/au/ . The ABF site links to the Department's copyright page,
+  https://www.homeaffairs.gov.au/access-and-accountability/using-our-website/copyright-and-disclaimer ,
+  which gives that licence and the attribution above (read 2 January 2027).
+
+The ABF register includes the names of individuals who are sole-trader sponsors; treat results as personal
 information where they identify a person.
 
 The ABF register page fills its table from an undocumented endpoint of the ABF's own site. The
@@ -42,6 +46,6 @@ sanctions-au. That endpoint may change or be withdrawn without notice, in which 
 fails and keeps the previous data.
 
 GLEIF lookups (optional, off by default) query the public GLEIF API at https://api.gleif.org. The tool surface
-and behaviour follow olgasafonova/gleif-mcp-server (MIT), rewritten in Python rather than copied. GLEIF's terms
-of use for the data have NOT been checked by the authors of this package. Unlike sanctions screening, a GLEIF
+and behaviour follow olgasafonova/gleif-mcp-server (MIT), rewritten in Python rather than copied. GLEIF
+provides the data under CC0 1.0 (https://www.gleif.org/en/meta/lei-data-terms-of-use , read 2 January 2027). Unlike sanctions screening, a GLEIF
 lookup sends what you ask about to GLEIF.

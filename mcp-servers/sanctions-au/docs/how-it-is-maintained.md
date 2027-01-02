@@ -35,8 +35,8 @@ than 7 days old. Because releases are not weekly, organisations that screen regu
 
 ## The other sources
 
-- **Sanctioned sponsors.** The Australian Border Force register is not included, because it names individuals and its
-  reuse terms have not been checked. You download it with a refresh. We check each week that it can still be read.
+- **Sanctioned sponsors.** The Australian Border Force register is not included, because it names individuals. You
+  download it with a refresh. We check each week that it can still be read.
 - **Company identifiers.** Lookups of Legal Entity Identifiers are optional and off by default. Turning them on sends
   what you ask about to the Global Legal Entity Identifier Foundation (GLEIF).
 
