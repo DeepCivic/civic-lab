@@ -2,10 +2,10 @@
 name: elevator-pitch
 license: Apache-2.0
 description: >
-  Turn a business case, article, paper, notes or a one-line idea into a spoken-style investor pitch of 200 words or fewer.
-  Answers five qualification questions (why you, why now, how big, what proof, what moat) in continuous prose, without labels.
-  Never fabricates team or traction facts; gaps are stated plainly.
-  Returns the pitch, a check table quoting each answer with its evidence status, and a wording-only SWOT.
+  Turns a business case, article, paper, notes or a one-line idea into a spoken investor pitch of 200
+  words or fewer. Answers five questions: why you, why now, how big, what proof, what moat. Never
+  invents team or traction facts; it states the gaps. Returns the pitch, a table of the evidence for
+  each answer, and a SWOT of the wording.
 ---
 
 # Elevator Pitch Skill

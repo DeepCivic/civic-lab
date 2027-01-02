@@ -2,7 +2,8 @@
 name: ai-model-best-application
 license: Apache-2.0
 description: >
-  Determine the single highest-leverage application for an AI model based on its demonstrated capabilities, current market conditions, and where it creates the greatest practical advantage. Produces one recommendation.
+  Finds the one best use for an AI model, from its demonstrated capabilities and the market. Gives one
+  recommendation.
 ---
 
 # Best Application Advisor

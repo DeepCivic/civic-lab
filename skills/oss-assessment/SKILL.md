@@ -2,7 +2,10 @@
 name: oss-assessment
 license: Apache-2.0
 description: >
-  Assesses an arbitrary open-source software repository through two lenses: the Digital Public Goods (DPG) Standard and the OpenSSF Concise Guide for Evaluating OSS, with additional emphasis on architecture and code evaluation. Evidence-first: makes no assumptions about forge, CI, security tooling or project structure, distinguishes "not found", "not evidenced", "observed absence" and "unknown", and produces OSS-ASSESSMENT.md without an overall score or recommendation. Does not modify the target repository.
+  Assesses an open-source repository against the Digital Public Goods (DPG) Standard and the OpenSSF
+  Concise Guide for Evaluating OSS, and looks hard at architecture and code. Tells "not found", "not
+  evidenced", "observed absence" and "unknown" apart. Writes OSS-ASSESSMENT.md, with no overall score
+  or recommendation. Does not change the repository.
 ---
 
 # OSS Assessment Skill

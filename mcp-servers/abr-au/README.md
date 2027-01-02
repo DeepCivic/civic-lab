@@ -1,11 +1,11 @@
 # ABR MCP
 
-An [MCP](https://modelcontextprotocol.io) server that gives any LLM client
-reliable access to **Australian Business Register** (ABN Lookup) data.
-
 > **Unofficial.** abr-au is an independent client. It is not affiliated with,
 > endorsed or approved by the Australian Business Register (ABR), the ATO or
 > the Commonwealth of Australia. See [Terms of use](#terms-of-use).
+
+An [MCP](https://modelcontextprotocol.io) server for **Australian Business
+Register** (ABN Lookup) data.
 
 | Tool | Purpose |
 | --- | --- |

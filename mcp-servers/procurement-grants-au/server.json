@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.DeepCivic/procurement-grants-au",
   "title": "Australian Government procurement and grants rules",
-  "description": "Australian Government tender, procurement (CPRs) and grants rules, word for word, with time limits.",
+  "description": "Australian Government tender, procurement and grants rules, word for word, with their deadlines.",
   "version": "0.1.6",
   "repository": {
     "url": "https://github.com/DeepCivic/civic-lab",

@@ -10,6 +10,7 @@
 - **Long unbroken runs of letters, dots or spaces are fast.** 20 KB of them could take 10 seconds or more.
 - What is flagged is the same, except that an address or file name is no longer recognised as one when a part of it is longer than
   any real one: 255 characters for a file name or the part before an @, 63 for a part of a domain.
+- A shorter description in the registry listing.
 
 ## 0.1.2 (2027-01-01)
 

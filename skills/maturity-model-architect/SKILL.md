@@ -3,9 +3,8 @@ name: maturity-model-architect
 license: Apache-2.0
 version: 2.0
 description: >
-  Collaboratively builds a capability maturity model from one or more datasets.
-  Uses phased analysis, mandatory code execution, and user‑approved milestones
-  to derive dimensions, levels, and scoring rules.
+  Builds a capability maturity model from your datasets. Works in phases, runs code, and waits for
+  your approval at each milestone. Returns dimensions, levels and scoring rules.
 ---
 
 ## Role

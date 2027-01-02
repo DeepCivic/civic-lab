@@ -19,6 +19,7 @@
 - **Every tool has a title and says what it does to your data**, so a client can tell which tools only read. All 19 only read.
 - `path` is now optional, so `entity_type` comes first in the Python functions. Calls over MCP name their arguments and are
   unaffected.
+- Shorter descriptions in the registry listing and the README.
 
 ## 0.1.2 (2027-01-01)
 

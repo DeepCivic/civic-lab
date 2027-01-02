@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.DeepCivic/ism-requirements-au",
   "title": "Australian ISM requirements and authorisation readiness",
-  "description": "ISM, Essential Eight and PSPF cyber security controls for Australian Government systems. Not IRAP.",
+  "description": "ISM, Essential Eight and PSPF controls for Australian Government systems. Not an IRAP assessment.",
   "version": "0.2.0",
   "repository": {
     "url": "https://github.com/DeepCivic/civic-lab",

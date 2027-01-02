@@ -15,6 +15,7 @@
 - **Searching with the same word many times is fast.** A 30 KB query of one word repeated took about a second, and longer ones took longer. Results are the same.
 - **Every tool has a title and says what it does to your data**, so a client can tell which tools only read. All 14 only
   read, and `probe_deployment` is marked as contacting an outside site.
+- A shorter description in the registry listing.
 
 ## 0.2.2 (2026-12-31)
 

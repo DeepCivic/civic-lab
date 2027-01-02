@@ -6,6 +6,7 @@
   breaking a conversation. Until now a client had to keep its session id and reach the same copy each time.
 - **Every tool has a title and says what it does to your data**, so a client can tell which tools only read. All 16 only read.
 - No change to the sources or the answers.
+- Shorter descriptions in the registry listing and the README.
 
 ## 0.1.5 (2027-01-01)
 
