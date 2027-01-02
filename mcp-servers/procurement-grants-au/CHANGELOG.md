@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.6 (unreleased)
+## 0.1.6 (2027-01-02)
 
 - **`serve --http` is stateless.** Every request stands on its own, so a host can run several copies or restart one without
   breaking a conversation. Until now a client had to keep its session id and reach the same copy each time.

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 0.3.0 (2027-01-02)
 
 - **A project can be sent instead of read from disk.** `review_project`, `interrogate`, `threshold_assessment` and
   `scan_repository` take `files`, a list of paths and contents, in place of `path`, for a server that can't see the project

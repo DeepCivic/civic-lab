@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2027-01-02)
 
 - **A project can be sent instead of read from disk.** `review_project` and `authorisation_readiness` take `files`, a list of
   paths and contents, in place of `path`, for a server that can't see the project because it is hosted. The same files give the

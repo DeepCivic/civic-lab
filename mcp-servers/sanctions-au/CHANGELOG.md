@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.3 (unreleased)
+## 0.3.3 (2027-01-02)
 
 - **An alias's own details are kept and compared.** DFAT gives some aliases a different birth date, place of birth,
   citizenship, address or passport number from the main name's. The server kept only the main name's, so a search for the

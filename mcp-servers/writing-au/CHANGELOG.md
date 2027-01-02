@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.3 (unreleased)
+## 0.1.3 (2027-01-02)
 
 - **Every tool has a title and says what it does to your data**, so a client can tell which tools only read. All three only read.
 - **One request can't stop a hosted server for everyone.** The suggestions for each misspelled word take about 0.1 seconds, and
