@@ -1,0 +1,29 @@
+name: Wrong fact on a model card
+description: A wrong or missing fact on a model card at deepcivic.com.au.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Leave out personal information.
+  - type: input
+    id: card
+    attributes:
+      label: Card
+      description: The address of the card's page.
+      placeholder: https://deepcivic.com.au/cards/<lab>/<model>
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: Quote the card, and say what it should say.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Link a public page that shows the right fact, such as the maker's own.
+    validations:
+      required: true

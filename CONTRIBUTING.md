@@ -13,6 +13,7 @@ Use the issue forms:
 - **Bug**: a crash, install problem or Docker image that won't start.
 - **A source has changed**: a new ISM release, Act compilation, sanctions list and so on.
 - **Request**: a new check, tool, source or skill.
+- **Wrong fact on a model card**: a card on [deepcivic.com.au](https://deepcivic.com.au/roster), DeepCivic's website.
 
 Don't put details of a security vulnerability in a public issue. Open one asking a maintainer to get in touch, and
 leave the details out.
