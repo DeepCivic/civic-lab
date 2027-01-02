@@ -2,11 +2,8 @@
 name: au-gov-formal-writing
 license: Apache-2.0
 description: >
-  Draft or review formal Australian Government content in line with the
-  Australian Government Style Manual. Applies formal tone,
-  plain language, precise obligation wording, defined terms, and numbered
-  structure for content that must be read exactly as written.
-  Returns a polished draft and a completed quality checklist.
+  Drafts or reviews formal content to the Australian Government Style Manual: plain language, exact
+  obligations, defined terms, numbered structure. Returns a draft and a completed checklist.
 ---
 
 # AU Government Formal Writing

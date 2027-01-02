@@ -1,11 +1,11 @@
 # ism-requirements-au
 
-An [MCP](https://modelcontextprotocol.io) server that helps a project team **build a system that can be authorised** under
-the Australian Government [Information Security Manual](https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/ism)
-(ISM). It works out which obligations and controls apply, reviews the repository for what would stop authorisation, and
-tracks the evidence as the system is built, so the assessment pack is an export and not a reconstruction.
+Helps a team **build a system that can be authorised** under the
+[Information Security Manual](https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/ism)
+(ISM). It works out which controls apply, reviews the repository for what would stop authorisation, and tracks the
+evidence as you build, so the assessment pack is an export, not a reconstruction.
 
-It is decision support for the team, its system owner and its assessor. It is **not an IRAP assessment** and not legal
+It is an [MCP](https://modelcontextprotocol.io) server, and decision support for the team, its system owner and its assessor. It is **not an IRAP assessment** and not legal
 advice: only an assessor sets an assessment outcome, and this server never proposes anything but "Not Assessed".
 
 - **Offline and read-only.** The knowledge base ships in the package. No network, no model calls, no writes: the agent

@@ -1,10 +1,9 @@
 # procurement-grants-au
 
-An [MCP](https://modelcontextprotocol.io) server for **people outside government** (suppliers, small businesses, grant
-applicants and grantees, citizens, journalists) on how the Australian Government buys things and gives grants. It hands
-an AI assistant the rules' own words, already found, labelled and cited, so the assistant does not have to read whole
-instruments, and it works out the dates and thresholds that are easy to get wrong.
+For **people outside government**: suppliers, grant applicants, citizens, journalists. It hands an AI assistant the
+rules' own words, found, labelled and cited, and works out the dates and thresholds that are easy to get wrong.
 
+It is an [MCP](https://modelcontextprotocol.io) server on how the Australian Government buys things and gives grants.
 It is **not legal advice** and gives **no verdicts**: it shows what the rules say, not whether anyone complied with them.
 
 - **Verbatim.** Every passage is the source's text exactly, with its citation (`CPR 9.7`, `PGPA Act s 23(1)`,

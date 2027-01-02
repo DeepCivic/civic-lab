@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.DeepCivic/abr-au",
   "title": "ABN Lookup (unofficial client)",
-  "description": "Unofficial. Check and look up ABNs and ACNs on the Australian Business Register. Key optional.",
+  "description": "Unofficial. Check ABNs and ACNs. Look them up on the Australian Business Register with a free key.",
   "version": "0.1.2",
   "repository": {
     "url": "https://github.com/DeepCivic/civic-lab",
@@ -21,7 +21,7 @@
       "environmentVariables": [
         {
           "name": "ABR_GUID",
-          "description": "Optional. Your own free ABN Lookup web services GUID, for live lookups and name search. Checking ABN and ACN numbers works without it.",
+          "description": "Your free ABN Lookup web services GUID, for live lookups and name search. Checking numbers works without it.",
           "isRequired": false,
           "isSecret": true,
           "format": "string"
@@ -37,7 +37,7 @@
       "environmentVariables": [
         {
           "name": "ABR_GUID",
-          "description": "Optional. Your own free ABN Lookup web services GUID, for live lookups and name search. Checking ABN and ACN numbers works without it.",
+          "description": "Your free ABN Lookup web services GUID, for live lookups and name search. Checking numbers works without it.",
           "isRequired": false,
           "isSecret": true,
           "format": "string"
